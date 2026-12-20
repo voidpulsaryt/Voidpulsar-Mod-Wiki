@@ -21,9 +21,8 @@
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/pixelify-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
@@ -34,7 +33,7 @@
     <svg viewBox="0 0 16 16" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true"><rect width="16" height="16" fill="#1d2742"/><rect x="3" y="6" width="10" height="8" fill="#f3e8cf"/><rect x="2" y="4" width="12" height="2" fill="#b8402f"/><rect x="7" y="9" width="2" height="5" fill="#1d2742"/><rect x="7" y="1" width="2" height="3" fill="#f0be3a"/></svg>
     <span>Voidpulsar Mods</span>
   </a>
-  <button class="search-btn" id="search-open" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M6 1h4v1h1v1h1v4h-1v1h-1v1H6V8H5V7H4V3h1V2h1zm0 2v1H5v2h1v1h4V6h1V4h-1V3zM4 9h2v1H5v1H4v1H3v1H2v-1H1v-1h1v-1h1V9z"/></svg><span>Search</span><kbd>/</kbd></button>
+  <button class="search-btn" id="search-open" aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M6 1h4v1h1v1h1v4h-1v1h-1v1H6V8H5V7H4V3h1V2h1zm0 2v1H5v2h1v1h4V6h1V4h-1V3zM4 9h2v1H5v1H4v1H3v1H2v-1H1v-1h1v-1h1V9z"/></svg><span>Search</span><kbd>/</kbd></button>
   <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-menu"><span class="bars" aria-hidden="true"></span>Menu</button>
   <div class="menu" id="site-menu">
   <nav class="links" aria-label="Main">
@@ -261,6 +260,7 @@
             <span>Your file</span>
             <button class="btn" id="cfg-copy">Copy</button>
             <button class="btn" id="cfg-download">Download</button>
+            <button class="btn ghost" id="cfg-share" title="Copy a link that opens the editor with your changes">Share link</button>
           </div>
           <ul class="cfg-checks" id="cfg-checks" hidden></ul>
           <pre class="cfg-preview" id="cfg-preview" tabindex="0" aria-label="Generated config file"></pre>
@@ -330,7 +330,7 @@
       <div class="side-list" id="side-list"><ul><li><a href="/shopfront">Overview</a></li><li><a href="/shopfront/getting-started">Getting started</a></li><li><a href="/shopfront/furniture" aria-current="page">Shop furniture</a><ul class="toc" aria-label="On this page"><li><a href="#furniture-that-trades">Furniture that trades</a></li><li><a href="#connected-furniture">Connected furniture</a></li><li><a href="#market-stalls">Market stalls</a></li><li><a href="#other-blocks">Other blocks</a></li></ul></li><li><a href="/shopfront/the-market">The Market</a></li><li><a href="/shopfront/running-a-shop">Running a shop</a></li><li><a href="/shopfront/advertising">Advertising</a></li><li><a href="/shopfront/trading">Trading between players</a></li><li><a href="/shopfront/village-commerce">Village commerce</a></li><li><a href="/shopfront/commands">Commands</a></li><li><a href="/shopfront/configuration">Configuration</a></li><li><a href="/shopfront/data-packs">Data packs</a></li><li><a href="/shopfront/admin">Server admin</a></li><li><a href="/shopfront/faq">Questions and answers</a></li><li><a href="/shopfront/changelog">Changelog</a></li></ul>
       <p class="other">Also see the <a href="/townhall">Townhall guide</a>, or <a href="/commands">find a command</a>.</p></div></nav>
       <article class="paper" id="paper" data-route="shopfront/furniture"><h1 id="shop-furniture">Shop furniture</h1>
-<p><img loading="lazy" src="/images/shopfront/furniture-that-trades.webp" alt="Furniture that trades"></p>
+<p><img fetchpriority="high" src="/images/shopfront/furniture-that-trades.webp" width="1600" height="900" alt="Furniture that trades"></p>
 <p>Shopfront has over 150 blocks of shop furniture and decoration.</p>
 <h2 id="furniture-that-trades">Furniture that trades <a class="hlink" href="#furniture-that-trades" aria-label="Link to this section">#</a></h2>
 <p>Four pieces can become real Lightman&#39;s Currency item traders:</p>
@@ -364,10 +364,10 @@
 <li>Counters, display cases, shelves, storage racks, chalkboards and stall frames come in <strong>all 11 vanilla woods</strong>, and so do their traders.</li>
 </ul>
 <h2 id="connected-furniture">Connected furniture <a class="hlink" href="#connected-furniture" aria-label="Link to this section">#</a></h2>
-<p><img loading="lazy" src="/images/shopfront/connected-furniture.webp" alt="Connected furniture"></p>
+<p><img loading="lazy" src="/images/shopfront/connected-furniture.webp" width="1600" height="900" alt="Connected furniture"></p>
 <p>Counters, display cases, shelves, racks, awnings, stalls, benches, planters and bunting placed side by side, facing the same way, join into one long piece. End caps only show at the ends of a row. Woods and colours mix freely.</p>
 <h2 id="market-stalls">Market stalls <a class="hlink" href="#market-stalls" aria-label="Link to this section">#</a></h2>
-<p><img loading="lazy" src="/images/shopfront/market-stalls.webp" alt="Market stalls"></p>
+<p><img loading="lazy" src="/images/shopfront/market-stalls.webp" width="1600" height="900" alt="Market stalls"></p>
 <p>Stand a <strong>Stall Frame</strong> on a counter and put a <strong>Stall Canopy</strong> on top. A row of them joins into one stall. Canopies, awnings and parasols come in all 16 colours, and you can dye them in place.</p>
 <h2 id="other-blocks">Other blocks <a class="hlink" href="#other-blocks" aria-label="Link to this section">#</a></h2>
 <ul>
@@ -383,7 +383,7 @@
       <a class="prev" href="/shopfront/getting-started"><small>Previous</small>Getting started</a>
       <a class="next" href="/shopfront/the-market"><small>Next</small>The Market</a>
     </nav>
-    <p class="page-meta">Something wrong or missing? <a href="https://github.com/voidpulsaryt/Voidpulsar-Mod-Wiki/edit/main/shopfront/furniture.md" target="_blank" rel="noopener">Edit this page on GitHub</a> or tell us on <a href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener">Discord</a>.</p></article>
+    <p class="page-meta">Updated <time datetime="2026-12-20">December 20, 2026</time>. Something wrong or missing? <a href="https://github.com/voidpulsaryt/Voidpulsar-Mod-Wiki/edit/main/shopfront/furniture.md" target="_blank" rel="noopener">Edit this page on GitHub</a> or tell us on <a href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener">Discord</a>.</p></article>
     </div>
   </section>
 </main>

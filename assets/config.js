@@ -105,7 +105,7 @@
 
   function render() {
     const d = DATA[file];
-    $("#cfg-where").innerHTML = `<b>${esc(d.mod)}</b>: put this file at <code>${esc(d.file)}</code>. ${esc(d.about)}`;
+    $("#cfg-where").innerHTML = whereText(d);
     $$("#cfg-files button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.f === file)));
     const q = query.trim().toLowerCase();
     let html = "", shown = 0, total = 0, changed = 0;
@@ -281,6 +281,13 @@
       setTimeout(() => URL.revokeObjectURL(a.href), 2000);
       window.vpToast?.("Downloaded " + a.download);
     });
+    $("#cfg-share").addEventListener("click", async () => {
+      if (!Object.keys(values).length) { window.vpToast?.("Change a setting first"); return; }
+      const data = btoa(unescape(encodeURIComponent(JSON.stringify({ f: file, v: values })))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      const url = `${location.origin}/config?share=${data}`;
+      try { await navigator.clipboard.writeText(url); window.vpToast?.("Link copied. It opens the editor with your changes"); }
+      catch { prompt("Copy this link", url); }
+    });
     $("#cfg-reset").addEventListener("click", () => {
       if (!Object.keys(values).length) { window.vpToast?.("Already at the defaults"); return; }
       values = {}; render(); window.vpToast?.("Back to the defaults");
@@ -301,6 +308,25 @@
     $("#cfg-paste-go").addEventListener("click", () => { importToml($("#cfg-pastebox textarea").value); $("#cfg-pastebox").hidden = true; $("#cfg-pastebox textarea").value = ""; });
   }
 
+  // shared with scripts/prerender.mjs, which builds the same tabs into the page so nothing moves when this loads
+  function fileTab(f, d) { return `<button role="tab" data-f="${f}" aria-selected="${f === "townhall-common"}"><img src="/assets/tex/${d.mod.toLowerCase()}/logo.png" alt="" width="22" height="22"><span>${d.file.split("/").pop()}</span></button>`; }
+  function whereText(d) { return `<b>${esc(d.mod)}</b>: put this file at <code>${esc(d.file)}</code>. ${esc(d.about)}`; }
+  window.vpConfigParts = { FILES, fileTab, whereText };
+
+  // a shared link: /config?share=<the changed settings>
+  function loadShared() {
+    const raw = new URLSearchParams(location.search).get("share");
+    if (!raw) return;
+    try {
+      const { f, v } = JSON.parse(decodeURIComponent(escape(atob(raw.replace(/-/g, "+").replace(/_/g, "/")))));
+      if (!FILES.includes(f) || typeof v !== "object") throw 0;
+      file = f; values = {};
+      for (const [k, x] of Object.entries(v)) { const [, key] = find(k); if (key && typeof x === typeof key.default) values[k] = x; }
+      $("#cfg-note").textContent = `Opened from a shared link: ${Object.keys(values).length} changed ${Object.keys(values).length === 1 ? "setting" : "settings"} in ${DATA[f].file.split("/").pop()}. Your own saved changes to this file were replaced.`;
+    } catch { $("#cfg-note").textContent = "That shared link is damaged, so nothing was loaded."; }
+    history.replaceState(null, "", "/config");
+  }
+
   let started = false;
   window.vpConfigEditor = async function open(anchor) {
     if (!started) {
@@ -312,9 +338,10 @@
         started = false;
         return;
       }
-      $("#cfg-files").innerHTML = FILES.map((f) => `<button role="tab" data-f="${f}" aria-selected="false"><img src="/assets/tex/${DATA[f].mod.toLowerCase()}/logo.png" alt="" width="22" height="22"><span>${DATA[f].file.split("/").pop()}</span></button>`).join("");
+      $("#cfg-files").innerHTML = FILES.map((f) => fileTab(f, DATA[f])).join("");
       values = store.get("vp-cfg-" + file) || {};
       bind();
+      loadShared();
       render();
     }
     if (anchor) document.getElementById(anchor)?.scrollIntoView();

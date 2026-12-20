@@ -15,6 +15,30 @@ const { GUIDES, CMDS, SHOTS, SITE, esc, stripTags, slug } = VP;
 const TEMPLATE = readFileSync(join(ROOT, "scripts/template.html"), "utf8");
 const today = new Date().toISOString().slice(0, 10);
 
+// width and height of a local PNG or WebP, read from its header, so images reserve their space before they load
+function imageSize(path) {
+  try {
+    const b = readFileSync(join(ROOT, path));
+    if (b.toString("ascii", 1, 4) === "PNG") return [b.readUInt32BE(16), b.readUInt32BE(20)];
+    if (b.toString("ascii", 0, 4) === "RIFF" && b.toString("ascii", 8, 12) === "WEBP") {
+      const kind = b.toString("ascii", 12, 16);
+      if (kind === "VP8X") return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+      if (kind === "VP8L") { const v = b.readUInt32LE(21); return [1 + (v & 0x3fff), 1 + ((v >> 14) & 0x3fff)]; }
+      if (kind === "VP8 ") return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+    }
+  } catch { /* not found: leave it unsized */ }
+  return null;
+}
+function sizeImages(html) {
+  let first = true;
+  return html.replace(/<img loading="lazy" src="(\/[^"]+)"/g, (m, src) => {
+    const wh = imageSize(src.slice(1));
+    const dims = wh ? ` width="${wh[0]}" height="${wh[1]}"` : "";
+    const out = first ? `<img fetchpriority="high" src="${src}"${dims}` : `<img loading="lazy" src="${src}"${dims}`;
+    first = false;
+    return out;
+  });
+}
 const lastChanged = (file) => {
   try { return execSync(`git log -1 --format=%cs -- "${file}"`, { cwd: ROOT }).toString().trim() || today; } catch { return today; }
 };
@@ -74,7 +98,7 @@ for (const mod of Object.keys(GUIDES)) {
   for (const [page, label] of GUIDES[mod][1]) {
     const file = VP.guideFile(mod, page);
     const md = VP.cleanMarkdown(readFileSync(join(ROOT, file), "utf8"));
-    const html = VP.finishGuideHTML(marked.parse(md), mod, page);
+    const html = sizeImages(VP.finishGuideHTML(marked.parse(md), mod, page, lastChanged(file)));
     const h1 = stripTags((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [, label])[1]);
     const path = VP.guidePath(mod, page);
     const title = VP.docTitle(mod, page, h1);
@@ -97,6 +121,15 @@ for (const mod of Object.keys(GUIDES)) {
 }
 add({ path: "/404", file: "404.html", view: "missing", title: "Page not found: Voidpulsar Mods", description: "This page doesn't exist.", image: "/assets/og/home.png", noindex: true });
 
+// the config editor's tab and file-note markup, taken from assets/config.js so both stay the same
+let _cfgParts = null;
+function configParts() {
+  if (_cfgParts) return _cfgParts;
+  const src = readFileSync(join(ROOT, "assets/config.js"), "utf8");
+  const sandbox = { window: {}, document: { querySelector: () => null, querySelectorAll: () => [] }, localStorage: null, matchMedia: () => ({ matches: false }), CSS: { escape: (s) => s } };
+  new Function("window", "document", "localStorage", "matchMedia", "CSS", src)(sandbox.window, sandbox.document, sandbox.localStorage, sandbox.matchMedia, sandbox.CSS);
+  return (_cfgParts = sandbox.window.vpConfigParts);
+}
 function build(p) {
   let h = TEMPLATE;
   const url = SITE.url + (p.path === "/" ? "/" : p.path);
@@ -128,6 +161,12 @@ function build(p) {
   if (p.view === "commands") {
     h = h.replace('<p class="count" id="cmd-count" aria-live="polite"></p>', `<p class="count" id="cmd-count" aria-live="polite">${CMDS.length} commands</p>`);
     h = h.replace('<ul class="cmds" id="cmds"></ul>', `<ul class="cmds" id="cmds">${CMDS.map(VP.cmdHTML).join("")}</ul>`);
+  }
+  if (p.view === "config") {
+    const CFG = JSON.parse(readFileSync(join(ROOT, "assets/data/configs.json"), "utf8"));
+    const parts = configParts();
+    h = h.replace('<div class="cfg-files" id="cfg-files" role="tablist" aria-label="Config file"></div>', `<div class="cfg-files" id="cfg-files" role="tablist" aria-label="Config file">${parts.FILES.map((f) => parts.fileTab(f, CFG[f])).join("")}</div>`);
+    h = h.replace('<p class="cfg-where" id="cfg-where"></p>', `<p class="cfg-where" id="cfg-where">${parts.whereText(CFG["townhall-common"])}</p>`);
   }
   if (p.view === "screens") h = h.replace('<div class="shots" id="shots"></div>', `<div class="shots" id="shots">${SHOTS.map(VP.shotHTML).join("")}</div>`);
   return h;

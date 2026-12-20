@@ -484,19 +484,28 @@
     $("#side").innerHTML = VP.sideHTML(mod, page);
     if (paper.dataset.route !== key) {
       // pages built by scripts/prerender.mjs already hold their guide; others are fetched and built the same way
-      const file = "/" + VP.guideFile(mod, page);
+      // load the page scripts/prerender.mjs built (same content, image sizes and date); fall back to the Markdown file
       paper.innerHTML = `<p class="loading">Opening ${esc(VP.pageTitle(mod, page))}…</p>`;
       try {
-        if (!cache[file]) {
-          const r = await fetch(file);
-          if (!r.ok) throw new Error(r.status);
-          cache[file] = await r.text();
+        if (!cache[key]) {
+          try {
+            const r = await fetch(VP.guidePath(mod, page));
+            if (!r.ok) throw new Error(r.status);
+            const built = new DOMParser().parseFromString(await r.text(), "text/html").querySelector("#paper");
+            if (!built || built.dataset.route !== key) throw new Error("not built");
+            cache[key] = built.innerHTML;
+          } catch {
+            const r = await fetch("/" + VP.guideFile(mod, page));
+            if (!r.ok) throw new Error(r.status);
+            cache[key] = VP.finishGuideHTML(marked.parse(VP.cleanMarkdown(await r.text())), mod, page);
+          }
         }
       } catch (e) {
         paper.innerHTML = `<h1>That page didn't load</h1><p>Check your connection and try again, or read it on <a href="${VP.SITE.repo}/blob/main/${VP.guideFile(mod, page)}">GitHub</a>.</p>`;
         return;
       }
-      paper.innerHTML = VP.finishGuideHTML(marked.parse(VP.cleanMarkdown(cache[file])), mod, page);
+      if (shownPath !== "/" + key.replace(/\/index$/, "")) return;   // the reader moved on while this loaded
+      paper.innerHTML = cache[key];
       paper.dataset.route = key;
     }
     $("#side").innerHTML = VP.sideHTML(mod, page, VP.sectionsOf(paper.innerHTML));
@@ -544,6 +553,7 @@
     else if (TITLES[parts[0]]) view = parts[0];
     else if (GUIDES[parts[0]]) view = "docs";
     VIEWS.forEach((v) => ($(`#view-${v}`).hidden = v !== view));
+    window.vpStartView(view);
     $("#cfg-phonebar").hidden = view !== "config";
     closeMenu();
     $$(".links a").forEach((a) => {
@@ -743,12 +753,14 @@
   }
 
   // ------------------------------------------------------------------ go
-  buildStreet();
-  initCrates();
-  initWorth();
-  initVillagers();
-  initCmds();
-  initShots();
+  // each view's toys are set up the first time that view is shown, so a guide page doesn't pay for the crate
+  const started = new Set();
+  const STARTERS = { home: [buildStreet], play: [initCrates, initWorth, initVillagers], commands: [initCmds], screens: [initShots] };
+  window.vpStartView = (view) => {
+    if (started.has(view)) return;
+    started.add(view);
+    (STARTERS[view] || []).forEach((f) => f());
+  };
   initSearch();
   initPhone();
   route();

@@ -124,7 +124,7 @@
   }
 
   // Turn marked's HTML into the site's: ids and links on headings, site links instead of .md links, images from the right folder
-  function finishGuideHTML(html, mod, page) {
+  function finishGuideHTML(html, mod, page, updated) {
     const seen = {};
     html = html.replace(/<h([1-3])>([\s\S]*?)<\/h\1>/g, (m, n, inner) => {
       let id = slug(stripTags(inner)) || "section";
@@ -141,17 +141,17 @@
       return `<a href="${guidePath(to, pg)}${l[3] ? "#" + l[3] : ""}"`;
     });
     html = html.replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, "</table></div>");
-    return html + guideFooter(mod, page);
+    return html + guideFooter(mod, page, updated);
   }
 
-  function guideFooter(mod, page) {
+  function guideFooter(mod, page, updated) {
     const pages = GUIDES[mod][1], i = pages.findIndex((p) => p[0] === page);
     const prev = pages[i - 1], next = pages[i + 1];
     return `<nav class="pager" aria-label="More pages in this guide">
       ${prev ? `<a class="prev" href="${guidePath(mod, prev[0])}"><small>Previous</small>${esc(prev[1])}</a>` : "<span></span>"}
       ${next ? `<a class="next" href="${guidePath(mod, next[0])}"><small>Next</small>${esc(next[1])}</a>` : "<span></span>"}
     </nav>
-    <p class="page-meta">Something wrong or missing? <a href="${SITE.repo}/edit/main/${guideFile(mod, page)}" target="_blank" rel="noopener">Edit this page on GitHub</a> or tell us on <a href="${SITE.discord}" target="_blank" rel="noopener">Discord</a>.</p>`;
+    <p class="page-meta">${updated ? `Updated <time datetime="${updated}">${new Date(updated + "T12:00:00Z").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time>. ` : ""}Something wrong or missing? <a href="${SITE.repo}/edit/main/${guideFile(mod, page)}" target="_blank" rel="noopener">Edit this page on GitHub</a> or tell us on <a href="${SITE.discord}" target="_blank" rel="noopener">Discord</a>.</p>`;
   }
 
   // the h2 sections of a built guide page, for "On this page"

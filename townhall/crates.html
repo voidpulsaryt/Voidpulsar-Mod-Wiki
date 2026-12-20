@@ -21,9 +21,8 @@
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/pixelify-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
@@ -34,7 +33,7 @@
     <svg viewBox="0 0 16 16" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true"><rect width="16" height="16" fill="#1d2742"/><rect x="3" y="6" width="10" height="8" fill="#f3e8cf"/><rect x="2" y="4" width="12" height="2" fill="#b8402f"/><rect x="7" y="9" width="2" height="5" fill="#1d2742"/><rect x="7" y="1" width="2" height="3" fill="#f0be3a"/></svg>
     <span>Voidpulsar Mods</span>
   </a>
-  <button class="search-btn" id="search-open" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M6 1h4v1h1v1h1v4h-1v1h-1v1H6V8H5V7H4V3h1V2h1zm0 2v1H5v2h1v1h4V6h1V4h-1V3zM4 9h2v1H5v1H4v1H3v1H2v-1H1v-1h1v-1h1V9z"/></svg><span>Search</span><kbd>/</kbd></button>
+  <button class="search-btn" id="search-open" aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M6 1h4v1h1v1h1v4h-1v1h-1v1H6V8H5V7H4V3h1V2h1zm0 2v1H5v2h1v1h4V6h1V4h-1V3zM4 9h2v1H5v1H4v1H3v1H2v-1H1v-1h1v-1h1V9z"/></svg><span>Search</span><kbd>/</kbd></button>
   <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-menu"><span class="bars" aria-hidden="true"></span>Menu</button>
   <div class="menu" id="site-menu">
   <nav class="links" aria-label="Main">
@@ -261,6 +260,7 @@
             <span>Your file</span>
             <button class="btn" id="cfg-copy">Copy</button>
             <button class="btn" id="cfg-download">Download</button>
+            <button class="btn ghost" id="cfg-share" title="Copy a link that opens the editor with your changes">Share link</button>
           </div>
           <ul class="cfg-checks" id="cfg-checks" hidden></ul>
           <pre class="cfg-preview" id="cfg-preview" tabindex="0" aria-label="Generated config file"></pre>
@@ -330,7 +330,7 @@
       <div class="side-list" id="side-list"><ul><li><a href="/townhall">Overview</a></li><li><a href="/townhall/getting-started">Getting started</a></li><li><a href="/townhall/voting">Voting</a></li><li><a href="/townhall/crates" aria-current="page">Crates</a><ul class="toc" aria-label="On this page"><li><a href="#placing-crates">Placing crates</a></li><li><a href="#the-crate-configurator">The Crate Configurator</a></li><li><a href="#opening">Opening</a></li><li><a href="#the-catalogue">The catalogue</a></li><li><a href="#crate-files">Crate files</a></li><li><a href="#custom-buttons">Custom buttons</a></li></ul></li><li><a href="/townhall/commands">Commands</a></li><li><a href="/townhall/teleports">Spawn and teleports</a></li><li><a href="/townhall/money-and-claims">Money and claims</a></li><li><a href="/townhall/permissions">Permissions and LuckPerms</a></li><li><a href="/townhall/configuration">Configuration</a></li><li><a href="/townhall/faq">Questions and answers</a></li><li><a href="/townhall/changelog">Changelog</a></li></ul>
       <p class="other">Also see the <a href="/shopfront">Shopfront guide</a>, or <a href="/commands">find a command</a>.</p></div></nav>
       <article class="paper" id="paper" data-route="townhall/crates"><h1 id="crates">Crates</h1>
-<p><img loading="lazy" src="/images/townhall/00-six-crate-models.webp" alt="Six crate models"></p>
+<p><img fetchpriority="high" src="/images/townhall/00-six-crate-models.webp" width="1640" height="740" alt="Six crate models"></p>
 <h2 id="placing-crates">Placing crates <a class="hlink" href="#placing-crates" aria-label="Link to this section">#</a></h2>
 <ol>
 <li>Take the <strong>Crate</strong> block from the creative tab and place it.</li>
@@ -345,7 +345,7 @@
 </ul>
 <p>Configuring and removing crates need <code>townhall.crate.configure</code> and <code>townhall.crate.remove</code> (operators by default).</p>
 <h2 id="opening">Opening <a class="hlink" href="#opening" aria-label="Link to this section">#</a></h2>
-<p><img loading="lazy" src="/images/townhall/02-crate-preview.webp" alt="See every prize first"></p>
+<p><img loading="lazy" src="/images/townhall/02-crate-preview.webp" width="748" height="690" alt="See every prize first"></p>
 <ul>
 <li><strong>Previewing:</strong> left-click a crate, or right-click it without a key, to see every prize in its rarity&#39;s colour. Hover a prize for its exact chance.</li>
 <li><strong>Opening:</strong> right-click with a key, or press <strong>Open</strong>. A reel races past the marker, slows down and lands on your prize. Sneak while clicking to skip the spin.</li>
@@ -354,7 +354,7 @@
 <li><strong>Virtual keys:</strong> keys that didn&#39;t fit in your inventory are used automatically. <code>/keys</code> lists them.</li>
 </ul>
 <h2 id="the-catalogue">The catalogue <a class="hlink" href="#the-catalogue" aria-label="Link to this section">#</a></h2>
-<p><img loading="lazy" src="/images/townhall/01-crate-catalog.webp" alt="Crate catalogue"></p>
+<p><img loading="lazy" src="/images/townhall/01-crate-catalog.webp" width="748" height="690" alt="Crate catalogue"></p>
 <p><code>/crates</code> lists every crate with key totals and how many times you&#39;ve opened each. Pick one to see its prizes.</p>
 <ul>
 <li><strong>inCatalog:</strong> set <code>false</code> to hide a crate.</li>
@@ -393,7 +393,7 @@
       <a class="prev" href="/townhall/voting"><small>Previous</small>Voting</a>
       <a class="next" href="/townhall/commands"><small>Next</small>Commands</a>
     </nav>
-    <p class="page-meta">Something wrong or missing? <a href="https://github.com/voidpulsaryt/Voidpulsar-Mod-Wiki/edit/main/townhall/crates.md" target="_blank" rel="noopener">Edit this page on GitHub</a> or tell us on <a href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener">Discord</a>.</p></article>
+    <p class="page-meta">Updated <time datetime="2026-12-20">December 20, 2026</time>. Something wrong or missing? <a href="https://github.com/voidpulsaryt/Voidpulsar-Mod-Wiki/edit/main/townhall/crates.md" target="_blank" rel="noopener">Edit this page on GitHub</a> or tell us on <a href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener">Discord</a>.</p></article>
     </div>
   </section>
 </main>
