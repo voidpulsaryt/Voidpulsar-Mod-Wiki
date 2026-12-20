@@ -446,7 +446,7 @@
   async function showDoc(mod, page, anchor) {
     $("#side").innerHTML = sideHTML(mod, page);
     const paper = $("#paper");
-    const path = `${mod}/${page}.md`;
+    const path = `${mod}/${page === "index" ? "README" : page}.md`;
     paper.innerHTML = `<p class="loading">Opening ${esc(GUIDES[mod][1].find((p) => p[0] === page)?.[1] || "page")}…</p>`;
     try {
       if (!cache[path]) {
@@ -474,6 +474,7 @@
       if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; return; }
       const m = href.match(/^(?:\.\.\/)?(?:(shopfront|townhall)\/)?([\w-]+)\.md(?:#([\w-]+))?$/);
       if (m) {
+        if (m[2] === "README") m[2] = "index";
         const toMod = m[1] || (href.startsWith("../") ? "" : mod);
         if (!toMod && m[2] === "index") { a.setAttribute("href", "#/"); return; }
         a.setAttribute("href", `#/${toMod || mod}${m[2] === "index" ? "" : "/" + m[2]}${m[3] ? "~" + m[3] : ""}`);
