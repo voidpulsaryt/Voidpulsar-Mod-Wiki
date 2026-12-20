@@ -121,7 +121,7 @@
       shown += keys.length;
       const sid = "sec-" + (s.name || "general").replace(/\./g, "-");
       const nChanged = s.keys.filter((k) => isChanged(s, k)).length;
-      toc.push(`<a href="#/config~${sid}" data-sec="${sid}">${esc(secTitle(s.name))}${nChanged ? ` <b>${nChanged}</b>` : ""}</a>`);
+      toc.push(`<a href="#${sid}" data-sec="${sid}">${esc(secTitle(s.name))}${nChanged ? ` <b>${nChanged}</b>` : ""}</a>`);
       const perms = s.keys.every((k) => k.type === "choice" && k.choices.join() === "EVERYONE,OP,DISABLED");
       html += `<section class="cfg-sec${perms ? " perms" : ""}" id="${sid}"><header><h3>${esc(secTitle(s.name))}</h3>${s.about ? `<p>${esc(s.about)}</p>` : ""}${perms ? `<p class="setall">Set every command here to <button data-all="${esc(s.name)}" data-v="EVERYONE">Everyone</button> <button data-all="${esc(s.name)}" data-v="OP">Ops</button> <button data-all="${esc(s.name)}" data-v="DISABLED">Off</button></p>` : ""}</header>`;
       for (const k of keys) {
@@ -306,13 +306,13 @@
     if (!started) {
       started = true;
       try {
-        DATA = await (await fetch("assets/data/configs.json")).json();
+        DATA = await (await fetch("/assets/data/configs.json")).json();
       } catch {
         $("#cfg-form").innerHTML = '<p class="empty">The settings list didn\'t load. Refresh the page to try again.</p>';
         started = false;
         return;
       }
-      $("#cfg-files").innerHTML = FILES.map((f) => `<button role="tab" data-f="${f}" aria-selected="false"><img src="assets/tex/${DATA[f].mod.toLowerCase()}/logo.png" alt="" width="22" height="22"><span>${DATA[f].file.split("/").pop()}</span></button>`).join("");
+      $("#cfg-files").innerHTML = FILES.map((f) => `<button role="tab" data-f="${f}" aria-selected="false"><img src="/assets/tex/${DATA[f].mod.toLowerCase()}/logo.png" alt="" width="22" height="22"><span>${DATA[f].file.split("/").pop()}</span></button>`).join("");
       values = store.get("vp-cfg-" + file) || {};
       bind();
       render();

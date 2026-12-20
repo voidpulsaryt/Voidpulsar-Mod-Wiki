@@ -1,0 +1,144 @@
+// Builds a real HTML page for every address on the site, so search engines and link previews see each page's content
+// without running JavaScript. Run after changing a guide, the template or assets/site-data.js:
+//   node scripts/prerender.mjs
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { execSync } from "node:child_process";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const VP = require(join(ROOT, "assets/site-data.js"));
+const { marked } = require(join(ROOT, "assets/marked.min.js"));
+const { GUIDES, CMDS, SHOTS, SITE, esc, stripTags, slug } = VP;
+const TEMPLATE = readFileSync(join(ROOT, "scripts/template.html"), "utf8");
+const today = new Date().toISOString().slice(0, 10);
+
+const lastChanged = (file) => {
+  try { return execSync(`git log -1 --format=%cs -- "${file}"`, { cwd: ROOT }).toString().trim() || today; } catch { return today; }
+};
+function describe(md, fallback) {
+  // the first real paragraph of a page, as plain text, cut at a word near 158 characters
+  const text = md.split(/\n\s*\n/).map((b) => b.trim())
+    .filter((b) => b && !/^(#|!\[|\||```|---|>)/.test(b))
+    .map((b) => stripTags(marked.parseInline(b.replace(/^[-*\d.]+\s+/gm, "")).replace(/\n/g, " ")))[0] || fallback;
+  if (text.length <= 158) return text;
+  return text.slice(0, 156).replace(/\s+\S*$/, "") + "…";
+}
+
+const softwareApp = (mod) => ({
+  "@type": "SoftwareApplication",
+  "@id": `${SITE.url}/${mod}#mod`,
+  name: GUIDES[mod][0],
+  applicationCategory: "GameApplication",
+  applicationSubCategory: "Minecraft mod",
+  operatingSystem: "Minecraft Java Edition 1.21.1 with NeoForge",
+  softwareVersion: SITE.versions[mod],
+  url: `${SITE.url}/${mod}`,
+  downloadUrl: SITE.curseforge[mod],
+  sameAs: [SITE.curseforge[mod]],
+  description: mod === "shopfront"
+    ? "An add-on for Lightman's Currency: shop furniture that trades, a rentable Market dimension, staff, billboards, village markets and a server Shop Terminal."
+    : "Voting with a built-in Votifier listener, crates with a spinning reel, homes, warps, teleport requests, kits and moderation for NeoForge servers.",
+  author: { "@type": "Person", name: "Voidpulsar" },
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+});
+const crumbs = (items) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE.url + path })),
+});
+
+const pages = [];
+const add = (p) => pages.push(p);
+
+add({ path: "/", file: "index.html", view: "home", title: "Voidpulsar Mods: guides for Shopfront and Townhall",
+  description: "Guides for Shopfront and Townhall, NeoForge 1.21.1 mods for Minecraft servers: shops and a Market dimension for Lightman's Currency, plus voting, crates and server commands.",
+  image: "/assets/og/home.png", ld: [{ "@type": "WebSite", "@id": SITE.url + "/#site", name: SITE.name, url: SITE.url + "/" }, softwareApp("shopfront"), softwareApp("townhall")] });
+add({ path: "/play", file: "play.html", view: "play", title: "Try the mods: Voidpulsar Mods",
+  description: "Open a Townhall crate, price items the way Shopfront's Shop Terminal does, and fill villager supply requests, all in your browser.", image: "/assets/og/home.png" });
+add({ path: "/commands", file: "commands.html", view: "commands", title: "Find a command: Voidpulsar Mods",
+  description: `All ${CMDS.length} Shopfront and Townhall commands in one searchable list, with what each one does. Click a command to copy it.`, image: "/assets/og/home.png" });
+add({ path: "/config", file: "config.html", view: "config", title: "Config editor: Voidpulsar Mods",
+  description: "Edit Townhall and Shopfront config files with switches and sliders, watch the TOML file change as you go, then download it for your server.", image: "/assets/og/home.png" });
+add({ path: "/screens", file: "screens.html", view: "screens", title: "Screenshots: Voidpulsar Mods",
+  description: `${SHOTS.length} in-game screenshots of Shopfront and Townhall: crates, the Shop Terminal, village markets, the Market dimension and every menu.`, image: "/assets/og/home.png" });
+
+const search = [];
+for (const mod of Object.keys(GUIDES)) {
+  for (const [page, label] of GUIDES[mod][1]) {
+    const file = VP.guideFile(mod, page);
+    const md = VP.cleanMarkdown(readFileSync(join(ROOT, file), "utf8"));
+    const html = VP.finishGuideHTML(marked.parse(md), mod, page);
+    const h1 = stripTags((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [, label])[1]);
+    const path = VP.guidePath(mod, page);
+    const title = VP.docTitle(mod, page, h1);
+    const description = describe(md, `${label} in the ${GUIDES[mod][0]} guide.`);
+    const trail = [["Home", "/"], [`${GUIDES[mod][0]} guide`, `/${mod}`]];
+    if (page !== "index") trail.push([label, path]);
+    add({ path, file: page === "index" ? `${mod}/index.html` : `${mod}/${page}.html`, view: "docs", mod, page, html, title, description,
+      image: `/assets/og/${mod}.png`, type: page === "index" ? "website" : "article", modified: lastChanged(file),
+      ld: [page === "index" ? softwareApp(mod) : { "@type": "TechArticle", headline: h1, description, url: SITE.url + path, dateModified: lastChanged(file), inLanguage: "en", about: { "@id": `${SITE.url}/${mod}#mod` }, isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.url + "/" } }, crumbs(trail)] });
+    // search index: one entry per section, split at h2/h3
+    const parts = html.split(/(?=<h[23] id=")/);
+    for (const part of parts) {
+      const hm = part.match(/^<h([123]) id="([^"]+)">([\s\S]*?)<\/h\1>/) || part.match(/<h(1) id="([^"]+)">([\s\S]*?)<\/h1>/);
+      const heading = hm ? stripTags(hm[3]).replace(/\s*#$/, "").trim() : h1;
+      const body = stripTags(part.replace(/<nav class="pager"[\s\S]*$/, "").replace(/<h[123][^>]*>[\s\S]*?<\/h[123]>/g, " ")).replace(/\s+/g, " ").trim();
+      if (!body && !hm) continue;
+      search.push({ m: mod, p: page, t: label, h: heading, a: hm && hm[1] !== "1" ? hm[2] : "", x: body.slice(0, 1200) });
+    }
+  }
+}
+add({ path: "/404", file: "404.html", view: "missing", title: "Page not found: Voidpulsar Mods", description: "This page doesn't exist.", image: "/assets/og/home.png", noindex: true });
+
+function build(p) {
+  let h = TEMPLATE;
+  const url = SITE.url + (p.path === "/" ? "/" : p.path);
+  const head = [
+    `<title>${esc(p.title)}</title>`,
+    `<meta name="description" content="${esc(p.description)}">`,
+    p.noindex ? `<meta name="robots" content="noindex">` : `<link rel="canonical" href="${url}">`,
+    `<meta property="og:type" content="${p.type || "website"}">`,
+    `<meta property="og:site_name" content="${SITE.name}">`,
+    `<meta property="og:title" content="${esc(p.title)}">`,
+    `<meta property="og:description" content="${esc(p.description)}">`,
+    `<meta property="og:url" content="${url}">`,
+    `<meta property="og:image" content="${SITE.url}${p.image}">`,
+    `<meta property="og:image:width" content="1200">`,
+    `<meta property="og:image:height" content="630">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+    p.ld ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": p.ld }).replace(/</g, "\\u003c")}</script>` : "",
+  ].filter(Boolean).join("\n");
+  h = h.replace(/<title>[\s\S]*?<\/title>\n<meta name="description"[^>]*>/, head);
+  // show this page's view
+  h = h.replace('<section id="view-home" class="view">', '<section id="view-home" class="view" hidden>');
+  h = h.replace(`<section id="view-${p.view}" class="view" hidden>`, `<section id="view-${p.view}" class="view">`);
+  const top = p.path.split("/")[1] || "";
+  h = h.replace(/(<nav class="links"[\s\S]*?<\/nav>)/, (nav) => nav.replace(`<a href="/${top}">`, `<a href="/${top}" aria-current="page">`));
+  if (p.view === "docs") {
+    h = h.replace('<nav class="side" id="side" aria-label="Guide pages"></nav>', `<nav class="side" id="side" aria-label="Guide pages">${VP.sideHTML(p.mod, p.page)}</nav>`);
+    h = h.replace('<article class="paper" id="paper" aria-live="polite"></article>', `<article class="paper" id="paper" data-route="${p.mod}/${p.page}">${p.html}</article>`);
+  }
+  if (p.view === "commands") {
+    h = h.replace('<p class="count" id="cmd-count" aria-live="polite"></p>', `<p class="count" id="cmd-count" aria-live="polite">${CMDS.length} commands</p>`);
+    h = h.replace('<ul class="cmds" id="cmds"></ul>', `<ul class="cmds" id="cmds">${CMDS.map(VP.cmdHTML).join("")}</ul>`);
+  }
+  if (p.view === "screens") h = h.replace('<div class="shots" id="shots"></div>', `<div class="shots" id="shots">${SHOTS.map(VP.shotHTML).join("")}</div>`);
+  return h;
+}
+
+for (const p of pages) {
+  const out = join(ROOT, p.file);
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, build(p));
+}
+writeFileSync(join(ROOT, "assets/data/search.json"), JSON.stringify(search));
+const listed = pages.filter((p) => !p.noindex);
+writeFileSync(join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${listed.map((p) => `  <url><loc>${SITE.url}${p.path === "/" ? "/" : p.path}</loc><lastmod>${p.modified || today}</lastmod></url>`).join("\n")}
+</urlset>
+`);
+writeFileSync(join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
+console.log(`${pages.length} pages, ${search.length} search entries, sitemap with ${listed.length} addresses`);

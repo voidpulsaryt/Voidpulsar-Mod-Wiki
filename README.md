@@ -37,3 +37,14 @@ Both mods work on their own. Together they connect:
 **Need help or have an idea?** Join the [Discord](https://discord.com/invite/tg8KJkvxUn). **Like the mods?** You can support development on [PayPal](https://paypal.me/KameronBENNETT672).
 
 [Wiki home](README.md) · [Shopfront](shopfront/README.md) · [Townhall](townhall/README.md)
+
+## Building the site
+
+Every address (like `/townhall/crates`) is a real HTML page, so search engines and Discord link previews can read it. After editing a guide, `scripts/template.html` or `assets/site-data.js`, rebuild the pages and commit the result:
+
+```
+node scripts/prerender.mjs
+```
+
+That also writes `sitemap.xml`, `robots.txt` and the search index. The site's address is set in `assets/site-data.js` (`SITE.url`); change it there if the Vercel project or domain changes, then rebuild. The pixel icons come from `scripts/icons.py`.
+

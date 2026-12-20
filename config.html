@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Config editor: Voidpulsar Mods</title>
+<meta name="description" content="Edit Townhall and Shopfront config files with switches and sliders, watch the TOML file change as you go, then download it for your server.">
+<link rel="canonical" href="https://voidpulsar-mods.vercel.app/config">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Voidpulsar Mods">
+<meta property="og:title" content="Config editor: Voidpulsar Mods">
+<meta property="og:description" content="Edit Townhall and Shopfront config files with switches and sliders, watch the TOML file change as you go, then download it for your server.">
+<meta property="og:url" content="https://voidpulsar-mods.vercel.app/config">
+<meta property="og:image" content="https://voidpulsar-mods.vercel.app/assets/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1424">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="brand" href="/" aria-label="Voidpulsar Mods home">
+    <svg viewBox="0 0 16 16" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true"><rect width="16" height="16" fill="#1d2742"/><rect x="3" y="6" width="10" height="8" fill="#f3e8cf"/><rect x="2" y="4" width="12" height="2" fill="#b8402f"/><rect x="7" y="9" width="2" height="5" fill="#1d2742"/><rect x="7" y="1" width="2" height="3" fill="#f0be3a"/></svg>
+    <span>Voidpulsar Mods</span>
+  </a>
+  <nav class="links" aria-label="Main">
+    <a href="/shopfront">Shopfront</a>
+    <a href="/townhall">Townhall</a>
+    <a href="/play">Play</a>
+    <a href="/commands">Commands</a>
+    <a href="/config" aria-current="page">Config<span class="lg"> editor</span></a>
+    <a href="/screens">Screenshots</a>
+  </nav>
+  <button class="search-btn" id="search-open" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M6 1h4v1h1v1h1v4h-1v1h-1v1H6V8H5V7H4V3h1V2h1zm0 2v1H5v2h1v1h4V6h1V4h-1V3zM4 9h2v1H5v1H4v1H3v1H2v-1H1v-1h1v-1h1V9z"/></svg><span>Search</span><kbd>/</kbd></button>
+  <div class="cta">
+    <a class="btn discord" href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener">Discord</a>
+    <a class="btn donate" href="https://paypal.me/KameronBENNETT672" target="_blank" rel="noopener">Donate</a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- ============================================================ home -->
+  <section id="view-home" class="view" hidden>
+    <div class="street-wrap">
+      <div id="street" class="street" role="img" aria-label="A pixel-art market street at night with the Shopfront shop and the Townhall hall"></div>
+      <div class="street-copy">
+        <h1>Two mods for a server with a real economy.</h1>
+        <p>Walk into a building to read its guide. <b>Shopfront</b> turns Lightman's Currency into a shopping town. <b>Townhall</b> runs your votes, crates and everyday commands.</p>
+      </div>
+      <div id="bubble" class="bubble" hidden></div>
+    </div>
+
+    <div class="doors">
+      <section class="door door-shop" aria-labelledby="door-shop">
+        <img class="door-logo" src="/assets/tex/shopfront/logo.png" alt="" width="64" height="64">
+        <h2 class="door-name" id="door-shop">Shopfront</h2>
+        <p class="door-text">An add-on for Lightman's Currency. Shop furniture that works as real traders, a Market dimension where players rent plots, staff with salaries, billboards, village markets and a server Shop Terminal.</p>
+        <p class="door-ver">Version <b data-ver="shopfront">1.18.0</b> for Minecraft 1.21.1. Needs Lightman's Currency 2.3.</p>
+        <p class="door-links"><a class="door-go" href="/shopfront">Read the guide</a> <a class="door-dl" href="https://www.curseforge.com/minecraft/mc-mods/shopfront" target="_blank" rel="noopener">Download on CurseForge</a></p>
+      </section>
+      <section class="door door-hall" aria-labelledby="door-hall">
+        <img class="door-logo" src="/assets/tex/townhall/logo.png" alt="" width="64" height="64">
+        <h2 class="door-name" id="door-hall">Townhall</h2>
+        <p class="door-text">Voting with its own built-in Votifier listener, crates with a spinning reel, homes, warps, <code>/tpa</code>, kits and moderation. Every command has a LuckPerms node.</p>
+        <p class="door-ver">Version <b data-ver="townhall">1.2.1</b> for Minecraft 1.21.1. Lightman's Currency and Flan are optional.</p>
+        <p class="door-links"><a class="door-go" href="/townhall">Read the guide</a> <a class="door-dl" href="https://www.curseforge.com/minecraft/mc-mods/townhall" target="_blank" rel="noopener">Download on CurseForge</a></p>
+      </section>
+    </div>
+
+    <section class="ingame" aria-labelledby="ingame-h">
+      <h2 id="ingame-h">In the game</h2>
+      <div class="ingame-grid">
+        <figure class="big"><a href="/screens"><img src="/images/shopfront/village-market-clean.webp" alt="A Shopfront market hall in a plains village, with stalls under a wooden roof" width="1600" height="720" loading="lazy"></a>
+          <figcaption>A market hall that Shopfront generated in a plains village. Each stall is a merchant who sells and buys for coins.</figcaption></figure>
+        <figure><a href="/screens"><img src="/images/townhall/00-six-crate-models.png" alt="Townhall's six crate models in a row with their names above them" width="1640" height="740" loading="lazy"></a>
+          <figcaption>Townhall's six crate models.</figcaption></figure>
+        <figure><a href="/screens"><img src="/images/shopfront/shop-terminal.webp" alt="The Shop Terminal screen listing oak blocks with buy and sell prices" width="800" height="820" loading="lazy"></a>
+          <figcaption>The Shop Terminal, with prices worked out from recipes.</figcaption></figure>
+      </div>
+      <p class="more"><a href="/screens">See all 35 screenshots</a></p>
+    </section>
+
+    <div class="home-split">
+      <section aria-labelledby="together-h">
+        <h2 id="together-h">Using both</h2>
+        <p>They share Lightman's Currency bank accounts, so money from votes, crates, shops, the Shop Terminal and villager requests all lands in one place. A Townhall crate or vote reward can hand out Shopfront Market rent and shop promotions, and both respect Flan claims.</p>
+        <table class="install">
+          <caption>What to install</caption>
+          <thead><tr><th scope="col"></th><th scope="col">Shopfront</th><th scope="col">Townhall</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Minecraft</th><td>1.21.1</td><td>1.21.1</td></tr>
+            <tr><th scope="row">NeoForge</th><td>21.1.197 or newer</td><td>21.1.197 or newer</td></tr>
+            <tr><th scope="row">Lightman's Currency</th><td>Required</td><td>Optional</td></tr>
+            <tr><th scope="row">Flan</th><td>Optional</td><td>Optional</td></tr>
+            <tr><th scope="row">Where</th><td>Server and every client</td><td>Server and every client</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section aria-labelledby="tools-h">
+        <h2 id="tools-h">Tools on this site</h2>
+        <dl class="tools">
+          <dt><a href="/config">Config editor</a></dt><dd>Change either mod's settings with switches and sliders, then download the finished file.</dd>
+          <dt><a href="/commands">Command finder</a></dt><dd>All 95 commands from both mods. Search, then click one to copy it.</dd>
+          <dt><a href="/play">Try the mods</a></dt><dd>Open a Townhall crate, price an item the way the Shop Terminal does, and fill villager requests.</dd>
+          <dt><a href="/screens">Screenshots</a></dt><dd>Every screen and building, taken in game.</dd>
+        </dl>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============================================================ play -->
+  <section id="view-play" class="view" hidden>
+    <div class="page-head">
+      <h1>Try the mods in your browser</h1>
+      <p>Three small toys built from real features. The numbers are the mods' defaults.</p>
+    </div>
+
+    <article class="toy crate-toy" aria-labelledby="crate-title">
+      <div class="toy-copy">
+        <h2 id="crate-title">Open a crate</h2>
+        <p>Townhall's crates spin a reel that slows down and lands on your prize. The server picks the prize the moment the key is used, so closing the screen early never loses it. Drag the crate to turn it.</p>
+        <div class="seg" role="radiogroup" aria-label="Crate">
+          <button role="radio" aria-checked="true" data-crate="vote">Vote Crate</button>
+          <button role="radio" aria-checked="false" data-crate="legendary">Legendary Crate</button>
+        </div>
+        <p class="sub" id="style-label">Crate model</p>
+        <div class="styles" id="styles" role="radiogroup" aria-labelledby="style-label"></div>
+        <p class="tally" id="tally" aria-live="polite">No crates opened yet.</p>
+      </div>
+      <div class="crate-stage">
+        <div class="crate-scene" id="crate-scene">
+          <div class="crate-name" id="crate-name">Vote Crate</div>
+          <div class="beam" id="beam" aria-hidden="true"></div>
+          <div class="crate3d" id="crate3d" role="img" aria-label="A Townhall crate"></div>
+          <div class="crate-shadow" aria-hidden="true"></div>
+        </div>
+        <div class="th-gui">
+          <div class="th-title" id="gui-title">Vote Crate</div>
+          <div class="reel-window">
+            <div class="marker" aria-hidden="true"></div>
+            <div class="reel" id="reel"></div>
+          </div>
+          <div class="won" id="won" aria-live="polite">Use a key to open the crate.</div>
+          <div class="th-bar" aria-hidden="true"><i id="th-bar"></i></div>
+        </div>
+        <button class="btn big keybtn" id="open-crate"><img src="/assets/tex/townhall/crate_key.png" alt="" width="32" height="32">Open with a key</button>
+      </div>
+    </article>
+
+    <article class="toy worth-toy" aria-labelledby="worth-title">
+      <div class="toy-copy">
+        <h2 id="worth-title">What's it worth?</h2>
+        <p>Shopfront gives every item a value from its recipe: the ingredients, plus a markup for the work. The Shop Terminal sells at value × 1.5 and buys back at value × 0.4. Move the sliders to see what your config would do.</p>
+        <label class="pick">Item
+          <select id="worth-item"></select>
+        </label>
+        <div class="sliders">
+          <label>Craft markup <output id="o-craft">1.1</output><input type="range" id="s-craft" min="1" max="1.6" step="0.05" value="1.1"></label>
+          <label>Buy markup <output id="o-buy">1.5</output><input type="range" id="s-buy" min="1" max="3" step="0.1" value="1.5"></label>
+          <label>Sell rate <output id="o-sell">0.4</output><input type="range" id="s-sell" min="0" max="1" step="0.05" value="0.4"></label>
+        </div>
+      </div>
+      <div class="worth-out">
+        <div class="mc-panel terminal" aria-label="Shop Terminal">
+          <div class="mc-head"><span>Shop Terminal</span><span class="bank">Bank: 2i9c</span></div>
+          <div class="term-row">
+            <span class="em" id="t-icon" aria-hidden="true"></span>
+            <span class="t-text"><span class="t-name" id="t-name"></span><span class="t-price" id="t-price"></span></span>
+            <span class="t-left" id="t-left"></span>
+            <span class="mc-btn" aria-hidden="true">Buy</span><span class="mc-btn" aria-hidden="true">Sell</span>
+          </div>
+          <div class="prices">
+            <div><span>Worth</span><strong id="p-value"></strong></div>
+            <div><span>Terminal sells for</span><strong id="p-buy"></strong></div>
+            <div><span>Terminal buys for</span><strong id="p-sell"></strong></div>
+          </div>
+        </div>
+        <p class="warn" id="worth-warn" hidden>Sell rate is above the buy markup: players could buy and sell back for profit.</p>
+        <details class="how-worked" open>
+          <summary>How the value is worked out</summary>
+          <div class="tree" id="worth-tree"></div>
+        </details>
+      </div>
+    </article>
+
+    <article class="toy villager-toy" aria-labelledby="vill-title">
+      <div class="toy-copy">
+        <h2 id="vill-title">Help the villagers</h2>
+        <p>With Shopfront, villagers ask for goods that fit their job and pay 1.5× what the goods are worth. Pick a stack from your hotbar, then the villager who wants it. Each delivery also wins you a heart (better prices).</p>
+        <p class="score"><span id="coins">0c</span> earned <span id="hearts" aria-label="0 of 5 hearts"></span></p>
+        <p class="msg" id="vill-msg" aria-live="polite">Pick a stack to start.</p>
+      </div>
+      <div class="vill-stage">
+        <div class="villagers" id="villagers"></div>
+        <div class="hotbar" id="hotbar" role="listbox" aria-label="Hotbar"></div>
+        <button class="btn ghost" id="refill">New hotbar</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============================================================ commands -->
+  <section id="view-commands" class="view" hidden>
+    <div class="page-head">
+      <h1>Find a command</h1>
+      <p>Type what you want to do, like "home", "pay" or "rent". Click a command to copy it.</p>
+    </div>
+    <div class="finder">
+      <input id="cmd-q" type="search" placeholder="Search commands" aria-label="Search commands" autocomplete="off">
+      <div class="seg" role="radiogroup" aria-label="Mod">
+        <button role="radio" aria-checked="true" data-mod="all">Both</button>
+        <button role="radio" aria-checked="false" data-mod="Shopfront">Shopfront</button>
+        <button role="radio" aria-checked="false" data-mod="Townhall">Townhall</button>
+      </div>
+    </div>
+    <p class="count" id="cmd-count" aria-live="polite"></p>
+    <ul class="cmds" id="cmds"></ul>
+  </section>
+
+  <!-- ============================================================ config editor -->
+  <section id="view-config" class="view">
+    <div class="page-head">
+      <h1>Config editor</h1>
+      <p>Change a setting and watch the file update on the right. When it looks right, download it and put it where it says, then restart the server. Your changes are kept in this browser.</p>
+    </div>
+    <div class="cfg">
+      <div class="cfg-files" id="cfg-files" role="tablist" aria-label="Config file"></div>
+      <p class="cfg-where" id="cfg-where"></p>
+      <div class="cfg-tools">
+        <input id="cfg-q" type="search" placeholder="Search settings" aria-label="Search settings" autocomplete="off">
+        <label class="check"><input type="checkbox" id="cfg-changed"> Only changed</label>
+        <label class="btn ghost file-btn">Open my file<input type="file" id="cfg-import" accept=".toml,text/plain"></label>
+        <button class="btn ghost" id="cfg-paste">Paste my file</button>
+        <button class="btn ghost" id="cfg-reset">Reset all</button>
+      </div>
+      <div class="cfg-pastebox" id="cfg-pastebox" hidden>
+        <textarea rows="6" aria-label="Paste your config file" placeholder="Paste the contents of your .toml file here"></textarea>
+        <button class="btn" id="cfg-paste-go">Load these settings</button>
+      </div>
+      <p class="cfg-note" id="cfg-note" aria-live="polite"></p>
+      <p class="count" id="cfg-count" aria-live="polite"></p>
+      <div class="cfg-grid">
+        <nav class="cfg-toc" id="cfg-toc" aria-label="Sections"></nav>
+        <div class="cfg-form" id="cfg-form"><p class="empty">Loading the settings…</p></div>
+        <aside class="cfg-out" aria-label="Your file">
+          <div class="cfg-out-head">
+            <span>Your file</span>
+            <button class="btn" id="cfg-copy">Copy</button>
+            <button class="btn" id="cfg-download">Download</button>
+          </div>
+          <ul class="cfg-checks" id="cfg-checks" hidden></ul>
+          <pre class="cfg-preview" id="cfg-preview" tabindex="0" aria-label="Generated config file"></pre>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ screenshots -->
+  <section id="view-screens" class="view" hidden>
+    <div class="page-head">
+      <h1>Screenshots</h1>
+      <p>Every screen here is from the game, taken on a test server with the mods' current versions. Click one to see it full size.</p>
+    </div>
+    <div class="shots-filter">
+      <div class="seg" role="radiogroup" aria-label="Mod">
+        <button role="radio" aria-checked="true" data-shots="all">Both</button>
+        <button role="radio" aria-checked="false" data-shots="Shopfront">Shopfront</button>
+        <button role="radio" aria-checked="false" data-shots="Townhall">Townhall</button>
+      </div>
+    </div>
+    <div class="shots" id="shots"></div>
+  </section>
+
+  <dialog class="search" id="search" aria-label="Search the guides">
+    <form method="dialog" class="search-top" role="search">
+      <input id="search-q" type="search" placeholder="Search guides and commands" aria-label="Search guides and commands" autocomplete="off" aria-controls="search-results">
+      <button class="btn ghost" value="close">Close</button>
+    </form>
+    <ul class="search-results" id="search-results" role="listbox" aria-label="Results"></ul>
+    <p class="search-hint" id="search-hint">Try "vote party", "rent", "/tpa" or "luckperms".</p>
+  </dialog>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+    <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+    <div class="lb-nav">
+      <button class="btn ghost" id="lb-prev">Previous</button>
+      <button class="btn ghost" id="lb-close">Close</button>
+      <button class="btn ghost" id="lb-next">Next</button>
+    </div>
+  </dialog>
+
+  <!-- ============================================================ missing page -->
+  <section id="view-missing" class="view" hidden>
+    <div class="page-head">
+      <h1>There's no page here</h1>
+      <p>The address may be mistyped, or the page has moved. Try one of these:</p>
+      <ul class="missing-links">
+        <li><a href="/shopfront">Shopfront guide</a></li>
+        <li><a href="/townhall">Townhall guide</a></li>
+        <li><a href="/commands">Find a command</a></li>
+        <li><a href="/">The home page</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ docs -->
+  <section id="view-docs" class="view" hidden>
+    <div class="docs">
+      <nav class="side" id="side" aria-label="Guide pages"></nav>
+      <article class="paper" id="paper" aria-live="polite"></article>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-main">
+    <p><b>Shopfront</b> and <b>Townhall</b> are made by Voidpulsar. Questions, bug reports and ideas go in the <a href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener">Discord</a>. If the mods help your server, you can <a href="https://paypal.me/KameronBENNETT672" target="_blank" rel="noopener">support development on PayPal</a>.</p>
+  </div>
+  <nav class="foot-links" aria-label="Footer">
+    <a href="/shopfront">Shopfront guide</a>
+    <a href="/townhall">Townhall guide</a>
+    <a href="https://www.curseforge.com/minecraft/mc-mods/shopfront" target="_blank" rel="noopener">Shopfront on CurseForge</a>
+    <a href="https://www.curseforge.com/minecraft/mc-mods/townhall" target="_blank" rel="noopener">Townhall on CurseForge</a>
+    <a href="https://github.com/voidpulsaryt/Voidpulsar-Mod-Wiki" target="_blank" rel="noopener">These pages on GitHub</a>
+  </nav>
+  <p class="fine">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script src="/assets/marked.min.js"></script>
+<script src="/assets/site-data.js"></script>
+<script src="/assets/icons.js"></script>
+<script src="/assets/config.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

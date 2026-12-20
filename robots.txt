@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://voidpulsar-mods.vercel.app/sitemap.xml

@@ -1,5 +1,9 @@
 /* Voidpulsar Mods site: the street, the toys, the command finder and the guide reader. No build step. */
 (() => {
+  const { GUIDES, CMDS, SHOTS } = window.VP;
+  const ico = (n, cls = "px") => n.startsWith("tex:")
+    ? `<img class="${cls}" src="/assets/tex/${n.slice(4)}.png" alt="">`
+    : `<img class="${cls}" src="data:image/svg+xml,${encodeURIComponent(window.VP_ICONS[n] || "")}" alt="">`;
   "use strict";
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -80,7 +84,7 @@
     shop += px(72, 100, 42, 8, "#8a5a33") + px(74, 96, 4, 4, "#e05a47") + px(80, 95, 5, 5, "#6fd8e0") + px(88, 96, 4, 4, "#f0c63a") + px(95, 95, 6, 5, "#c9894a") + px(104, 96, 4, 4, "#4f9a5e");
     shop += px(122, 86, 18, 32, "#3a2618") + px(124, 88, 14, 30, "#5a3a24") + px(135, 102, 2, 2, "#f0be3a"); // door
     shop += px(118, 84, 2, 4, "#1b1f2c") + px(117, 88, 4, 4, "#ffe08a", "flick");                              // lantern
-    s += `<a class="bldg" href="#/shopfront" aria-label="Shopfront guide" tabindex="0"><g transform="translate(46,0)">${shop}</g></a>`;
+    s += `<a class="bldg" href="/shopfront" aria-label="Shopfront guide" tabindex="0"><g transform="translate(46,0)">${shop}</g></a>`;
 
     // ------------- Townhall: a stone hall with a clock tower
     let hall = "";
@@ -97,7 +101,7 @@
     for (let wy = 74; wy < 108; wy += 18) for (const wx of [186, 202, 234, 250]) hall += px(wx, wy, 6, 10, "#ffd87a", "lit");
     hall += px(214, 88, 16, 26, "#3b2f2a") + px(216, 90, 12, 24, "#5a463c") + px(226, 102, 1, 2, "#f0be3a");
     hall += px(168, 114, 108, 2, "#a7afc2") + px(164, 116, 116, 2, "#b5bccd");
-    s += `<a class="bldg" href="#/townhall" aria-label="Townhall guide" tabindex="0"><g transform="translate(40,0)">${hall}</g></a>`;
+    s += `<a class="bldg" href="/townhall" aria-label="Townhall guide" tabindex="0"><g transform="translate(40,0)">${hall}</g></a>`;
 
     // bunting across the street
     const cols = ["#b8402f", "#f0be3a", "#f3e8cf", "#4f9a5e", "#5c8ad2"];
@@ -155,7 +159,7 @@
     const talk = () => {
       const r = REQUESTS[rand(0, REQUESTS.length - 1)];
       const bubble = $("#bubble"), wrap = $(".street-wrap").getBoundingClientRect(), box = v.getBoundingClientRect();
-      bubble.innerHTML = `<b>${r[0]}:</b> "Could you bring me ${r[1]}? I'll pay ${r[2]}." <br><a href="#/play">Help the villagers</a>`;
+      bubble.innerHTML = `<b>${r[0]}:</b> "Could you bring me ${r[1]}? I'll pay ${r[2]}." <br><a href="/play">Help the villagers</a>`;
       bubble.hidden = false;
       const left = Math.max(8, Math.min(wrap.width - 270, box.left - wrap.left - 120));
       bubble.style.left = left + "px";
@@ -173,12 +177,12 @@
   const RARITY = { common: ["Common", "#9aa3b5"], uncommon: ["Uncommon", "#55d16a"], rare: ["Rare", "#55a9ff"], epic: ["Epic", "#c46bff"], legendary: ["Legendary", "#ffb52e"] };
   const CRATES = {
     vote: [
-      ["🍞", "32 Bread", "common", 30, 32], ["⛓️", "16 Iron Ingots", "common", 26, 16], ["🪙", "5 iron coins", "uncommon", 16], ["🔥", "16 Torches", "common", 20, 16],
-      ["💎", "4 Diamonds", "rare", 7, 4], ["🍎", "Golden Apple", "rare", 5], ["🗝️", "Legendary Key", "epic", 2], ["📜", "A day of free Market rent", "uncommon", 10],
+      ["bread", "32 Bread", "common", 30, 32], ["iron_ingot", "16 Iron Ingots", "common", 26, 16], ["coin_iron", "5 iron coins", "uncommon", 16], ["torch", "16 Torches", "common", 20, 16],
+      ["diamond", "4 Diamonds", "rare", 7, 4], ["golden_apple", "Golden Apple", "rare", 5], ["tex:townhall/crate_key", "Legendary Key", "epic", 2], ["ticket", "A day of free Market rent", "uncommon", 10],
     ],
     legendary: [
-      ["💎", "16 Diamonds", "uncommon", 30, 16], ["🪙", "5 gold coins", "uncommon", 25], ["⚔️", "Enchanted Diamond Sword", "rare", 18], ["🍏", "Enchanted Golden Apple", "epic", 8],
-      ["🛡️", "Totem of Undying", "epic", 6], ["🪽", "Elytra", "legendary", 2], ["⬛", "Netherite Ingot", "legendary", 3], ["🗺️", "500 claim blocks", "rare", 14],
+      ["diamond", "16 Diamonds", "uncommon", 30, 16], ["coin_gold", "5 gold coins", "uncommon", 25], ["enchanted_sword", "Enchanted Diamond Sword", "rare", 18], ["enchanted_apple", "Enchanted Golden Apple", "epic", 8],
+      ["totem", "Totem of Undying", "epic", 6], ["elytra", "Elytra", "legendary", 2], ["netherite_ingot", "Netherite Ingot", "legendary", 3], ["map", "500 claim blocks", "rare", 14],
     ],
   };
   // The six crate models, drawn from Townhall's own block textures
@@ -203,7 +207,7 @@
       `<div class="spin" id="crate-spin">${box(0, S / 2 - BODY / 2, 0, S, BODY, S, "body")}
         <div class="glow" style="transform:translate3d(-65px,${bodyTop - 65 + 1}px,0) rotateX(90deg)"></div>
         <div class="lid" id="lid" style="transform:translate3d(0,${bodyTop}px,${-S / 2}px)"><div class="lid-in">${box(0, -LID / 2, S / 2, S, LID, S, "lidp")}</div></div>
-        <div class="plate" style="transform:translate3d(-26px,${bodyTop + 14}px,${S / 2 + 1}px)"><img src="assets/tex/townhall/crate_gem.png" alt=""></div>
+        <div class="plate" style="transform:translate3d(-26px,${bodyTop + 14}px,${S / 2 + 1}px)"><img src="/assets/tex/townhall/crate_gem.png" alt=""></div>
       </div>`;
     setStyle(style);
     turn();
@@ -212,7 +216,7 @@
   function setStyle(st) {
     style = st;
     const c = $("#crate3d");
-    for (const part of ["body", "trim", "accent"]) c.style.setProperty(`--${part}`, `url("${new URL(`assets/tex/townhall/${st}_${part}.png`, location.href).href}")`);
+    for (const part of ["body", "trim", "accent"]) c.style.setProperty(`--${part}`, `url("${new URL(`/assets/tex/townhall/${st}_${part}.png`, location.href).href}")`);
     $$("#styles button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.style === st)));
     $("#crate3d").setAttribute("aria-label", `A Townhall crate, ${STYLES.find((s) => s[0] === st)[1]} model`);
   }
@@ -309,7 +313,7 @@
     fillReel(null);
   }
   function initCrates() {
-    $("#styles").innerHTML = STYLES.map(([k, n]) => `<button role="radio" aria-checked="${k === style}" data-style="${k}"><img src="assets/tex/townhall/${k}_body.png" alt="" width="32" height="32"><img src="assets/tex/townhall/${k}_trim.png" alt="" width="16" height="16" class="mini"><span>${n}</span></button>`).join("");
+    $("#styles").innerHTML = STYLES.map(([k, n]) => `<button role="radio" aria-checked="${k === style}" data-style="${k}"><img src="/assets/tex/townhall/${k}_body.png" alt="" width="32" height="32"><img src="/assets/tex/townhall/${k}_trim.png" alt="" width="16" height="16" class="mini"><span>${n}</span></button>`).join("");
     $("#styles").addEventListener("click", (e) => { const b = e.target.closest("button[data-style]"); if (b && !spinning) { setStyle(b.dataset.style); setLid(false); } });
     buildCrate();
     dragCrate();
@@ -319,21 +323,21 @@
   }
 
   // ------------------------------------------------------------------ toy: what's it worth
-  const BASE = { raw_iron: ["🪨", "Raw Iron", 8], raw_gold: ["🟨", "Raw Gold", 25], log: ["🪵", "Oak Log", 3], charcoal: ["⚫", "Charcoal", 3], sugar_cane: ["🎋", "Sugar Cane", 1],
-    leather: ["🟫", "Leather", 5], cobblestone: ["🪨", "Cobblestone", .5], wheat: ["🌾", "Wheat", 1], egg: ["🥚", "Egg", 1], diamond: ["💎", "Diamond", 250],
-    scrap: ["🟤", "Netherite Scrap", 800], star: ["⭐", "Nether Star", 5000], obsidian: ["🟪", "Obsidian", 12], sand: ["🏖️", "Sand", .5], apple: ["🍎", "Apple", 3],
-    milk: ["🥛", "Milk Bucket", 0, "the bucket comes back"] };
+  const BASE = { raw_iron: ["raw_iron", "Raw Iron", 8], raw_gold: ["raw_gold", "Raw Gold", 25], log: ["log", "Oak Log", 3], charcoal: ["charcoal", "Charcoal", 3], sugar_cane: ["sugar_cane", "Sugar Cane", 1],
+    leather: ["leather", "Leather", 5], cobblestone: ["cobblestone", "Cobblestone", .5], wheat: ["wheat", "Wheat", 1], egg: ["egg", "Egg", 1], diamond: ["diamond", "Diamond", 250],
+    scrap: ["netherite_scrap", "Netherite Scrap", 800], star: ["nether_star", "Nether Star", 5000], obsidian: ["obsidian", "Obsidian", 12], sand: ["sand", "Sand", .5], apple: ["apple", "Apple", 3],
+    milk: ["milk", "Milk Bucket", 0, "the bucket comes back"] };
   const RECIPES = {
-    planks: ["🟧", "Oak Planks", "craft", [["log", 1]], 4], stick: ["🥢", "Stick", "craft", [["planks", 2]], 4],
-    iron: ["⛓️", "Iron Ingot", "smelt", [["raw_iron", 1]], 1], gold: ["🥇", "Gold Ingot", "smelt", [["raw_gold", 1]], 1],
-    paper: ["📜", "Paper", "craft", [["sugar_cane", 3]], 3], book: ["📘", "Book", "craft", [["paper", 3], ["leather", 1]], 1],
-    sugar: ["🍬", "Sugar", "craft", [["sugar_cane", 1]], 1], glass: ["🪟", "Glass", "smelt", [["sand", 1]], 1], stone: ["⬜", "Stone", "smelt", [["cobblestone", 1]], 1],
-    chest: ["📦", "Chest", "craft", [["planks", 8]], 1],
-    iron_sword: ["🗡️", "Iron Sword", "craft", [["iron", 2], ["stick", 1]], 1], diamond_sword: ["⚔️", "Diamond Sword", "craft", [["diamond", 2], ["stick", 1]], 1],
-    torch: ["🔥", "Torch", "craft", [["charcoal", 1], ["stick", 1]], 4], bread: ["🍞", "Bread", "craft", [["wheat", 3]], 1],
-    cake: ["🎂", "Cake", "craft", [["milk", 3], ["sugar", 2], ["egg", 1], ["wheat", 3]], 1], bookshelf: ["📚", "Bookshelf", "craft", [["planks", 6], ["book", 3]], 1],
-    hopper: ["🪣", "Hopper", "craft", [["iron", 5], ["chest", 1]], 1], golden_apple: ["🍏", "Golden Apple", "craft", [["gold", 8], ["apple", 1]], 1],
-    beacon: ["🔆", "Beacon", "craft", [["glass", 5], ["star", 1], ["obsidian", 3]], 1], netherite: ["⬛", "Netherite Ingot", "craft", [["scrap", 4], ["gold", 4]], 1],
+    planks: ["planks", "Oak Planks", "craft", [["log", 1]], 4], stick: ["stick", "Stick", "craft", [["planks", 2]], 4],
+    iron: ["iron_ingot", "Iron Ingot", "smelt", [["raw_iron", 1]], 1], gold: ["gold_ingot", "Gold Ingot", "smelt", [["raw_gold", 1]], 1],
+    paper: ["paper", "Paper", "craft", [["sugar_cane", 3]], 3], book: ["book", "Book", "craft", [["paper", 3], ["leather", 1]], 1],
+    sugar: ["sugar", "Sugar", "craft", [["sugar_cane", 1]], 1], glass: ["glass", "Glass", "smelt", [["sand", 1]], 1], stone: ["stone", "Stone", "smelt", [["cobblestone", 1]], 1],
+    chest: ["chest", "Chest", "craft", [["planks", 8]], 1],
+    iron_sword: ["iron_sword", "Iron Sword", "craft", [["iron", 2], ["stick", 1]], 1], diamond_sword: ["diamond_sword", "Diamond Sword", "craft", [["diamond", 2], ["stick", 1]], 1],
+    torch: ["torch", "Torch", "craft", [["charcoal", 1], ["stick", 1]], 4], bread: ["bread", "Bread", "craft", [["wheat", 3]], 1],
+    cake: ["cake", "Cake", "craft", [["milk", 3], ["sugar", 2], ["egg", 1], ["wheat", 3]], 1], bookshelf: ["bookshelf", "Bookshelf", "craft", [["planks", 6], ["book", 3]], 1],
+    hopper: ["hopper", "Hopper", "craft", [["iron", 5], ["chest", 1]], 1], golden_apple: ["golden_apple", "Golden Apple", "craft", [["gold", 8], ["apple", 1]], 1],
+    beacon: ["beacon", "Beacon", "craft", [["glass", 5], ["star", 1], ["obsidian", 3]], 1], netherite: ["netherite_ingot", "Netherite Ingot", "craft", [["scrap", 4], ["gold", 4]], 1],
   };
   const CHOICES = ["iron_sword", "diamond_sword", "torch", "bread", "cake", "bookshelf", "hopper", "golden_apple", "beacon", "netherite", "stone"];
   let markup = 1.1, buyM = 1.5, sellR = .4;
@@ -358,7 +362,7 @@
     const id = $("#worth-item").value, v = value(id);
     $("#worth-tree").innerHTML = nodeHTML(id, 1, 0);
     const r = RECIPES[id], buyP = Math.max(1, Math.round(v * buyM)), sellP = sellR <= 0 ? 0 : Math.max(1, Math.round(v * sellR));
-    $("#t-icon").textContent = r[0];
+    $("#t-icon").innerHTML = r[0];
     $("#t-name").textContent = r[1];
     $("#t-price").textContent = `Buy ${coinText(buyP)} · ${sellP ? "Sell " + coinText(sellP) : "Not bought"}`;
     $("#t-left").textContent = `${Math.max(2, Math.min(512, Math.floor(4000 / Math.max(v, .01))))} left`;
@@ -368,7 +372,7 @@
     $("#worth-warn").hidden = sellR < buyM;
   }
   function initWorth() {
-    $("#worth-item").innerHTML = CHOICES.map((id) => `<option value="${id}">${RECIPES[id][0]} ${RECIPES[id][1]}</option>`).join("");
+    $("#worth-item").innerHTML = CHOICES.map((id) => `<option value="${id}">${RECIPES[id][1]}</option>`).join("");
     const bind = (s, o, set) => $(s).addEventListener("input", (e) => { set(parseFloat(e.target.value)); $(o).textContent = e.target.value; renderWorth(); });
     bind("#s-craft", "#o-craft", (v) => (markup = v));
     bind("#s-buy", "#o-buy", (v) => (buyM = v));
@@ -378,14 +382,16 @@
   }
 
   // ------------------------------------------------------------------ toy: villagers
-  const GOODS = { wheat: ["🌾", "Wheat", 1], carrot: ["🥕", "Carrots", 1], potato: ["🥔", "Potatoes", 1], stick: ["🥢", "Sticks", .45], feather: ["🪶", "Feathers", 1],
-    flint: ["🪨", "Flint", 1], paper: ["📜", "Paper", 1.1], book: ["📘", "Books", 9.13], cod: ["🐟", "Cod", 2], salmon: ["🍣", "Salmon", 3],
-    clay: ["🧱", "Clay", 1], stone: ["⬜", "Stone", 1.5], coal: ["⚫", "Coal", 4], pork: ["🥓", "Porkchops", 3] };
+  const GOODS = { wheat: ["wheat", "Wheat", 1], carrot: ["carrot", "Carrots", 1], potato: ["potato", "Potatoes", 1], stick: ["stick", "Sticks", .45], feather: ["feather", "Feathers", 1],
+    flint: ["flint", "Flint", 1], paper: ["paper", "Paper", 1.1], book: ["book", "Books", 9.13], cod: ["cod", "Cod", 2], salmon: ["salmon", "Salmon", 3],
+    clay: ["clay", "Clay", 1], stone: ["stone", "Stone", 1.5], coal: ["coal", "Coal", 4], pork: ["porkchop", "Porkchops", 3] };
   const JOBS = [
-    ["🧑‍🌾", "Farmer", [["wheat", 16, 32], ["carrot", 16, 32], ["potato", 16, 32]]], ["🏹", "Fletcher", [["stick", 32, 64], ["feather", 8, 16], ["flint", 8, 16]]],
-    ["📚", "Librarian", [["paper", 16, 32], ["book", 4, 8]]], ["🎣", "Fisherman", [["cod", 6, 12], ["salmon", 4, 10]]],
-    ["⛏️", "Mason", [["clay", 10, 20], ["stone", 16, 32]]], ["🥩", "Butcher", [["coal", 12, 24], ["pork", 6, 12]]],
+    ["farmer", "Farmer", [["wheat", 16, 32], ["carrot", 16, 32], ["potato", 16, 32]]], ["fletcher", "Fletcher", [["stick", 32, 64], ["feather", 8, 16], ["flint", 8, 16]]],
+    ["librarian", "Librarian", [["paper", 16, 32], ["book", 4, 8]]], ["fisherman", "Fisherman", [["cod", 6, 12], ["salmon", 4, 10]]],
+    ["mason", "Mason", [["clay", 10, 20], ["stone", 16, 32]]], ["butcher", "Butcher", [["coal", 12, 24], ["pork", 6, 12]]],
   ];
+  // swap icon names for the pixel icons in assets/icons.js (Townhall's own key texture for "tex:" names)
+  for (const list of [...Object.values(CRATES), Object.values(BASE), Object.values(RECIPES), Object.values(GOODS), JOBS]) for (const it of list) it[0] = ico(it[0]);
   let villagers = [], hotbar = [], selected = -1, earned = 0, hearts = 0;
   function newRequest(job) {
     const [k, a, b] = job[2][rand(0, job[2].length - 1)];
@@ -433,12 +439,14 @@
     bump("happy");
     msg.textContent = `Delivered ${v.req.n} × ${GOODS[v.req.item][1]} and got ${coinText(v.req.reward)}. ${hearts === 5 ? "Best friends: trades with them are cheaper now." : ""}`;
     $("#coins").textContent = coinText(earned);
-    $("#hearts").textContent = "♥".repeat(hearts) + "♡".repeat(5 - hearts);
+    $("#hearts").innerHTML = ico("heart", "px heart").repeat(hearts) + ico("heart_empty", "px heart").repeat(5 - hearts);
+    $("#hearts").setAttribute("aria-label", `${hearts} of 5 hearts`);
     if (earned >= 1000 && !deliver.party) { deliver.party = true; confetti(90); toast("An emerald's worth of deliveries!"); }
     renderHotbar();
     setTimeout(() => { v.req = newRequest(v.job); renderVillagers(); }, reduced ? 0 : 500);
   }
   function initVillagers() {
+    $("#hearts").innerHTML = ico("heart_empty", "px heart").repeat(5);
     const jobs = [...JOBS].sort(() => Math.random() - .5).slice(0, 3);
     villagers = jobs.map((job) => ({ job, req: newRequest(job) }));
     renderVillagers();
@@ -447,57 +455,13 @@
   }
 
   // ------------------------------------------------------------------ command finder
-  const CMDS = [
-    ["Shopfront", "/market", "Travel to the Market Square"], ["Shopfront", "/market leave", "Go back to where you came from"],
-    ["Shopfront", "/market rent", "Rent the plot you stand on"], ["Shopfront", "/market extend", "Pay rent ahead"],
-    ["Shopfront", "/market autorenew on", "Renew your rent automatically"], ["Shopfront", "/market plots", "List your plots"],
-    ["Shopfront", "/market home", "Go to your plot"], ["Shopfront", "/market trust <player>", "Let someone build on your plot"],
-    ["Shopfront", "/market name <name>", "Name your shop"], ["Shopfront", "/market greeting <text>", "Set the greeting visitors see"],
-    ["Shopfront", "/market merge <direction>", "Merge plots into one shop"], ["Shopfront", "/market unmerge <direction>", "Split a merged shop"],
-    ["Shopfront", "/market transfer <player>", "Hand a plot over"], ["Shopfront", "/market abandon", "Give a plot up"],
-    ["Shopfront", "/market directory", "Open the Market Directory"], ["Shopfront", "/market dashboard", "Open the Merchant Dashboard"],
-    ["Shopfront", "/market employee <player> <role>", "Hire a manager, stockkeeper or cashier"], ["Shopfront", "/market fire <player>", "Let an employee go"],
-    ["Shopfront", "/market salary <name> <amount>", "Pay an employee every salary period"], ["Shopfront", "/market stock threshold <n>", "Set the low-stock alert"],
-    ["Shopfront", "/market ship [count]", "Send the held stack to your Delivery Crate"], ["Shopfront", "/market loyalty card", "See your loyalty tier at a shop"],
-    ["Shopfront", "/market discount <tier> <percent>", "Give loyal customers a discount"], ["Shopfront", "/market history", "Recent sales"],
-    ["Shopfront", "/market report", "Takings, salaries and taxes"], ["Shopfront", "/market open", "Open your shop"], ["Shopfront", "/market close", "Close your shop"],
-    ["Shopfront", "/market promote", "Promote your shop in the Directory"], ["Shopfront", "/market review <stars> [comment]", "Review a shop you bought from"],
-    ["Shopfront", "/market reviews", "Read a shop's reviews"], ["Shopfront", "/market shopoftheweek", "This week's best-selling shop"],
-    ["Shopfront", "/market wanted", "Open the Wanted board of buy orders"], ["Shopfront", "/market wanted post <count> <price each>", "Post a buy order for the held item"],
-    ["Shopfront", "/market pickup", "Collect items bought for you"], ["Shopfront", "/market prices", "Price check for the held item"],
-    ["Shopfront", "/market help", "Every Market command, grouped"], ["Shopfront", "/shop", "Open the Shop Terminal catalogue (if allowed)"],
-    ["Shopfront", "/shop value", "What the held item is worth"], ["Shopfront", "/shop admin price <item> <price>", "Set a Shop Terminal price (operator)"],
-    ["Shopfront", "/shop admin restock", "Refill the Shop Terminal now (operator)"], ["Shopfront", "/market event start <type> <minutes>", "Run a festival or rent sale (operator)"],
-    ["Shopfront", "/market admin rebuild streets", "Rebuild the Market's streets (operator)"], ["Shopfront", "/market admin wipe", "A fresh Market at the next restart (operator)"],
-    ["Townhall", "/vote", "Vote links, your votes and streak"], ["Townhall", "/votetop", "This month's top voters"], ["Townhall", "/voteparty", "Votes until the next vote party"],
-    ["Townhall", "/keys", "Your virtual crate keys"], ["Townhall", "/crates", "Browse every crate and its prizes"],
-    ["Townhall", "/crate set <crate>", "Point the crate you look at to a crate file (operator)"], ["Townhall", "/crate give <player> <crate> [count]", "Give crate keys (operator)"],
-    ["Townhall", "/townhall info", "Votifier key and token, ready to copy (operator)"], ["Townhall", "/townhall testvote <player>", "Send a real test vote (operator)"],
-    ["Townhall", "/townhall reload", "Reload votes, crates and buttons (operator)"], ["Townhall", "/home", "Your homes in a list screen"],
-    ["Townhall", "/sethome [name]", "Save a home where you stand"], ["Townhall", "/delhome <name>", "Delete a home"], ["Townhall", "/spawn", "Go to spawn"],
-    ["Townhall", "/setspawn", "Set spawn to the exact block you stand on (operator)"], ["Townhall", "/warp", "The server's warps in a list screen"],
-    ["Townhall", "/setwarp <name>", "Create a warp (operator)"], ["Townhall", "/tpa", "Ask to teleport to someone, or ask them over"],
-    ["Townhall", "/tpaccept", "Accept a teleport request"], ["Townhall", "/back", "Go back to where you were, or where you died"], ["Townhall", "/rtp", "Teleport somewhere random and safe"],
-    ["Townhall", "/heal", "Heal yourself"], ["Townhall", "/feed", "Fill your hunger"], ["Townhall", "/fly", "Toggle flying"], ["Townhall", "/gmc", "Creative mode"],
-    ["Townhall", "/repair all", "Repair everything you carry"], ["Townhall", "/invsee <player>", "Look in someone's inventory"], ["Townhall", "/ec", "Open your ender chest"],
-    ["Townhall", "/workbench", "A crafting table anywhere"], ["Townhall", "/trash", "Throw items away"], ["Townhall", "/inventory", "Your personal backpack"],
-    ["Townhall", "/kit <name>", "Claim a kit"], ["Townhall", "/kit create <name> [cooldown]", "Save your hotbar as a kit (operator)"],
-    ["Townhall", "/rename <name>", "Rename the held item"], ["Townhall", "/addlore <text>", "Add a lore line to the held item"], ["Townhall", "/skull <player>", "Get a player's head"],
-    ["Townhall", "/r <message>", "Reply to your last whisper"], ["Townhall", "/nick <name>", "Set a nickname"], ["Townhall", "/afk", "Mark yourself away"],
-    ["Townhall", "/seen <player>", "When someone was last online"], ["Townhall", "/playtime", "How long you've played"],
-    ["Townhall", "/mute <player>", "Mute a player (operator)"], ["Townhall", "/tempban <player> <time>", "Ban someone for a while (operator)"],
-    ["Townhall", "/vanish", "Disappear from the tab list and the world (operator)"], ["Townhall", "/staffchat", "Talk to staff only"],
-    ["Townhall", "/freeze <player>", "Stop a player moving (operator)"], ["Townhall", "/clean", "Clear dropped items nearby (operator)"],
-    ["Townhall", "/day", "Make it day (operator)"], ["Townhall", "/balance", "Your money, history and the Pay tab"], ["Townhall", "/pay <player> <amount>", "Pay another player"],
-    ["Townhall", "/eco give <player> <amount>", "Give someone money (operator)"], ["Townhall", "/claims", "Your Flan claims, trust and the claim block shop"],
-  ];
   let modFilter = "all";
   function renderCmds() {
     const q = $("#cmd-q").value.toLowerCase().trim();
     const words = q.split(/\s+/).filter(Boolean);
     const list = CMDS.filter(([mod, c, w]) => (modFilter === "all" || mod === modFilter) && words.every((x) => (c + " " + w).toLowerCase().includes(x)));
     $("#cmd-count").textContent = list.length === CMDS.length ? `${list.length} commands` : list.length ? `${list.length} of ${CMDS.length} commands` : `Nothing matches "${q}". Try a shorter word, like "tp" or "shop".`;
-    $("#cmds").innerHTML = list.map(([mod, c, w]) => `<li><button class="cmd" data-mod="${mod}" data-c="${esc(c)}"><code>${esc(c)}</code><span class="what">${esc(w)}</span><span class="mod">${mod}</span></button></li>`).join("");
+    $("#cmds").innerHTML = list.map(VP.cmdHTML).join("");
     $$(".cmd").forEach((b) => b.addEventListener("click", () => {
       const text = b.dataset.c;
       (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => toast(`Copied ${text}`), () => toast(text));
@@ -514,143 +478,109 @@
   }
 
   // ------------------------------------------------------------------ the guide reader
-  const GUIDES = {
-    shopfront: ["Shopfront", [["index", "Overview"], ["getting-started", "Getting started"], ["furniture", "Shop furniture"], ["the-market", "The Market"],
-      ["running-a-shop", "Running a shop"], ["advertising", "Advertising"], ["trading", "Trading between players"], ["village-commerce", "Village commerce"],
-      ["commands", "Commands"], ["configuration", "Configuration"], ["data-packs", "Data packs"], ["admin", "Server admin"]]],
-    townhall: ["Townhall", [["index", "Overview"], ["getting-started", "Getting started"], ["voting", "Voting"], ["crates", "Crates"], ["commands", "Commands"],
-      ["teleports", "Spawn and teleports"], ["money-and-claims", "Money and claims"], ["permissions", "Permissions and LuckPerms"], ["configuration", "Configuration"]]],
-  };
-  const slug = (t) => t.toLowerCase().trim().replace(/<[^>]+>/g, "").replace(/[^\w\s-]/g, "").replace(/\s+/g, "-");
   const cache = {};
-
-  function sideHTML(mod, page) {
-    const other = mod === "shopfront" ? "townhall" : "shopfront";
-    const [title, pages] = GUIDES[mod];
-    return `<h2><a href="#/${mod}">${title}</a></h2><ul>${pages.map(([p, t]) => `<li><a href="#/${mod}${p === "index" ? "" : "/" + p}"${p === page ? ' aria-current="page"' : ""}>${t}</a></li>`).join("")}</ul>
-      <p class="other">Also see the <a href="#/${other}">${GUIDES[other][0]} guide</a>, or <a href="#/commands">find a command</a>.</p>`;
-  }
-
   async function showDoc(mod, page, anchor) {
-    $("#side").innerHTML = sideHTML(mod, page);
-    const paper = $("#paper");
-    const path = `${mod}/${page === "index" ? "README" : page}.md`;
-    paper.innerHTML = `<p class="loading">Opening ${esc(GUIDES[mod][1].find((p) => p[0] === page)?.[1] || "page")}…</p>`;
-    try {
-      if (!cache[path]) {
-        const r = await fetch(path);
-        if (!r.ok) throw new Error(r.status);
-        cache[path] = await r.text();
+    const key = mod + "/" + page, paper = $("#paper");
+    $("#side").innerHTML = VP.sideHTML(mod, page);
+    if (paper.dataset.route !== key) {
+      // pages built by scripts/prerender.mjs already hold their guide; others are fetched and built the same way
+      const file = "/" + VP.guideFile(mod, page);
+      paper.innerHTML = `<p class="loading">Opening ${esc(VP.pageTitle(mod, page))}…</p>`;
+      try {
+        if (!cache[file]) {
+          const r = await fetch(file);
+          if (!r.ok) throw new Error(r.status);
+          cache[file] = await r.text();
+        }
+      } catch (e) {
+        paper.innerHTML = `<h1>That page didn't load</h1><p>Check your connection and try again, or read it on <a href="${VP.SITE.repo}/blob/main/${VP.guideFile(mod, page)}">GitHub</a>.</p>`;
+        return;
       }
-    } catch (e) {
-      paper.innerHTML = `<h1>That page didn't load</h1><p>Check your connection and try again, or read it on <a href="https://github.com/voidpulsaryt/Voidpulsar-Mod-Wiki/blob/main/${path}">GitHub</a>.</p>`;
-      return;
+      paper.innerHTML = VP.finishGuideHTML(marked.parse(VP.cleanMarkdown(cache[file])), mod, page);
+      paper.dataset.route = key;
     }
-    let md = cache[path];
-    const cut = md.indexOf("\n---\n\n**Need help");
-    if (cut > 0) md = md.slice(0, cut);
-    paper.innerHTML = marked.parse(md);
-    const baseUrl = new URL(path, location.href.split("#")[0]);
-    $$("h1, h2, h3", paper).forEach((h) => (h.id = slug(h.textContent)));
-    $$("img", paper).forEach((img) => {
-      const src = img.getAttribute("src");
-      if (src && !/^https?:/.test(src)) img.src = new URL(src, baseUrl).href;
-      img.loading = "lazy";
-    });
-    $$("a", paper).forEach((a) => {
-      const href = a.getAttribute("href") || "";
-      if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; return; }
-      const m = href.match(/^(?:\.\.\/)?(?:(shopfront|townhall)\/)?([\w-]+)\.md(?:#([\w-]+))?$/);
-      if (m) {
-        if (m[2] === "README") m[2] = "index";
-        const toMod = m[1] || (href.startsWith("../") ? "" : mod);
-        if (!toMod && m[2] === "index") { a.setAttribute("href", "#/"); return; }
-        a.setAttribute("href", `#/${toMod || mod}${m[2] === "index" ? "" : "/" + m[2]}${m[3] ? "~" + m[3] : ""}`);
-      } else if (href.startsWith("#")) a.setAttribute("href", `#/${mod}${page === "index" ? "" : "/" + page}~${href.slice(1)}`);
-    });
-    document.title = `${$("h1", paper)?.textContent || GUIDES[mod][0]}: ${GUIDES[mod][0]} guide`;
-    if (anchor) { const t = document.getElementById(anchor); if (t) t.scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); }
-    else window.scrollTo(0, 0);
+    document.title = VP.docTitle(mod, page, $("h1", paper)?.textContent || GUIDES[mod][0]);
+    jumpTo(anchor);
+  }
+  function jumpTo(anchor) {
+    if (anchor) { const t = document.getElementById(anchor); if (t) { t.scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); return; } }
+    window.scrollTo(0, 0);
   }
 
-  // ------------------------------------------------------------------ routing
-  const VIEWS = ["home", "play", "commands", "config", "screens", "docs"];
+  // ------------------------------------------------------------------ routing: real addresses, like /townhall/crates
+  const VIEWS = ["home", "play", "commands", "config", "screens", "docs", "missing"];
+  const TITLES = { play: "Try the mods", commands: "Find a command", screens: "Screenshots", config: "Config editor" };
+  let shownPath = null;
+  function pathParts() { return location.pathname.replace(/\.html$/, "").replace(/\/index$/, "").split("/").filter(Boolean); }
+  function isRoute(url) {
+    const parts = url.pathname.replace(/\.html$/, "").replace(/\/index$/, "").split("/").filter(Boolean);
+    if (!parts.length) return true;
+    if (parts.length === 1 && TITLES[parts[0]]) return true;
+    return !!GUIDES[parts[0]] && parts.length <= 2 && (!parts[1] || GUIDES[parts[0]][1].some((p) => p[0] === parts[1]));
+  }
   function route() {
-    const h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
-    const [pathPart, anchor] = h.split("~");
-    const parts = pathPart.split("/").filter(Boolean);
+    const parts = pathParts(), anchor = decodeURIComponent(location.hash.slice(1));
+    const path = "/" + parts.join("/");
+    if (path === shownPath) { if (anchor) jumpTo(anchor); return; }   // same page, just a #section link
+    shownPath = path;
     let view = "home";
-    if (parts[0] === "play") view = "play";
-    else if (parts[0] === "commands") view = "commands";
-    else if (parts[0] === "config") view = "config";
-    else if (parts[0] === "screens") view = "screens";
+    if (!isRoute(location)) view = "missing";
+    else if (TITLES[parts[0]]) view = parts[0];
     else if (GUIDES[parts[0]]) view = "docs";
     VIEWS.forEach((v) => ($(`#view-${v}`).hidden = v !== view));
     $$(".links a").forEach((a) => {
-      const target = a.getAttribute("href").slice(2);
-      a.toggleAttribute("aria-current", target === parts[0]);
-      if (target === parts[0]) a.setAttribute("aria-current", "page");
+      if (a.getAttribute("href").slice(1) === (parts[0] || "")) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
     });
     if (view === "docs") {
       const page = parts[1] && GUIDES[parts[0]][1].some((p) => p[0] === parts[1]) ? parts[1] : "index";
       showDoc(parts[0], page, anchor);
-    } else if (view === "config") {
-      document.title = "Config editor: Voidpulsar Mods";
-      if (!anchor) window.scrollTo(0, 0);
-      window.vpConfigEditor(anchor);
-    } else {
-      document.title = { play: "Try the mods", commands: "Find a command", screens: "Screenshots" }[view] ? `${{ play: "Try the mods", commands: "Find a command", screens: "Screenshots" }[view]}: Voidpulsar Mods` : "Voidpulsar Mods: Shopfront and Townhall";
-      if (!anchor) window.scrollTo(0, 0);
+      return;
     }
+    document.title = view === "missing" ? "Page not found: Voidpulsar Mods" : TITLES[view] ? `${TITLES[view]}: Voidpulsar Mods` : "Voidpulsar Mods: guides for Shopfront and Townhall";
+    if (view === "config") window.vpConfigEditor(anchor);
+    if (view === "commands") {
+      const q = new URLSearchParams(location.search).get("q");
+      if (q != null) { $("#cmd-q").value = q; renderCmds(); }
+    }
+    jumpTo(anchor);
+  }
+  function go(url, replace) {
+    history[replace ? "replaceState" : "pushState"](null, "", url);
+    route();
+    if (!replace) $("#main").focus({ preventScroll: true });
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[href]");
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute("download")) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || !isRoute(url)) return;
+    e.preventDefault();
+    if (url.pathname === location.pathname && url.search === location.search && url.hash) {
+      history.pushState(null, "", url.hash);
+      jumpTo(decodeURIComponent(url.hash.slice(1)));
+      return;
+    }
+    go(url.pathname + url.search + url.hash);
+  });
+  addEventListener("popstate", route);
+  window.vpGo = go;
+  // old links used #/page~section; send them to the real address
+  if (location.hash.startsWith("#/")) {
+    const [p, a] = decodeURIComponent(location.hash.slice(2)).split("~");
+    history.replaceState(null, "", "/" + p + (a ? "#" + a : ""));
   }
 
   // ------------------------------------------------------------------ screenshots
-  const SHOTS = [
-    ["Townhall", "townhall/00-six-crate-models.png", "The six crate models", "Classic, Supply Crate, Strongbox, Royal Coffer, Reliquary and Ender Vault, each with its name floating above it."],
-    ["Townhall", "townhall/01-crate-catalog.png", "Crate catalogue", "/crates shows every crate. Pick one to see its rewards."],
-    ["Townhall", "townhall/02-crate-preview.png", "Crate preview", "Every prize, your keys and how many you've opened. Hover a prize to see its chance."],
-    ["Townhall", "townhall/03-crate-spinning.png", "The reel spinning", "The prize is already picked on the server; the reel just shows it."],
-    ["Townhall", "townhall/04-crate-won.png", "A prize won", "The reel lands on your prize. Open again if you have more keys."],
-    ["Townhall", "townhall/05-configurator-models.png", "Crate setup: models", "Admins pick a crate's model with the crate wand. It changes the look, not the rewards."],
-    ["Townhall", "townhall/06-configurator-rewards.png", "Crate setup: rewards", "Pick which reward profile a crate uses."],
-    ["Townhall", "townhall/07-configurator-settings.png", "Crate setup: settings", "Turn opening on or off and set the floating label."],
-    ["Townhall", "townhall/08-homes.png", "Homes", "Search, teleport to or delete your homes, or set one where you stand."],
-    ["Townhall", "townhall/09-teleport-requests.png", "Teleport to a player", "Send a /tpa or /tpahere request to anyone online."],
-    ["Townhall", "townhall/10-warps.png", "Warps", "Search the server's warps and go to one."],
-    ["Townhall", "townhall/11-money-balance.png", "Balance", "Your bank balance and your recent payments and rewards."],
-    ["Townhall", "townhall/12-money-pay.png", "Paying a player", "Pick a player and send them money from your bank."],
-    ["Townhall", "townhall/13-money-admin.png", "Money admin", "Ops see a player's history and give, take or set their money."],
-    ["Townhall", "townhall/14-claims-overview.png", "Claims overview", "With Flan, /claims shows your claim blocks and claims, with Teleport buttons."],
-    ["Townhall", "townhall/15-claims-trust.png", "Trusting players", "Make players co-owners of a claim or change their group."],
-    ["Townhall", "townhall/16-claims-shop.png", "Buying claim blocks", "Packs of claim blocks, paid from your bank."],
-    ["Shopfront", "shopfront/shop-terminal.webp", "Shop Terminal", "Buy and sell anything that has a value, by category, with restocks."],
-    ["Shopfront", "shopfront/shop-terminal-history.webp", "Terminal history", "Everything you've bought and sold at the terminal."],
-    ["Shopfront", "shopfront/supply-requests.webp", "Villager supply requests", "Villagers show what they want, and how many, above their heads."],
-    ["Shopfront", "shopfront/village-market.webp", "A village market", "A market hall can generate in villages, with stalls, lanterns and bunting."],
-    ["Shopfront", "shopfront/village-merchants.webp", "Village merchants", "Farmer, butcher, blacksmith, mason, gardener, jeweler and two vending machines."],
-    ["Shopfront", "shopfront/village-farmer.webp", "Buying from a merchant", "Merchants sell food, tools and blocks for coins, and buy crops, ore and stone."],
-    ["Shopfront", "shopfront/desert-market.webp", "Desert market", "Plains, desert, savanna, taiga and snowy villages each get their own style."],
-    ["Shopfront", "shopfront/snowy-market.webp", "Snowy market", "Spruce, stone and an icy path."],
-    ["Shopfront", "shopfront/furniture-that-trades.webp", "Furniture that trades", "Counters, shelves and baskets that are real Lightman's Currency traders."],
-    ["Shopfront", "shopfront/connected-furniture.webp", "Connected furniture", "Counters, glass cases and awnings join into one long shopfront."],
-    ["Shopfront", "shopfront/market-stalls.webp", "Market stalls", "Frames and canopies in every wood and all 16 colours."],
-    ["Shopfront", "shopfront/billboards.webp", "Billboards", "Show an item and a few lines of text. Glowing ones light up at night."],
-    ["Shopfront", "shopfront/dashboard.webp", "Merchant Dashboard", "Every plot, visitor and restock alert in one screen."],
-    ["Shopfront", "shopfront/staff.webp", "Staff", "Hire managers, stockkeepers and cashiers and pay them a salary."],
-    ["Shopfront", "shopfront/customer-discount.webp", "Loyal customers", "Loyal customers see their discounted price before they buy."],
-    ["Shopfront", "shopfront/market-square.webp", "Market Square", "A fountain, benches and the Plot Office where you arrive in the Market."],
-    ["Shopfront", "shopfront/market-streets.webp", "Market streets", "Sidewalks, street lamps and a For Rent sign at every plot."],
-    ["Shopfront", "shopfront/new-blocks.webp", "The blocks", "Bunting, benches, planters, scales, crates and more."],
-  ];
   let shotFilter = "all", shotList = [], shotAt = 0;
   function renderShots() {
     shotList = SHOTS.filter((s) => shotFilter === "all" || s[0] === shotFilter);
-    $("#shots").innerHTML = shotList.map((s, i) => `<figure class="shot" data-mod="${s[0]}"><button data-i="${i}" aria-label="Open ${esc(s[2])} full size"><img src="images/${s[1]}" alt="${esc(s[2])}: ${esc(s[3])}" loading="lazy"></button><figcaption><b>${esc(s[2])}</b> ${esc(s[3])}</figcaption></figure>`).join("");
+    $("#shots").innerHTML = shotList.map(VP.shotHTML).join("");
   }
   function showShot(i) {
     shotAt = (i + shotList.length) % shotList.length;
     const s = shotList[shotAt];
-    $("#lb-img").src = "images/" + s[1];
+    $("#lb-img").src = "/images/" + s[1];
     $("#lb-img").alt = s[2];
     $("#lb-cap").innerHTML = `<b>${esc(s[2])}</b> ${esc(s[3])} <span>${s[0]}</span>`;
   }
@@ -700,6 +630,79 @@
     if (kpos === KONAMI.length) { kpos = 0; confetti(220); toast("Vote party!"); }
   });
 
+  // ------------------------------------------------------------------ search across every guide and command
+  let INDEX = null, hits = [], hitAt = 0;
+  async function loadIndex() {
+    if (INDEX) return INDEX;
+    try { INDEX = await (await fetch("/assets/data/search.json")).json(); } catch { INDEX = []; }
+    return INDEX;
+  }
+  function snippet(text, words) {
+    const low = text.toLowerCase();
+    let at = Math.min(...words.map((w) => { const i = low.indexOf(w); return i < 0 ? Infinity : i; }));
+    if (!isFinite(at)) at = 0;
+    const start = Math.max(0, at - 50);
+    let s = (start ? "…" : "") + text.slice(start, start + 150) + (text.length > start + 150 ? "…" : "");
+    s = esc(s);
+    for (const w of words) s = s.replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), (m) => `<mark>${m}</mark>`);
+    return s;
+  }
+  function runSearch() {
+    const q = $("#search-q").value.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean);
+    const out = $("#search-results"), hint = $("#search-hint");
+    if (!words.length) { out.innerHTML = ""; hint.hidden = false; hint.textContent = 'Try "vote party", "rent", "/tpa" or "luckperms".'; hits = []; return; }
+    const scored = [];
+    for (const e of INDEX || []) {
+      const hay = (e.h + " " + e.t + " " + e.x).toLowerCase();
+      if (!words.every((w) => hay.includes(w))) continue;
+      let score = 0;
+      for (const w of words) score += (e.h.toLowerCase().includes(w) ? 8 : 0) + (e.t.toLowerCase().includes(w) ? 3 : 0) + Math.min(5, e.x.toLowerCase().split(w).length - 1);
+      scored.push([score, { href: VP.guidePath(e.m, e.p) + (e.a ? "#" + e.a : ""), title: e.h === e.t ? e.t : `${e.h}`, where: `${GUIDES[e.m][0]}: ${e.t}`, text: snippet(e.x, words) }]);
+    }
+    for (const [mod, c, w] of CMDS) {
+      const hay = (c + " " + w).toLowerCase();
+      if (!words.every((x) => hay.includes(x))) continue;
+      scored.push([words.reduce((a, x) => a + (c.toLowerCase().includes(x) ? 9 : 2), 0), { href: `/commands?q=${encodeURIComponent(c.split(" ")[0])}`, title: c, where: `${mod} command`, text: esc(w), code: true }]);
+    }
+    hits = scored.sort((a, b) => b[0] - a[0]).slice(0, 14).map((s) => s[1]);
+    hitAt = 0;
+    hint.hidden = !!hits.length;
+    hint.textContent = hits.length ? "" : `Nothing found for "${q}". Try fewer or shorter words.`;
+    out.innerHTML = hits.map((h, i) => `<li role="option" id="hit-${i}" aria-selected="${i === 0}"><a href="${h.href}"><span class="where">${esc(h.where)}</span><b>${h.code ? `<code>${esc(h.title)}</code>` : esc(h.title)}</b><span class="text">${h.text}</span></a></li>`).join("");
+    $("#search-q").setAttribute("aria-activedescendant", hits.length ? "hit-0" : "");
+  }
+  function moveHit(d) {
+    if (!hits.length) return;
+    hitAt = (hitAt + d + hits.length) % hits.length;
+    $$("#search-results li").forEach((li, i) => li.setAttribute("aria-selected", String(i === hitAt)));
+    $(`#hit-${hitAt}`).scrollIntoView({ block: "nearest" });
+    $("#search-q").setAttribute("aria-activedescendant", "hit-" + hitAt);
+  }
+  async function openSearch() {
+    const d = $("#search");
+    if (d.open) return;
+    d.showModal();
+    $("#search-q").select();
+    await loadIndex();
+    runSearch();
+  }
+  function initSearch() {
+    const d = $("#search");
+    $("#search-open").addEventListener("click", openSearch);
+    $("#search-q").addEventListener("input", runSearch);
+    $("#search-q").addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") { e.preventDefault(); moveHit(1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); moveHit(-1); }
+      else if (e.key === "Enter" && hits.length) { e.preventDefault(); d.close(); go(hits[hitAt].href); }
+    });
+    $("#search-results").addEventListener("click", (e) => { if (e.target.closest("a")) d.close(); });
+    d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
+    document.addEventListener("keydown", (e) => {
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
+      if ((e.key === "/" && !typing) || (e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey))) { e.preventDefault(); openSearch(); }
+    });
+  }
+
   // ------------------------------------------------------------------ go
   buildStreet();
   initCrates();
@@ -707,6 +710,6 @@
   initVillagers();
   initCmds();
   initShots();
-  addEventListener("hashchange", route);
+  initSearch();
   route();
 })();

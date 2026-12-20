@@ -2,7 +2,7 @@
 
 ## Money (Lightman's Currency)
 
-![Money balance](https://raw.githubusercontent.com/voidpulsaryt/Townhall-images/main/menus/11-money-balance.png)
+![Money balance](../images/townhall/11-money-balance.png)
 
 `/balance` (or `/bal`, `/money`) opens the money screen. It has three tabs:
 
@@ -14,7 +14,7 @@ The commands work too: `/pay <player> <amount>` and `/eco give|take|set|get <pla
 
 ## Claims (Flan)
 
-![Claims overview](https://raw.githubusercontent.com/voidpulsaryt/Townhall-images/main/menus/14-claims-overview.png)
+![Claims overview](../images/townhall/14-claims-overview.png)
 
 `/claims` opens the claims screen. It has three tabs:
 

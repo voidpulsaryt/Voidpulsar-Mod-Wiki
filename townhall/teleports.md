@@ -14,13 +14,13 @@
 
 ## Homes, warps and requests
 
-![Homes](https://raw.githubusercontent.com/voidpulsaryt/Townhall-images/main/menus/08-homes.png)
+![Homes](../images/townhall/08-homes.png)
 
 - **`/home`:** your homes in a list screen with search, pages, Go and Delete buttons, and "Set home here". Players get 3 homes by default and operators 20; change both in the config.
 - **`/warp`:** the server's warps, set by operators with `/setwarp`.
 - **`/tpa`:** every online player, with **To** and **Here** buttons. Incoming requests can be accepted or denied right there.
 
-![Teleport requests](https://raw.githubusercontent.com/voidpulsaryt/Townhall-images/main/menus/09-teleport-requests.png)
+![Teleport requests](../images/townhall/09-teleport-requests.png)
 
 ## Warm-ups and cooldowns
 
