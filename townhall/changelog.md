@@ -1,0 +1,116 @@
+# Changelog
+
+What changed in each version of Townhall, newest first. Downloads are on [CurseForge](https://www.curseforge.com/minecraft/mc-mods/townhall/files).
+
+## Townhall 1.2.1
+
+For Minecraft 1.21.1, NeoForge 21.1.197+. Lightman's Currency, Shopfront and Flan stay optional.
+
+### Spawn
+- **`/setspawn` now means that exact block.** New players, and players respawning without a bed or respawn anchor, appear exactly where `/setspawn` was used, facing the same way.
+  - Vanilla puts you on the highest block nearby instead, which breaks spawns indoors, under a roof or on a platform.
+  - The spawn is saved at the centre of the block you stand on, at your exact height.
+  - Beds and respawn anchors still work as normal.
+  - Turn it off with `exactSpawn = false` in the teleport section of the config.
+- Respawning at the spawn doesn't overwrite `/back`, so `/back` still takes you to where you died.
+
+### Fixes
+- **Floating crate names are no longer half hidden.** The text and its background plate fought over the same depth, so parts of the name flickered away. The plate is now drawn first and the text just in front of it.
+- **Labels no longer cut off:**
+  - the crate screen's **Open** button;
+  - **Strongbox** and **Reliquary** in the Crate Configurator;
+  - **Group** on the claims Trust tab.
+- **Claims overview:** the "Your claims" heading no longer overlaps the claim-block bar.
+
+## Townhall 1.2.0
+
+### Configurable crate menus
+- Reusable JSON button definitions, fixed slots, icons, lore, click commands/messages, and native open/refresh/catalog/close actions.
+- Public paginated /crates catalog, configurable visibility and icon, opt-in remote opening.
+- Separate physical/virtual key counts, refresh controls and persistent per-player opening statistics.
+- Prizes use all unreserved cells; weighted draws use 64-bit totals and reject all-zero profiles.
+- Menu requests are server-authoritative, tied to the original crate and loaded config revision. Menu commands execute as the player.
+- Session-scoped roll completion prevents an older screen closing from completing a newer spin.
+
+### Block management
+- Configurator tabs for models, reward profiles and settings.
+- Enable/disable opening, toggle the label, and set/reset custom display text.
+- Survival recovery retains model and safe configuration; placement restores profile/settings for authorized staff.
+- Both client and server require version 1.2.0 because the menu payload format changed.
+
+## Townhall 1.1.0
+
+### Crates and configuration
+- Six new, distinct crate models, with unique block geometry, pixel textures, inventory previews, light levels and facing.
+- Crate Configurator item and `/crate config` with interactive model selection, rotation and a confirmed removal action.
+- Persistent blockstate style; changing appearance does not recreate a crate or alter reward assignment.
+- Operator-default configure and remove permission nodes. Protected removal uses normal server break handling; survival recovery gives a standard crate.
+- More compact, depth-tested floating labels and piston protection.
+
+### Menus
+- Consistent slate/amber styling and high-contrast controls for homes, warps, teleport requests, claims, economy, reward preview, and crate rolls.
+- Improved crate pagination, scroll wheel support, reward reel progress indicator, and more footer spacing.
+- Fixed overview claims pagination for the five-row layout.
+- Added GameTests for style/rotation state preservation and access restrictions.
+- Build updated for the supplied Shopfront 1.17.0 API; Minecraft and NeoForge target unchanged.
+
+## Townhall 1.0.0
+
+First release. For Minecraft 1.21.1, NeoForge 21.1.197+. Optional: Lightman's Currency 2.3.x, Flan, Shopfront 1.16+.
+
+(Developed under the name VoteVault. If you tried a VoteVault test build, delete its `config/votevault` folder and `votevault-common.toml`. Townhall uses `config/townhall/` and `townhall-common.toml`, and its permission nodes start with `townhall.`.)
+
+### Voting
+- A built-in vote listener for server lists: Votifier v1 (RSA keys) and NuVotifier v2 (tokens, challenge-checked), on port 8192 by default.
+  - Keys and a token are made on first start, and old Votifier keys can be dropped in.
+  - Forged or wrongly signed votes are refused, and the list is told why.
+- Vote rewards from `config/townhall/votes.json`: items, commands, Lightman's Currency money, crate keys, XP, Flan claim blocks, Shopfront Market rent and shop promotions.
+- Votes for offline players are saved and handed out when they join.
+- Vote streaks with milestone rewards, and vote parties every N votes.
+- Repeated votes from the same list are ignored.
+- `/vote` (clickable sites), `/votetop`, `/votes`, `/voteparty`, vote reminders and broadcasts.
+- Admin: `/townhall info` (listener status, click-to-copy key and token), `reload`, `testvote` (a real vote over the network), `fakevote`, `setparty`, `commands`.
+
+### Crates
+- A Crate block with a floating name, and crate keys (one key item, set per crate). Virtual keys catch what doesn't fit in the inventory.
+- Any number of crates in `config/townhall/crates/`, with weighted prizes, five rarities and server-wide announcements.
+- **The crate screen:**
+  - Preview: every prize as a card in its rarity's colour, with name, chance and contents on hover, your key count and an Open button.
+  - Spin: a reel races past a gold marker, slows down and lands on your prize, then shows "You won…" with Open another.
+  - The server draws the prize when the key is used. Closing the screen early gives it at once; it's never lost or given twice.
+- `/crate give|givevirtual|giveall|set|list|preview|open`, `/keys`.
+
+### Server commands (80+)
+- **Teleports:** homes, spawn, warps, teleport requests, `/back` (also after death), `/rtp`, `/tpall`, `/tphere`, `/tpoffline`. Warm-ups and cooldowns.
+- **List screens** for `/home`, `/tpa` and `/warp`: search, pages, Go and ✕ buttons, "Set home here", To/Here per player, and Accept/Deny for requests.
+- **Players:** `/heal`, `/feed`, `/fly`, `/god`, game-mode shortcuts, `/speed`, `/repair`, `/invsee`, `/ec`, `/workbench`, `/trash`, `/clearinventory`, `/inventory` (backpack), kits with cooldowns.
+- **Items:** `/rename`, `/addlore`, `/setlore`, `/removelore`, `/glow`, `/unbreakable`, `/skull`.
+- **Chat:** `/r`, `/nick`, `/broadcast`, `/afk` (also automatic), `/seen`, `/playtime`, `/motd`, staff chat, custom join and leave messages.
+- **Moderation:** `/mute`, `/tempmute`, `/unmute`, `/tempban`, `/freeze`, `/vanish` (also hidden from the world, not just the tab list), `/sudo`, `/clean`, `/cleanh`, `/delete`.
+- **World:** `/day`, `/night`, `/sun`, `/rain`, `/thunder`.
+- Includes the command set of Saro's Essentials, with the same names where they don't clash with vanilla (`/clearinventory` instead of `/clear`).
+
+### Money screen (Lightman's Currency)
+- `/balance` (also `/bal`, `/money`) opens a screen with three tabs:
+  - **Balance:** your bank balance and a history of what Townhall moved.
+  - **Pay:** pick a player, type an amount, Send.
+  - **Admin:** search anyone, see their balance and history, and Give, Take or Set money.
+- `/pay <player> <amount>` and `/eco give|take|set|get` work as commands too.
+
+### Claims screen (Flan)
+- `/claims` opens a screen with three tabs:
+  - **Overview:** claim blocks earned, bonus, used and left, and every claim you own, with Teleport buttons.
+  - **Trust:** put players into your claim's Flan groups, or take them out.
+  - **Shop:** buy claim blocks with Lightman's Currency money. The packs and prices are in the config.
+- `/rtp` never lands in a claim, and players can't set homes in claims they aren't trusted in (both switchable).
+
+### Permissions
+- Every command is set to `EVERYONE`, `OP` or `DISABLED` in `townhall-common.toml`, like Saro's Essentials.
+- **LuckPerms:** each command has a node `townhall.command.<name>`. With LuckPerms the config is the default and LuckPerms has the final say. `ignorePermissionMods` makes Townhall use only its config.
+- Townhall steps aside when another mod already has a command of the same name.
+
+---
+
+**Need help or have an idea?** Join the [Discord](https://discord.com/invite/tg8KJkvxUn). **Like the mods?** You can support development on [PayPal](https://paypal.me/KameronBENNETT672).
+
+[Wiki home](../README.md) · [Shopfront](../shopfront/README.md) · [Townhall](../townhall/README.md)

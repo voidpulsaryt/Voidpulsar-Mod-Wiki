@@ -123,7 +123,7 @@
       const nChanged = s.keys.filter((k) => isChanged(s, k)).length;
       toc.push(`<a href="#${sid}" data-sec="${sid}">${esc(secTitle(s.name))}${nChanged ? ` <b>${nChanged}</b>` : ""}</a>`);
       const perms = s.keys.every((k) => k.type === "choice" && k.choices.join() === "EVERYONE,OP,DISABLED");
-      html += `<section class="cfg-sec${perms ? " perms" : ""}" id="${sid}"><header><h3>${esc(secTitle(s.name))}</h3>${s.about ? `<p>${esc(s.about)}</p>` : ""}${perms ? `<p class="setall">Set every command here to <button data-all="${esc(s.name)}" data-v="EVERYONE">Everyone</button> <button data-all="${esc(s.name)}" data-v="OP">Ops</button> <button data-all="${esc(s.name)}" data-v="DISABLED">Off</button></p>` : ""}</header>`;
+      html += `<section class="cfg-sec${perms ? " perms" : ""}" id="${sid}"><header><h2>${esc(secTitle(s.name))}</h2>${s.about ? `<p>${esc(s.about)}</p>` : ""}${perms ? `<p class="setall">Set every command here to <button data-all="${esc(s.name)}" data-v="EVERYONE">Everyone</button> <button data-all="${esc(s.name)}" data-v="OP">Ops</button> <button data-all="${esc(s.name)}" data-v="DISABLED">Off</button></p>` : ""}</header>`;
       for (const k of keys) {
         const name = id(s, k), ch = isChanged(s, k);
         if (perms) {

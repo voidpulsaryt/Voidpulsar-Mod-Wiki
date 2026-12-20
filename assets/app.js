@@ -118,7 +118,7 @@
       ${px(0, 8, 8, 10, "#6b4a32")}${px(-1, 9, 10, 4, "#5a3d29")}${px(1, 18, 3, 4, "#4a3020")}${px(4, 18, 3, 4, "#4a3020")}
       <g id="vbang" visibility="hidden">${px(3, -9, 2, 5, "#f0be3a")}${px(3, -3, 2, 1, "#f0be3a")}</g></g>`;
 
-    $("#street").innerHTML = `<svg viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+    $("#street").innerHTML = `<svg role="group" aria-label="A pixel-art market street at night with the Shopfront shop and the Townhall hall" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
     tickClock();
     setInterval(tickClock, 30000);
     walkVillager();
@@ -399,8 +399,8 @@
     return { item: k, n, reward: Math.max(1, Math.round(GOODS[k][2] * n * 1.5)) };
   }
   function renderVillagers() {
-    $("#villagers").innerHTML = villagers.map((v, i) => `<button class="villager-card" data-v="${i}" aria-label="${v.job[1]} wants ${v.req.n} ${GOODS[v.req.item][1]} for ${coinText(v.req.reward)}">
-      <span class="wants">${GOODS[v.req.item][0]} ${v.req.n} for ${coinText(v.req.reward)}</span><span class="face" aria-hidden="true">${v.job[0]}</span><span class="job">${v.job[1]}</span></button>`).join("");
+    $("#villagers").innerHTML = villagers.map((v, i) => `<button class="villager-card" data-v="${i}">
+      <span class="job">${v.job[1]}</span><span class="sr"> wants </span><span class="wants">${GOODS[v.req.item][0]} ${v.req.n}<span class="sr"> ${GOODS[v.req.item][1]}</span> for ${coinText(v.req.reward)}</span><span class="face" aria-hidden="true">${v.job[0]}</span></button>`).join("");
     $$(".villager-card").forEach((b) => b.addEventListener("click", () => deliver(+b.dataset.v, b)));
   }
   function renderHotbar() {
@@ -499,8 +499,24 @@
       paper.innerHTML = VP.finishGuideHTML(marked.parse(VP.cleanMarkdown(cache[file])), mod, page);
       paper.dataset.route = key;
     }
+    $("#side").innerHTML = VP.sideHTML(mod, page, VP.sectionsOf(paper.innerHTML));
+    addCopyButtons(paper);
     document.title = VP.docTitle(mod, page, $("h1", paper)?.textContent || GUIDES[mod][0]);
     jumpTo(anchor);
+  }
+  function addCopyButtons(root) {
+    $$("pre", root).forEach((pre) => {
+      if (pre.querySelector(".copy")) return;
+      const b = document.createElement("button");
+      b.className = "copy"; b.type = "button"; b.textContent = "Copy";
+      b.addEventListener("click", async () => {
+        const text = pre.querySelector("code")?.innerText ?? pre.innerText;
+        try { await navigator.clipboard.writeText(text.replace(/\n$/, "")); b.textContent = "Copied"; }
+        catch { b.textContent = "Select and copy"; }
+        setTimeout(() => (b.textContent = "Copy"), 1600);
+      });
+      pre.appendChild(b);
+    });
   }
   function jumpTo(anchor) {
     if (anchor) { const t = document.getElementById(anchor); if (t) { t.scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); return; } }
@@ -528,6 +544,8 @@
     else if (TITLES[parts[0]]) view = parts[0];
     else if (GUIDES[parts[0]]) view = "docs";
     VIEWS.forEach((v) => ($(`#view-${v}`).hidden = v !== view));
+    $("#cfg-phonebar").hidden = view !== "config";
+    closeMenu();
     $$(".links a").forEach((a) => {
       if (a.getAttribute("href").slice(1) === (parts[0] || "")) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
@@ -703,6 +721,27 @@
     });
   }
 
+  // ------------------------------------------------------------------ phones: the menu, the guide page list, the config editor's download bar
+  function closeMenu() { $("#site-menu").classList.remove("open"); $("#menu-btn").setAttribute("aria-expanded", "false"); }
+  function initPhone() {
+    const btn = $("#menu-btn"), menu = $("#site-menu");
+    btn.addEventListener("click", () => {
+      const open = !menu.classList.contains("open");
+      menu.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", String(open));
+      if (open) $("a", menu).focus();
+    });
+    menu.addEventListener("click", (e) => { if (e.target.closest("a")) closeMenu(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("open")) { closeMenu(); btn.focus(); } });
+    document.addEventListener("click", (e) => { if (menu.classList.contains("open") && !e.target.closest(".bar")) closeMenu(); });
+    $("#side").addEventListener("click", (e) => {
+      const t = e.target.closest(".side-toggle");
+      if (t) { const open = t.getAttribute("aria-expanded") !== "true"; t.setAttribute("aria-expanded", String(open)); $("#side").classList.toggle("open", open); return; }
+      if (e.target.closest(".side-list a")) { $("#side").classList.remove("open"); $(".side-toggle")?.setAttribute("aria-expanded", "false"); }
+    });
+    $("#cfg-download2").addEventListener("click", () => $("#cfg-download").click());
+  }
+
   // ------------------------------------------------------------------ go
   buildStreet();
   initCrates();
@@ -711,5 +750,6 @@
   initCmds();
   initShots();
   initSearch();
+  initPhone();
   route();
 })();

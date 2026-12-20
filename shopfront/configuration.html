@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Configuration: Shopfront guide</title>
 <meta name="description" content="Shopfront has three config files in the server's config folder.">
-<link rel="canonical" href="https://voidpulsar-mods.vercel.app/shopfront/configuration">
+<link rel="canonical" href="https://voidpulsar-wiki.vercel.app/shopfront/configuration">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Voidpulsar Mods">
 <meta property="og:title" content="Configuration: Shopfront guide">
 <meta property="og:description" content="Shopfront has three config files in the server's config folder.">
-<meta property="og:url" content="https://voidpulsar-mods.vercel.app/shopfront/configuration">
-<meta property="og:image" content="https://voidpulsar-mods.vercel.app/assets/og/shopfront.png">
+<meta property="og:url" content="https://voidpulsar-wiki.vercel.app/shopfront/configuration">
+<meta property="og:image" content="https://voidpulsar-wiki.vercel.app/assets/og/shopfront.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Configuration","description":"Shopfront has three config files in the server's config folder.","url":"https://voidpulsar-mods.vercel.app/shopfront/configuration","dateModified":"2026-12-20","inLanguage":"en","about":{"@id":"https://voidpulsar-mods.vercel.app/shopfront#mod"},"isPartOf":{"@type":"WebSite","name":"Voidpulsar Mods","url":"https://voidpulsar-mods.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://voidpulsar-mods.vercel.app/"},{"@type":"ListItem","position":2,"name":"Shopfront guide","item":"https://voidpulsar-mods.vercel.app/shopfront"},{"@type":"ListItem","position":3,"name":"Configuration","item":"https://voidpulsar-mods.vercel.app/shopfront/configuration"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Configuration","description":"Shopfront has three config files in the server's config folder.","url":"https://voidpulsar-wiki.vercel.app/shopfront/configuration","dateModified":"2026-12-20","inLanguage":"en","about":{"@id":"https://voidpulsar-wiki.vercel.app/shopfront#mod"},"isPartOf":{"@type":"WebSite","name":"Voidpulsar Mods","url":"https://voidpulsar-wiki.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://voidpulsar-wiki.vercel.app/"},{"@type":"ListItem","position":2,"name":"Shopfront guide","item":"https://voidpulsar-wiki.vercel.app/shopfront"},{"@type":"ListItem","position":3,"name":"Configuration","item":"https://voidpulsar-wiki.vercel.app/shopfront/configuration"}]}]}</script>
 <meta name="theme-color" content="#0f1424">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
@@ -34,6 +34,9 @@
     <svg viewBox="0 0 16 16" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true"><rect width="16" height="16" fill="#1d2742"/><rect x="3" y="6" width="10" height="8" fill="#f3e8cf"/><rect x="2" y="4" width="12" height="2" fill="#b8402f"/><rect x="7" y="9" width="2" height="5" fill="#1d2742"/><rect x="7" y="1" width="2" height="3" fill="#f0be3a"/></svg>
     <span>Voidpulsar Mods</span>
   </a>
+  <button class="search-btn" id="search-open" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M6 1h4v1h1v1h1v4h-1v1h-1v1H6V8H5V7H4V3h1V2h1zm0 2v1H5v2h1v1h4V6h1V4h-1V3zM4 9h2v1H5v1H4v1H3v1H2v-1H1v-1h1v-1h1V9z"/></svg><span>Search</span><kbd>/</kbd></button>
+  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-menu"><span class="bars" aria-hidden="true"></span>Menu</button>
+  <div class="menu" id="site-menu">
   <nav class="links" aria-label="Main">
     <a href="/shopfront" aria-current="page">Shopfront</a>
     <a href="/townhall">Townhall</a>
@@ -42,10 +45,10 @@
     <a href="/config">Config<span class="lg"> editor</span></a>
     <a href="/screens">Screenshots</a>
   </nav>
-  <button class="search-btn" id="search-open" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M6 1h4v1h1v1h1v4h-1v1h-1v1H6V8H5V7H4V3h1V2h1zm0 2v1H5v2h1v1h4V6h1V4h-1V3zM4 9h2v1H5v1H4v1H3v1H2v-1H1v-1h1v-1h1V9z"/></svg><span>Search</span><kbd>/</kbd></button>
   <div class="cta">
     <a class="btn discord" href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener">Discord</a>
     <a class="btn donate" href="https://paypal.me/KameronBENNETT672" target="_blank" rel="noopener">Donate</a>
+  </div>
   </div>
 </header>
 
@@ -54,7 +57,7 @@
   <!-- ============================================================ home -->
   <section id="view-home" class="view" hidden>
     <div class="street-wrap">
-      <div id="street" class="street" role="img" aria-label="A pixel-art market street at night with the Shopfront shop and the Townhall hall"></div>
+      <div id="street" class="street"></div>
       <div class="street-copy">
         <h1>Two mods for a server with a real economy.</h1>
         <p>Walk into a building to read its guide. <b>Shopfront</b> turns Lightman's Currency into a shopping town. <b>Townhall</b> runs your votes, crates and everyday commands.</p>
@@ -84,7 +87,7 @@
       <div class="ingame-grid">
         <figure class="big"><a href="/screens"><img src="/images/shopfront/village-market-clean.webp" alt="A Shopfront market hall in a plains village, with stalls under a wooden roof" width="1600" height="720" loading="lazy"></a>
           <figcaption>A market hall that Shopfront generated in a plains village. Each stall is a merchant who sells and buys for coins.</figcaption></figure>
-        <figure><a href="/screens"><img src="/images/townhall/00-six-crate-models.png" alt="Townhall's six crate models in a row with their names above them" width="1640" height="740" loading="lazy"></a>
+        <figure><a href="/screens"><img src="/images/townhall/00-six-crate-models.webp" alt="Townhall's six crate models in a row with their names above them" width="1640" height="740" loading="lazy"></a>
           <figcaption>Townhall's six crate models.</figcaption></figure>
         <figure><a href="/screens"><img src="/images/shopfront/shop-terminal.webp" alt="The Shop Terminal screen listing oak blocks with buy and sell prices" width="800" height="820" loading="lazy"></a>
           <figcaption>The Shop Terminal, with prices worked out from recipes.</figcaption></figure>
@@ -98,7 +101,7 @@
         <p>They share Lightman's Currency bank accounts, so money from votes, crates, shops, the Shop Terminal and villager requests all lands in one place. A Townhall crate or vote reward can hand out Shopfront Market rent and shop promotions, and both respect Flan claims.</p>
         <table class="install">
           <caption>What to install</caption>
-          <thead><tr><th scope="col"></th><th scope="col">Shopfront</th><th scope="col">Townhall</th></tr></thead>
+          <thead><tr><th scope="col"><span class="sr">Requirement</span></th><th scope="col">Shopfront</th><th scope="col">Townhall</th></tr></thead>
           <tbody>
             <tr><th scope="row">Minecraft</th><td>1.21.1</td><td>1.21.1</td></tr>
             <tr><th scope="row">NeoForge</th><td>21.1.197 or newer</td><td>21.1.197 or newer</td></tr>
@@ -199,7 +202,7 @@
       <div class="toy-copy">
         <h2 id="vill-title">Help the villagers</h2>
         <p>With Shopfront, villagers ask for goods that fit their job and pay 1.5× what the goods are worth. Pick a stack from your hotbar, then the villager who wants it. Each delivery also wins you a heart (better prices).</p>
-        <p class="score"><span id="coins">0c</span> earned <span id="hearts" aria-label="0 of 5 hearts"></span></p>
+        <p class="score"><span id="coins">0c</span> earned <span id="hearts" role="img" aria-label="0 of 5 hearts"></span></p>
         <p class="msg" id="vill-msg" aria-live="polite">Pick a stack to start.</p>
       </div>
       <div class="vill-stage">
@@ -253,7 +256,7 @@
       <div class="cfg-grid">
         <nav class="cfg-toc" id="cfg-toc" aria-label="Sections"></nav>
         <div class="cfg-form" id="cfg-form"><p class="empty">Loading the settings…</p></div>
-        <aside class="cfg-out" aria-label="Your file">
+        <aside class="cfg-out" id="cfg-file" aria-label="Your file">
           <div class="cfg-out-head">
             <span>Your file</span>
             <button class="btn" id="cfg-copy">Copy</button>
@@ -265,6 +268,11 @@
       </div>
     </div>
   </section>
+
+  <div class="cfg-phonebar" id="cfg-phonebar" hidden>
+    <a class="btn ghost" href="#cfg-file">See the file</a>
+    <button class="btn" id="cfg-download2">Download</button>
+  </div>
 
   <!-- ============================================================ screenshots -->
   <section id="view-screens" class="view" hidden>
@@ -317,8 +325,10 @@
   <!-- ============================================================ docs -->
   <section id="view-docs" class="view">
     <div class="docs">
-      <nav class="side" id="side" aria-label="Guide pages"><h2><a href="/shopfront">Shopfront</a></h2><ul><li><a href="/shopfront">Overview</a></li><li><a href="/shopfront/getting-started">Getting started</a></li><li><a href="/shopfront/furniture">Shop furniture</a></li><li><a href="/shopfront/the-market">The Market</a></li><li><a href="/shopfront/running-a-shop">Running a shop</a></li><li><a href="/shopfront/advertising">Advertising</a></li><li><a href="/shopfront/trading">Trading between players</a></li><li><a href="/shopfront/village-commerce">Village commerce</a></li><li><a href="/shopfront/commands">Commands</a></li><li><a href="/shopfront/configuration" aria-current="page">Configuration</a></li><li><a href="/shopfront/data-packs">Data packs</a></li><li><a href="/shopfront/admin">Server admin</a></li></ul>
-      <p class="other">Also see the <a href="/townhall">Townhall guide</a>, or <a href="/commands">find a command</a>.</p></nav>
+      <nav class="side" id="side" aria-label="Guide pages"><h2><a href="/shopfront">Shopfront</a></h2>
+      <button class="side-toggle" type="button" aria-expanded="false" aria-controls="side-list"><span>Pages in this guide</span><b>Configuration</b></button>
+      <div class="side-list" id="side-list"><ul><li><a href="/shopfront">Overview</a></li><li><a href="/shopfront/getting-started">Getting started</a></li><li><a href="/shopfront/furniture">Shop furniture</a></li><li><a href="/shopfront/the-market">The Market</a></li><li><a href="/shopfront/running-a-shop">Running a shop</a></li><li><a href="/shopfront/advertising">Advertising</a></li><li><a href="/shopfront/trading">Trading between players</a></li><li><a href="/shopfront/village-commerce">Village commerce</a></li><li><a href="/shopfront/commands">Commands</a></li><li><a href="/shopfront/configuration" aria-current="page">Configuration</a><ul class="toc" aria-label="On this page"><li><a href="#lcshopfront-servertoml">lcshopfront-server.toml</a></li><li><a href="#lcshopfront-commercetoml">lcshopfront-commerce.toml</a></li><li><a href="#lcshopfront-commontoml">lcshopfront-common.toml</a></li></ul></li><li><a href="/shopfront/data-packs">Data packs</a></li><li><a href="/shopfront/admin">Server admin</a></li><li><a href="/shopfront/faq">Questions and answers</a></li><li><a href="/shopfront/changelog">Changelog</a></li></ul>
+      <p class="other">Also see the <a href="/townhall">Townhall guide</a>, or <a href="/commands">find a command</a>.</p></div></nav>
       <article class="paper" id="paper" data-route="shopfront/configuration"><h1 id="configuration">Configuration</h1>
 <p>Shopfront has three config files in the server&#39;s <code>config</code> folder.</p>
 <h2 id="lcshopfront-servertoml">lcshopfront-server.toml <a class="hlink" href="#lcshopfront-servertoml" aria-label="Link to this section">#</a></h2>

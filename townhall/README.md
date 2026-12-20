@@ -20,6 +20,8 @@ Every command can be set to everyone, operators only or disabled, and has a Luck
 - [Money and claims](money-and-claims.md): Lightman's Currency and Flan
 - [Permissions and LuckPerms](permissions.md)
 - [Configuration](configuration.md)
+- [Questions and answers](faq.md)
+- [Changelog](changelog.md): what changed in each version
 
 ## Requirements
 

@@ -44,6 +44,11 @@ const softwareApp = (mod) => ({
   author: { "@type": "Person", name: "Voidpulsar" },
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
 });
+// Google's FAQ format: each h2 is a question, the text up to the next h2 is its answer
+function faqLD(html) {
+  const qs = [...html.replace(/<nav class="pager"[\s\S]*$/, "").matchAll(/<h2 id="[^"]+">([\s\S]*?) <a class="hlink"[\s\S]*?<\/h2>([\s\S]*?)(?=<h2 |$)/g)];
+  return { "@type": "FAQPage", mainEntity: qs.map(([, q, a]) => ({ "@type": "Question", name: stripTags(q).trim(), acceptedAnswer: { "@type": "Answer", text: stripTags(a).replace(/\s+/g, " ").trim() } })) };
+}
 const crumbs = (items) => ({
   "@type": "BreadcrumbList",
   itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE.url + path })),
@@ -78,7 +83,7 @@ for (const mod of Object.keys(GUIDES)) {
     if (page !== "index") trail.push([label, path]);
     add({ path, file: page === "index" ? `${mod}/index.html` : `${mod}/${page}.html`, view: "docs", mod, page, html, title, description,
       image: `/assets/og/${mod}.png`, type: page === "index" ? "website" : "article", modified: lastChanged(file),
-      ld: [page === "index" ? softwareApp(mod) : { "@type": "TechArticle", headline: h1, description, url: SITE.url + path, dateModified: lastChanged(file), inLanguage: "en", about: { "@id": `${SITE.url}/${mod}#mod` }, isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.url + "/" } }, crumbs(trail)] });
+      ld: [page === "faq" ? faqLD(html) : page === "index" ? softwareApp(mod) : { "@type": "TechArticle", headline: h1, description, url: SITE.url + path, dateModified: lastChanged(file), inLanguage: "en", about: { "@id": `${SITE.url}/${mod}#mod` }, isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.url + "/" } }, crumbs(trail)] });
     // search index: one entry per section, split at h2/h3
     const parts = html.split(/(?=<h[23] id=")/);
     for (const part of parts) {
@@ -117,7 +122,7 @@ function build(p) {
   const top = p.path.split("/")[1] || "";
   h = h.replace(/(<nav class="links"[\s\S]*?<\/nav>)/, (nav) => nav.replace(`<a href="/${top}">`, `<a href="/${top}" aria-current="page">`));
   if (p.view === "docs") {
-    h = h.replace('<nav class="side" id="side" aria-label="Guide pages"></nav>', `<nav class="side" id="side" aria-label="Guide pages">${VP.sideHTML(p.mod, p.page)}</nav>`);
+    h = h.replace('<nav class="side" id="side" aria-label="Guide pages"></nav>', `<nav class="side" id="side" aria-label="Guide pages">${VP.sideHTML(p.mod, p.page, VP.sectionsOf(p.html))}</nav>`);
     h = h.replace('<article class="paper" id="paper" aria-live="polite"></article>', `<article class="paper" id="paper" data-route="${p.mod}/${p.page}">${p.html}</article>`);
   }
   if (p.view === "commands") {

@@ -4,9 +4,9 @@ Ways to spend and earn money outside the Market, for survival worlds.
 
 ## Village markets
 
-![A village market](../images/15-village-market.png)
+![A village market](../images/shopfront/village-market.webp)
 
-![Inside the market](../images/16-village-merchants.png)
+![Inside the market](../images/shopfront/village-merchants.webp)
 
 A **market hall** can generate in plains, desert, savanna, taiga and snowy villages, built in that village's own materials.
 
@@ -25,7 +25,7 @@ A **market hall** can generate in plains, desert, savanna, taiga and snowy villa
   | Supply Machine | Vending Machine | torches, arrows, leads, buckets, maps, name tags | |
   | Jeweler | Display Case | a diamond | |
 
-![Buying from the farmer](../images/18-farmer.png)
+![Buying from the farmer](../images/shopfront/village-farmer.webp)
 
 - **An ATM** for exchanging coins, a coin fountain with benches, stalls, canopies, bunting, crates and planters, and a villager.
 
@@ -37,13 +37,13 @@ A **market hall** can generate in plains, desert, savanna, taiga and snowy villa
 
 Each village type has its own style:
 
-![The desert market](../images/19-desert-market.png)
+![The desert market](../images/shopfront/desert-market.webp)
 
 Markets only appear in newly generated chunks. Change how often they appear, or turn them off, in [Configuration](configuration.md#lcshopfront-commontoml).
 
 ## The Shop Terminal
 
-![The Shop Terminal](../images/shop-terminal.png)
+![The Shop Terminal](../images/shopfront/shop-terminal.webp)
 
 A server-run shop where players buy and sell anything that has a value. Every terminal on the server shares one catalogue and its stock.
 
@@ -98,7 +98,7 @@ Some examples with the defaults:
 
 ## Villager supply requests
 
-![Villager supply requests](../images/supply-requests.png)
+![Villager supply requests](../images/shopfront/supply-requests.webp)
 
 Villagers ask for goods that fit their job, and pay coins for them:
 

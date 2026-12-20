@@ -1,6 +1,6 @@
 # Shop furniture
 
-![Furniture that trades](https://raw.githubusercontent.com/voidpulsaryt/Shopfront-images/main/02-furniture-that-trades.png)
+![Furniture that trades](../images/shopfront/furniture-that-trades.webp)
 
 Shopfront has over 150 blocks of shop furniture and decoration.
 
@@ -21,13 +21,13 @@ Four pieces can become real Lightman's Currency item traders:
 
 ## Connected furniture
 
-![Connected furniture](https://raw.githubusercontent.com/voidpulsaryt/Shopfront-images/main/03-connected-furniture.png)
+![Connected furniture](../images/shopfront/connected-furniture.webp)
 
 Counters, display cases, shelves, racks, awnings, stalls, benches, planters and bunting placed side by side, facing the same way, join into one long piece. End caps only show at the ends of a row. Woods and colours mix freely.
 
 ## Market stalls
 
-![Market stalls](https://raw.githubusercontent.com/voidpulsaryt/Shopfront-images/main/05-market-stalls.png)
+![Market stalls](../images/shopfront/market-stalls.webp)
 
 Stand a **Stall Frame** on a counter and put a **Stall Canopy** on top. A row of them joins into one stall. Canopies, awnings and parasols come in all 16 colours, and you can dye them in place.
 

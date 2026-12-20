@@ -1,6 +1,6 @@
 # Running a shop
 
-![Merchant Dashboard](https://raw.githubusercontent.com/voidpulsaryt/Shopfront-images/main/07-dashboard.png)
+![Merchant Dashboard](../images/shopfront/dashboard.webp)
 
 ## Merchant Dashboard
 
@@ -14,7 +14,7 @@
 
 ## Employees
 
-![Staff](https://raw.githubusercontent.com/voidpulsaryt/Shopfront-images/main/10-staff.png)
+![Staff](../images/shopfront/staff.webp)
 
 Hire anyone who has played on the server with `/market employee <player> <role>`, or from the Dashboard:
 
@@ -28,7 +28,7 @@ Roles give the right LC permissions on every trader on your plot automatically, 
 
 ## Loyalty
 
-![Customer discount](https://raw.githubusercontent.com/voidpulsaryt/Shopfront-images/main/12-customer-discount.png)
+![Customer discount](../images/shopfront/customer-discount.webp)
 
 - **Tiers:** customers become Bronze, Silver and Gold as they buy from you (3, 10 and 25 purchases by default).
 - **Discounts:** give each tier an automatic discount (default 2, 5 and 10%; the server caps it at 25%). The discounted price is what LC charges, logs and taxes, and LC's trade screen shows it.

@@ -19,6 +19,8 @@ It's built on LC's own traders, menus, wallets and bank accounts, so everything 
 - [Configuration](configuration.md)
 - [Data packs](data-packs.md): merchants, item values and villager requests
 - [Server admin](admin.md): events, resetting the Market, protection
+- [Questions and answers](faq.md)
+- [Changelog](changelog.md): what changed in each version
 
 ---
 

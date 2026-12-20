@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog: Shopfront guide</title>
+<meta name="description" content="What changed in each version of Shopfront, newest first. Downloads are on CurseForge.">
+<link rel="canonical" href="https://voidpulsar-wiki.vercel.app/shopfront/changelog">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Voidpulsar Mods">
+<meta property="og:title" content="Changelog: Shopfront guide">
+<meta property="og:description" content="What changed in each version of Shopfront, newest first. Downloads are on CurseForge.">
+<meta property="og:url" content="https://voidpulsar-wiki.vercel.app/shopfront/changelog">
+<meta property="og:image" content="https://voidpulsar-wiki.vercel.app/assets/og/shopfront.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Changelog","description":"What changed in each version of Shopfront, newest first. Downloads are on CurseForge.","url":"https://voidpulsar-wiki.vercel.app/shopfront/changelog","dateModified":"2026-12-20","inLanguage":"en","about":{"@id":"https://voidpulsar-wiki.vercel.app/shopfront#mod"},"isPartOf":{"@type":"WebSite","name":"Voidpulsar Mods","url":"https://voidpulsar-wiki.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://voidpulsar-wiki.vercel.app/"},{"@type":"ListItem","position":2,"name":"Shopfront guide","item":"https://voidpulsar-wiki.vercel.app/shopfront"},{"@type":"ListItem","position":3,"name":"Changelog","item":"https://voidpulsar-wiki.vercel.app/shopfront/changelog"}]}]}</script>
+<meta name="theme-color" content="#0f1424">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="brand" href="/" aria-label="Voidpulsar Mods home">
+    <svg viewBox="0 0 16 16" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true"><rect width="16" height="16" fill="#1d2742"/><rect x="3" y="6" width="10" height="8" fill="#f3e8cf"/><rect x="2" y="4" width="12" height="2" fill="#b8402f"/><rect x="7" y="9" width="2" height="5" fill="#1d2742"/><rect x="7" y="1" width="2" height="3" fill="#f0be3a"/></svg>
+    <span>Voidpulsar Mods</span>
+  </a>
+  <button class="search-btn" id="search-open" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M6 1h4v1h1v1h1v4h-1v1h-1v1H6V8H5V7H4V3h1V2h1zm0 2v1H5v2h1v1h4V6h1V4h-1V3zM4 9h2v1H5v1H4v1H3v1H2v-1H1v-1h1v-1h1V9z"/></svg><span>Search</span><kbd>/</kbd></button>
+  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-menu"><span class="bars" aria-hidden="true"></span>Menu</button>
+  <div class="menu" id="site-menu">
+  <nav class="links" aria-label="Main">
+    <a href="/shopfront" aria-current="page">Shopfront</a>
+    <a href="/townhall">Townhall</a>
+    <a href="/play">Play</a>
+    <a href="/commands">Commands</a>
+    <a href="/config">Config<span class="lg"> editor</span></a>
+    <a href="/screens">Screenshots</a>
+  </nav>
+  <div class="cta">
+    <a class="btn discord" href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener">Discord</a>
+    <a class="btn donate" href="https://paypal.me/KameronBENNETT672" target="_blank" rel="noopener">Donate</a>
+  </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- ============================================================ home -->
+  <section id="view-home" class="view" hidden>
+    <div class="street-wrap">
+      <div id="street" class="street"></div>
+      <div class="street-copy">
+        <h1>Two mods for a server with a real economy.</h1>
+        <p>Walk into a building to read its guide. <b>Shopfront</b> turns Lightman's Currency into a shopping town. <b>Townhall</b> runs your votes, crates and everyday commands.</p>
+      </div>
+      <div id="bubble" class="bubble" hidden></div>
+    </div>
+
+    <div class="doors">
+      <section class="door door-shop" aria-labelledby="door-shop">
+        <img class="door-logo" src="/assets/tex/shopfront/logo.png" alt="" width="64" height="64">
+        <h2 class="door-name" id="door-shop">Shopfront</h2>
+        <p class="door-text">An add-on for Lightman's Currency. Shop furniture that works as real traders, a Market dimension where players rent plots, staff with salaries, billboards, village markets and a server Shop Terminal.</p>
+        <p class="door-ver">Version <b data-ver="shopfront">1.18.0</b> for Minecraft 1.21.1. Needs Lightman's Currency 2.3.</p>
+        <p class="door-links"><a class="door-go" href="/shopfront">Read the guide</a> <a class="door-dl" href="https://www.curseforge.com/minecraft/mc-mods/shopfront" target="_blank" rel="noopener">Download on CurseForge</a></p>
+      </section>
+      <section class="door door-hall" aria-labelledby="door-hall">
+        <img class="door-logo" src="/assets/tex/townhall/logo.png" alt="" width="64" height="64">
+        <h2 class="door-name" id="door-hall">Townhall</h2>
+        <p class="door-text">Voting with its own built-in Votifier listener, crates with a spinning reel, homes, warps, <code>/tpa</code>, kits and moderation. Every command has a LuckPerms node.</p>
+        <p class="door-ver">Version <b data-ver="townhall">1.2.1</b> for Minecraft 1.21.1. Lightman's Currency and Flan are optional.</p>
+        <p class="door-links"><a class="door-go" href="/townhall">Read the guide</a> <a class="door-dl" href="https://www.curseforge.com/minecraft/mc-mods/townhall" target="_blank" rel="noopener">Download on CurseForge</a></p>
+      </section>
+    </div>
+
+    <section class="ingame" aria-labelledby="ingame-h">
+      <h2 id="ingame-h">In the game</h2>
+      <div class="ingame-grid">
+        <figure class="big"><a href="/screens"><img src="/images/shopfront/village-market-clean.webp" alt="A Shopfront market hall in a plains village, with stalls under a wooden roof" width="1600" height="720" loading="lazy"></a>
+          <figcaption>A market hall that Shopfront generated in a plains village. Each stall is a merchant who sells and buys for coins.</figcaption></figure>
+        <figure><a href="/screens"><img src="/images/townhall/00-six-crate-models.webp" alt="Townhall's six crate models in a row with their names above them" width="1640" height="740" loading="lazy"></a>
+          <figcaption>Townhall's six crate models.</figcaption></figure>
+        <figure><a href="/screens"><img src="/images/shopfront/shop-terminal.webp" alt="The Shop Terminal screen listing oak blocks with buy and sell prices" width="800" height="820" loading="lazy"></a>
+          <figcaption>The Shop Terminal, with prices worked out from recipes.</figcaption></figure>
+      </div>
+      <p class="more"><a href="/screens">See all 35 screenshots</a></p>
+    </section>
+
+    <div class="home-split">
+      <section aria-labelledby="together-h">
+        <h2 id="together-h">Using both</h2>
+        <p>They share Lightman's Currency bank accounts, so money from votes, crates, shops, the Shop Terminal and villager requests all lands in one place. A Townhall crate or vote reward can hand out Shopfront Market rent and shop promotions, and both respect Flan claims.</p>
+        <table class="install">
+          <caption>What to install</caption>
+          <thead><tr><th scope="col"><span class="sr">Requirement</span></th><th scope="col">Shopfront</th><th scope="col">Townhall</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Minecraft</th><td>1.21.1</td><td>1.21.1</td></tr>
+            <tr><th scope="row">NeoForge</th><td>21.1.197 or newer</td><td>21.1.197 or newer</td></tr>
+            <tr><th scope="row">Lightman's Currency</th><td>Required</td><td>Optional</td></tr>
+            <tr><th scope="row">Flan</th><td>Optional</td><td>Optional</td></tr>
+            <tr><th scope="row">Where</th><td>Server and every client</td><td>Server and every client</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section aria-labelledby="tools-h">
+        <h2 id="tools-h">Tools on this site</h2>
+        <dl class="tools">
+          <dt><a href="/config">Config editor</a></dt><dd>Change either mod's settings with switches and sliders, then download the finished file.</dd>
+          <dt><a href="/commands">Command finder</a></dt><dd>All 95 commands from both mods. Search, then click one to copy it.</dd>
+          <dt><a href="/play">Try the mods</a></dt><dd>Open a Townhall crate, price an item the way the Shop Terminal does, and fill villager requests.</dd>
+          <dt><a href="/screens">Screenshots</a></dt><dd>Every screen and building, taken in game.</dd>
+        </dl>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============================================================ play -->
+  <section id="view-play" class="view" hidden>
+    <div class="page-head">
+      <h1>Try the mods in your browser</h1>
+      <p>Three small toys built from real features. The numbers are the mods' defaults.</p>
+    </div>
+
+    <article class="toy crate-toy" aria-labelledby="crate-title">
+      <div class="toy-copy">
+        <h2 id="crate-title">Open a crate</h2>
+        <p>Townhall's crates spin a reel that slows down and lands on your prize. The server picks the prize the moment the key is used, so closing the screen early never loses it. Drag the crate to turn it.</p>
+        <div class="seg" role="radiogroup" aria-label="Crate">
+          <button role="radio" aria-checked="true" data-crate="vote">Vote Crate</button>
+          <button role="radio" aria-checked="false" data-crate="legendary">Legendary Crate</button>
+        </div>
+        <p class="sub" id="style-label">Crate model</p>
+        <div class="styles" id="styles" role="radiogroup" aria-labelledby="style-label"></div>
+        <p class="tally" id="tally" aria-live="polite">No crates opened yet.</p>
+      </div>
+      <div class="crate-stage">
+        <div class="crate-scene" id="crate-scene">
+          <div class="crate-name" id="crate-name">Vote Crate</div>
+          <div class="beam" id="beam" aria-hidden="true"></div>
+          <div class="crate3d" id="crate3d" role="img" aria-label="A Townhall crate"></div>
+          <div class="crate-shadow" aria-hidden="true"></div>
+        </div>
+        <div class="th-gui">
+          <div class="th-title" id="gui-title">Vote Crate</div>
+          <div class="reel-window">
+            <div class="marker" aria-hidden="true"></div>
+            <div class="reel" id="reel"></div>
+          </div>
+          <div class="won" id="won" aria-live="polite">Use a key to open the crate.</div>
+          <div class="th-bar" aria-hidden="true"><i id="th-bar"></i></div>
+        </div>
+        <button class="btn big keybtn" id="open-crate"><img src="/assets/tex/townhall/crate_key.png" alt="" width="32" height="32">Open with a key</button>
+      </div>
+    </article>
+
+    <article class="toy worth-toy" aria-labelledby="worth-title">
+      <div class="toy-copy">
+        <h2 id="worth-title">What's it worth?</h2>
+        <p>Shopfront gives every item a value from its recipe: the ingredients, plus a markup for the work. The Shop Terminal sells at value × 1.5 and buys back at value × 0.4. Move the sliders to see what your config would do.</p>
+        <label class="pick">Item
+          <select id="worth-item"></select>
+        </label>
+        <div class="sliders">
+          <label>Craft markup <output id="o-craft">1.1</output><input type="range" id="s-craft" min="1" max="1.6" step="0.05" value="1.1"></label>
+          <label>Buy markup <output id="o-buy">1.5</output><input type="range" id="s-buy" min="1" max="3" step="0.1" value="1.5"></label>
+          <label>Sell rate <output id="o-sell">0.4</output><input type="range" id="s-sell" min="0" max="1" step="0.05" value="0.4"></label>
+        </div>
+      </div>
+      <div class="worth-out">
+        <div class="mc-panel terminal" aria-label="Shop Terminal">
+          <div class="mc-head"><span>Shop Terminal</span><span class="bank">Bank: 2i9c</span></div>
+          <div class="term-row">
+            <span class="em" id="t-icon" aria-hidden="true"></span>
+            <span class="t-text"><span class="t-name" id="t-name"></span><span class="t-price" id="t-price"></span></span>
+            <span class="t-left" id="t-left"></span>
+            <span class="mc-btn" aria-hidden="true">Buy</span><span class="mc-btn" aria-hidden="true">Sell</span>
+          </div>
+          <div class="prices">
+            <div><span>Worth</span><strong id="p-value"></strong></div>
+            <div><span>Terminal sells for</span><strong id="p-buy"></strong></div>
+            <div><span>Terminal buys for</span><strong id="p-sell"></strong></div>
+          </div>
+        </div>
+        <p class="warn" id="worth-warn" hidden>Sell rate is above the buy markup: players could buy and sell back for profit.</p>
+        <details class="how-worked" open>
+          <summary>How the value is worked out</summary>
+          <div class="tree" id="worth-tree"></div>
+        </details>
+      </div>
+    </article>
+
+    <article class="toy villager-toy" aria-labelledby="vill-title">
+      <div class="toy-copy">
+        <h2 id="vill-title">Help the villagers</h2>
+        <p>With Shopfront, villagers ask for goods that fit their job and pay 1.5× what the goods are worth. Pick a stack from your hotbar, then the villager who wants it. Each delivery also wins you a heart (better prices).</p>
+        <p class="score"><span id="coins">0c</span> earned <span id="hearts" role="img" aria-label="0 of 5 hearts"></span></p>
+        <p class="msg" id="vill-msg" aria-live="polite">Pick a stack to start.</p>
+      </div>
+      <div class="vill-stage">
+        <div class="villagers" id="villagers"></div>
+        <div class="hotbar" id="hotbar" role="listbox" aria-label="Hotbar"></div>
+        <button class="btn ghost" id="refill">New hotbar</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============================================================ commands -->
+  <section id="view-commands" class="view" hidden>
+    <div class="page-head">
+      <h1>Find a command</h1>
+      <p>Type what you want to do, like "home", "pay" or "rent". Click a command to copy it.</p>
+    </div>
+    <div class="finder">
+      <input id="cmd-q" type="search" placeholder="Search commands" aria-label="Search commands" autocomplete="off">
+      <div class="seg" role="radiogroup" aria-label="Mod">
+        <button role="radio" aria-checked="true" data-mod="all">Both</button>
+        <button role="radio" aria-checked="false" data-mod="Shopfront">Shopfront</button>
+        <button role="radio" aria-checked="false" data-mod="Townhall">Townhall</button>
+      </div>
+    </div>
+    <p class="count" id="cmd-count" aria-live="polite"></p>
+    <ul class="cmds" id="cmds"></ul>
+  </section>
+
+  <!-- ============================================================ config editor -->
+  <section id="view-config" class="view" hidden>
+    <div class="page-head">
+      <h1>Config editor</h1>
+      <p>Change a setting and watch the file update on the right. When it looks right, download it and put it where it says, then restart the server. Your changes are kept in this browser.</p>
+    </div>
+    <div class="cfg">
+      <div class="cfg-files" id="cfg-files" role="tablist" aria-label="Config file"></div>
+      <p class="cfg-where" id="cfg-where"></p>
+      <div class="cfg-tools">
+        <input id="cfg-q" type="search" placeholder="Search settings" aria-label="Search settings" autocomplete="off">
+        <label class="check"><input type="checkbox" id="cfg-changed"> Only changed</label>
+        <label class="btn ghost file-btn">Open my file<input type="file" id="cfg-import" accept=".toml,text/plain"></label>
+        <button class="btn ghost" id="cfg-paste">Paste my file</button>
+        <button class="btn ghost" id="cfg-reset">Reset all</button>
+      </div>
+      <div class="cfg-pastebox" id="cfg-pastebox" hidden>
+        <textarea rows="6" aria-label="Paste your config file" placeholder="Paste the contents of your .toml file here"></textarea>
+        <button class="btn" id="cfg-paste-go">Load these settings</button>
+      </div>
+      <p class="cfg-note" id="cfg-note" aria-live="polite"></p>
+      <p class="count" id="cfg-count" aria-live="polite"></p>
+      <div class="cfg-grid">
+        <nav class="cfg-toc" id="cfg-toc" aria-label="Sections"></nav>
+        <div class="cfg-form" id="cfg-form"><p class="empty">Loading the settings…</p></div>
+        <aside class="cfg-out" id="cfg-file" aria-label="Your file">
+          <div class="cfg-out-head">
+            <span>Your file</span>
+            <button class="btn" id="cfg-copy">Copy</button>
+            <button class="btn" id="cfg-download">Download</button>
+          </div>
+          <ul class="cfg-checks" id="cfg-checks" hidden></ul>
+          <pre class="cfg-preview" id="cfg-preview" tabindex="0" aria-label="Generated config file"></pre>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="cfg-phonebar" id="cfg-phonebar" hidden>
+    <a class="btn ghost" href="#cfg-file">See the file</a>
+    <button class="btn" id="cfg-download2">Download</button>
+  </div>
+
+  <!-- ============================================================ screenshots -->
+  <section id="view-screens" class="view" hidden>
+    <div class="page-head">
+      <h1>Screenshots</h1>
+      <p>Every screen here is from the game, taken on a test server with the mods' current versions. Click one to see it full size.</p>
+    </div>
+    <div class="shots-filter">
+      <div class="seg" role="radiogroup" aria-label="Mod">
+        <button role="radio" aria-checked="true" data-shots="all">Both</button>
+        <button role="radio" aria-checked="false" data-shots="Shopfront">Shopfront</button>
+        <button role="radio" aria-checked="false" data-shots="Townhall">Townhall</button>
+      </div>
+    </div>
+    <div class="shots" id="shots"></div>
+  </section>
+
+  <dialog class="search" id="search" aria-label="Search the guides">
+    <form method="dialog" class="search-top" role="search">
+      <input id="search-q" type="search" placeholder="Search guides and commands" aria-label="Search guides and commands" autocomplete="off" aria-controls="search-results">
+      <button class="btn ghost" value="close">Close</button>
+    </form>
+    <ul class="search-results" id="search-results" role="listbox" aria-label="Results"></ul>
+    <p class="search-hint" id="search-hint">Try "vote party", "rent", "/tpa" or "luckperms".</p>
+  </dialog>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+    <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+    <div class="lb-nav">
+      <button class="btn ghost" id="lb-prev">Previous</button>
+      <button class="btn ghost" id="lb-close">Close</button>
+      <button class="btn ghost" id="lb-next">Next</button>
+    </div>
+  </dialog>
+
+  <!-- ============================================================ missing page -->
+  <section id="view-missing" class="view" hidden>
+    <div class="page-head">
+      <h1>There's no page here</h1>
+      <p>The address may be mistyped, or the page has moved. Try one of these:</p>
+      <ul class="missing-links">
+        <li><a href="/shopfront">Shopfront guide</a></li>
+        <li><a href="/townhall">Townhall guide</a></li>
+        <li><a href="/commands">Find a command</a></li>
+        <li><a href="/">The home page</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ docs -->
+  <section id="view-docs" class="view">
+    <div class="docs">
+      <nav class="side" id="side" aria-label="Guide pages"><h2><a href="/shopfront">Shopfront</a></h2>
+      <button class="side-toggle" type="button" aria-expanded="false" aria-controls="side-list"><span>Pages in this guide</span><b>Changelog</b></button>
+      <div class="side-list" id="side-list"><ul><li><a href="/shopfront">Overview</a></li><li><a href="/shopfront/getting-started">Getting started</a></li><li><a href="/shopfront/furniture">Shop furniture</a></li><li><a href="/shopfront/the-market">The Market</a></li><li><a href="/shopfront/running-a-shop">Running a shop</a></li><li><a href="/shopfront/advertising">Advertising</a></li><li><a href="/shopfront/trading">Trading between players</a></li><li><a href="/shopfront/village-commerce">Village commerce</a></li><li><a href="/shopfront/commands">Commands</a></li><li><a href="/shopfront/configuration">Configuration</a></li><li><a href="/shopfront/data-packs">Data packs</a></li><li><a href="/shopfront/admin">Server admin</a></li><li><a href="/shopfront/faq">Questions and answers</a></li><li><a href="/shopfront/changelog" aria-current="page">Changelog</a><ul class="toc" aria-label="On this page"><li><a href="#shopfront-1180-village-commerce">Shopfront 1.18.0: Village Commerce</a></li><li><a href="#shopfront-1170">Shopfront 1.17.0</a></li><li><a href="#shopfront-1160">Shopfront 1.16.0</a></li><li><a href="#shopfront-1150">Shopfront 1.15.0</a></li><li><a href="#shopfront-1140">Shopfront 1.14.0</a></li><li><a href="#shopfront-1130">Shopfront 1.13.0</a></li><li><a href="#shopfront-1120">Shopfront 1.12.0</a></li><li><a href="#shopfront-1110">Shopfront 1.11.0</a></li><li><a href="#shopfront-1100">Shopfront 1.10.0</a></li><li><a href="#shopfront-190">Shopfront 1.9.0</a></li><li><a href="#shopfront-180">Shopfront 1.8.0</a></li></ul></li></ul>
+      <p class="other">Also see the <a href="/townhall">Townhall guide</a>, or <a href="/commands">find a command</a>.</p></div></nav>
+      <article class="paper" id="paper" data-route="shopfront/changelog"><h1 id="changelog">Changelog</h1>
+<p>What changed in each version of Shopfront, newest first. Downloads are on <a href="https://www.curseforge.com/minecraft/mc-mods/shopfront/files" target="_blank" rel="noopener">CurseForge</a>.</p>
+<h2 id="shopfront-1180-village-commerce">Shopfront 1.18.0: Village Commerce <a class="hlink" href="#shopfront-1180-village-commerce" aria-label="Link to this section">#</a></h2>
+<p>For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman&#39;s Currency 1.21-2.3.0.6 (2.3.x). Flan is optional.</p>
+<h3 id="item-values">Item values <a class="hlink" href="#item-values" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Every item now has a value in coins</strong>, worked out from its recipe:<ul>
+<li>Raw materials have set values: cobblestone half a copper, raw iron 8 copper, a diamond 2 gold 5 iron.</li>
+<li>A crafted item costs its ingredients plus 10% for the work. Smelting adds 1 copper for fuel. Stonecutting and smithing count too.</li>
+<li>The cheapest recipe wins.</li>
+<li>Modded items get values automatically from their recipes.</li>
+<li>Worn tools are worth less, and enchantments add value.</li>
+<li>Coins never have a value.</li>
+</ul>
+</li>
+<li><strong><code>/shop value</code></strong> shows what the item in your hand is worth, and what the Shop Terminal pays and charges for it.</li>
+<li><strong>The Market price check</strong> now shows an estimated value too.</li>
+<li><strong>Data packs</strong> can set or change base values in <code>data/&lt;namespace&gt;/item_values/*.json</code>, for items or whole tags. The item tag <code>lcshopfront:no_value</code> takes an item out completely.</li>
+</ul>
+<h3 id="shop-terminal">Shop Terminal <a class="hlink" href="#shop-terminal" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>A new block:</strong> a server-run shop where players buy and sell anything that has a value. Every terminal on the server shares one catalogue and its stock.</li>
+<li><strong>Browsing:</strong><ul>
+<li>Eleven category tabs, matching the creative menu, plus Other Mods.</li>
+<li>A search box and pages.</li>
+<li>Buy and sell 1, 16 or 64 at a time.</li>
+<li>Hover an item to see its stock, how many you have and how many more you can buy.</li>
+</ul>
+</li>
+<li><strong>Prices:</strong> you pay the item&#39;s value × 1.5 and get value × 0.4 when you sell, so buying and selling back never makes a profit.</li>
+<li><strong>Limited stock:</strong><ul>
+<li>Each item gets 4,000 copper&#39;s worth (2 to 512 of it), so cheap items come in bigger piles.</li>
+<li>Stock refills every hour.</li>
+<li>Selling adds stock, up to twice the full amount.</li>
+</ul>
+</li>
+<li><strong>Per-player limits:</strong> at most 128 of each item per player between restocks.</li>
+<li><strong>Money:</strong> purchases are paid with coins, and sales are paid into your bank account.</li>
+<li><strong>History tab:</strong> your recent purchases and sales.</li>
+<li><strong>Operator commands:</strong><ul>
+<li><code>/shop admin price &lt;item&gt; &lt;price&gt;</code> sets an item&#39;s price.</li>
+<li><code>/shop admin reset &lt;item&gt;</code> puts the worked-out price back.</li>
+<li><code>/shop admin remove &lt;item&gt;</code> takes an item out of the shop.</li>
+<li><code>/shop admin restock</code> refills everything now.</li>
+<li><code>/shop admin revalue</code> works all values out again.</li>
+</ul>
+</li>
+<li><strong><code>/shop</code></strong> opens the catalogue from anywhere if you turn on <code>shopCommand</code>. It&#39;s off by default, so players need to find a terminal. Operators can always use it.</li>
+<li><strong>What the shop doesn&#39;t sell:</strong> creative-only blocks, spawn eggs, coins and Shopfront&#39;s own blocks. Add more items with the <code>exclude</code> list or the <code>lcshopfront:not_in_shop</code> tag.</li>
+<li><strong>Placing terminals:</strong> operators place them from the creative menu. There&#39;s no crafting recipe, because the shop sells everything.</li>
+</ul>
+<h3 id="village-markets">Village markets <a class="hlink" href="#village-markets" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Merchants run out now:</strong> each trade can be made 16 times, then the merchant restocks every Minecraft day (20 minutes).<ul>
+<li>This uses Lightman&#39;s Currency&#39;s own Trade Limit rule, so the trade screen shows how many are left.</li>
+<li>A trade in a merchant file can set its own <code>&quot;Stock&quot;</code>.</li>
+</ul>
+</li>
+<li><strong>Optional per-player limit</strong> on each trade (<code>playerLimit</code>, off by default).</li>
+<li><strong><code>limitedStock = false</code></strong> brings back endless stock.</li>
+</ul>
+<h3 id="villager-supply-requests">Villager supply requests <a class="hlink" href="#villager-supply-requests" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Villagers ask for goods that fit their job:</strong> a farmer wants wheat or carrots, a fletcher sticks or feathers, a librarian paper or books. All 13 professions have a list.</li>
+<li><strong>They pay in coins:</strong> the goods&#39; value × 1.5, paid into your bank.</li>
+<li><strong>The wanted item floats over the villager&#39;s head</strong> with how many they need. A corner of the screen counts the requests within 32 blocks.</li>
+<li><strong>Handing goods over:</strong><ul>
+<li>Right-click the villager while holding the item to hand over the full amount.</li>
+<li>Shift + right-click with an empty hand to see what they want and what they pay.</li>
+<li>Otherwise villagers trade as normal.</li>
+</ul>
+</li>
+<li><strong>Filled requests raise your reputation</strong>, so that villager gives you cheaper trades.</li>
+<li><strong>Timing:</strong> requests stay open an hour. A villager waits 20 minutes before asking again.</li>
+<li><strong>What each profession asks for</strong> comes from data packs (<code>data/&lt;namespace&gt;/villager_requests/</code>), so modded professions can ask for things too.</li>
+</ul>
+<h3 id="settings">Settings <a class="hlink" href="#settings" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>New file <strong><code>config/lcshopfront-commerce.toml</code></strong> for item values, the Shop Terminal and supply requests.</li>
+<li>Village market stock settings are in <code>config/lcshopfront-common.toml</code>.</li>
+</ul>
+<h2 id="shopfront-1170">Shopfront 1.17.0 <a class="hlink" href="#shopfront-1170" aria-label="Link to this section">#</a></h2>
+<p>For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman&#39;s Currency 1.21-2.3.0.6 (2.3.x). Flan is optional.</p>
+<h3 id="village-markets-1">Village markets <a class="hlink" href="#village-markets-1" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Villages can now generate a <strong>market hall</strong> in plains, desert, savanna, taiga and snowy villages, built in each village&#39;s own materials.</li>
+<li>Inside are eight <strong>NPC merchants</strong>: Lightman&#39;s Currency traders owned by the village, with endless stock.<ul>
+<li><strong>Farmer:</strong> bread, apples, pumpkin pie and cake; buys wheat and carrots.</li>
+<li><strong>Butcher</strong>, in a freezer: cooked meat and fish; buys raw beef, cod and salmon.</li>
+<li><strong>Blacksmith:</strong> iron tools and a shield; buys iron ingots.</li>
+<li><strong>Mason:</strong> stone bricks, bricks, glass and lanterns; buys cobblestone and clay.</li>
+<li><strong>Gardener:</strong> saplings, bone meal and sunflowers; buys seeds.</li>
+<li><strong>Snack Machine</strong> and <strong>Supply Machine:</strong> two vending machines with snacks, torches, arrows, buckets, maps and name tags.</li>
+<li><strong>Jeweler:</strong> a display case with a diamond.</li>
+</ul>
+</li>
+<li>The hall also has an <strong>ATM</strong> for exchanging coins, a coin fountain with benches, Shopfront stalls, canopies, bunting, crates and planters, and a villager.</li>
+<li>Players can&#39;t break the merchants. Server operators can still edit them through Lightman&#39;s Currency&#39;s admin mode.</li>
+<li>Everything is configurable:<ul>
+<li><code>config/lcshopfront-common.toml</code> → <code>village_markets</code>: turn markets off, change how often they appear (<code>weight</code>, default 2), or stop merchants buying from players (<code>merchantsBuy</code>), so coins only come from players.</li>
+<li>Merchants are data-driven: each is a file in <code>data/lcshopfront/village_merchant/</code>, written in Lightman&#39;s Currency&#39;s persistent-trader format. A data pack can change what any merchant sells or add new merchants. Prices are numbers in copper coins (10 = 1 iron coin, 100 = 1 gold coin) or any value LC accepts.</li>
+</ul>
+</li>
+<li>Only new chunks get markets; villages that already exist are unchanged.</li>
+</ul>
+<h2 id="shopfront-1160">Shopfront 1.16.0 <a class="hlink" href="#shopfront-1160" aria-label="Link to this section">#</a></h2>
+<p>For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman&#39;s Currency 1.21-2.3.0.6 (2.3.x). Flan is optional.</p>
+<h3 id="wanted-board-screen">Wanted board screen <a class="hlink" href="#wanted-board-screen" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><code>/market wanted</code> now opens a proper screen, also reachable from the new <strong>Wanted</strong> button in the Market Directory.<ul>
+<li>Every buy order is listed with its item icon, how many are still wanted, the price each and the buyer. Hover the icon for the item&#39;s tooltip.</li>
+<li>Your own orders come first, in blue, with a <strong>Cancel</strong> button. On other orders, <strong>Sell</strong> lights up when you have matching items, and a green &quot;you have N&quot; shows how many.</li>
+<li>The search box filters by item or buyer.</li>
+<li><strong>Post order:</strong> hold an item, type how many and the price each (e.g. <code>5i</code>), and press Post.</li>
+<li><strong>Collect (N)</strong> picks up items bought for you. The result of each action shows at the bottom.</li>
+</ul>
+</li>
+<li>The chat version is still there as <code>/market wanted list</code> and <code>/market wanted search &lt;item&gt;</code>.</li>
+</ul>
+<h3 id="resetting-the-market-keeps-traders-goods-safe">Resetting the Market keeps traders&#39; goods safe <a class="hlink" href="#resetting-the-market-keeps-traders-goods-safe" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><code>/market admin wipe</code> now also deals with Lightman&#39;s Currency traders that stood in the Market. Their stock and money go into LC&#39;s emergency ejection storage, where owners recover them from LC&#39;s own menu, and then the traders are removed so LC no longer lists them.</li>
+<li><code>/market admin rebuild plots</code> hands any trader block it clears to LC the same way, instead of removing it silently.</li>
+<li>If a server has turned LC&#39;s safe ejection off, LC drops the contents in the world as usual; the rebuild then leaves those items alone.</li>
+</ul>
+<h2 id="shopfront-1150">Shopfront 1.15.0 <a class="hlink" href="#shopfront-1150" aria-label="Link to this section">#</a></h2>
+<p>For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman&#39;s Currency 1.21-2.3.0.6 (2.3.x). Flan is optional.</p>
+<h3 id="wanted-board-buy-orders">Wanted board (buy orders) <a class="hlink" href="#wanted-board-buy-orders" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Post what you want to buy: hold the item and use <code>/market wanted post &lt;count&gt; &lt;price each&gt;</code>, e.g. <code>/market wanted post 64 5i</code>. The full amount is taken when you post and held until the order is filled.</li>
+<li><code>/market wanted</code> shows open orders with a clickable <strong>[Sell]</strong> on each. <code>/market wanted search &lt;item&gt;</code> narrows the list down.</li>
+<li><code>/market wanted sell &lt;id&gt; [count]</code> sells matching items from your inventory. You&#39;re paid into your bank account straight away, and only what the order still wants is taken.</li>
+<li>The buyer gets a message with a <strong>[Collect]</strong> link and picks the items up with <code>/market pickup</code>, from anywhere. Anything that doesn&#39;t fit drops at their feet. Waiting items are mentioned at login.</li>
+<li><code>/market wanted cancel &lt;id&gt;</code> refunds whatever wasn&#39;t spent to the buyer&#39;s bank account. Orders also expire after 7 days with a refund.</li>
+<li>Up to 5 open orders per player. Server owners can change the limit and expiry (<code>wantedMaxOrders</code>, <code>wantedDays</code>).</li>
+</ul>
+<h3 id="price-check">Price check <a class="hlink" href="#price-check" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Hold an item and use <code>/market prices</code> to see:<ul>
+<li>what it sold for in the Market over the past week (average, low and high per item, units and trades), counting shop sales and filled buy orders;</li>
+<li>the three cheapest shops with it in stock right now;</li>
+<li>the best open buy order for it.</li>
+</ul>
+</li>
+</ul>
+<h3 id="promoted-shops">Promoted shops <a class="hlink" href="#promoted-shops" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><code>/market promote</code> (in your own shop) puts it near the top of the Market Directory, just under the Shop of the Week, marked &quot;»&quot;. It lasts 24 hours, and promoting again adds time. Merged shops are promoted as a whole.</li>
+<li>The fee (5 gold by default) goes to the rent recipient, if one is set, otherwise it leaves the economy. Configure it with <code>promotePrice</code> and <code>promoteHours</code>.</li>
+</ul>
+<h3 id="resetting-the-market-world-admins">Resetting the Market world (admins) <a class="hlink" href="#resetting-the-market-world-admins" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><code>/market admin rebuild streets</code> rebuilds every street, junction and the outer hedge in the current style, plus the borders of free plots. This gives an existing world the 1.13/1.14 districts, walls and gateways without a restart.<ul>
+<li>Rented plots and the streets inside merged shops are never touched.</li>
+<li>It runs a few chunks per tick with progress in your action bar; the whole Market took about 20 seconds in testing.</li>
+</ul>
+</li>
+<li><code>/market admin rebuild plots</code> (asks to confirm) also clears every free plot and the Market Square back to fresh ground.<ul>
+<li>It fills in what was dug out underneath, removes containers without spilling their items, and clears loose items, item frames and armour stands.</li>
+<li><code>/market admin rebuild stop</code> stops a running rebuild.</li>
+</ul>
+</li>
+<li><code>/market admin wipe</code> (asks to confirm) gives a completely fresh Market at the next restart. Every rental is cleared, and the Market&#39;s folder is <strong>moved</strong> to <code>shopfront-backups/market-&lt;date&gt;</code> in the world folder, never deleted.<ul>
+<li><code>/market admin wipe cancel</code> calls it off. It refuses to run if the Market is set up as the overworld.</li>
+<li>Lightman&#39;s Currency may still list traders that stood in the old Market; remove those with LC&#39;s own admin tools.</li>
+</ul>
+</li>
+</ul>
+<h3 id="also-new">Also new <a class="hlink" href="#also-new" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><code>/market help</code> lists every command, grouped; admins also see the admin commands.</li>
+</ul>
+<h3 id="fixes">Fixes <a class="hlink" href="#fixes" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><code>/market admin reset</code> (and expired plots, when reset is on) now rebuild the plot&#39;s border and gateways, and fill in holes dug under it.</li>
+</ul>
+<h2 id="shopfront-1140">Shopfront 1.14.0 <a class="hlink" href="#shopfront-1140" aria-label="Link to this section">#</a></h2>
+<p>For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman&#39;s Currency 1.21-2.3.0.6 (2.3.x). Flan is optional.</p>
+<h3 id="four-ways-into-every-plot">Four ways into every plot <a class="hlink" href="#four-ways-into-every-plot" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Plot borders now run all the way round each plot, with a 4-block gateway in the middle of every side and a bush on either side of each gate.</li>
+<li>Street lamps along each block now stand beside the gate bushes instead of in front of a gateway.</li>
+</ul>
+<h3 id="merged-shops-look-like-one-shop">Merged shops look like one shop <a class="hlink" href="#merged-shops-look-like-one-shop" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>When plots merge, the shop gets one border round its whole outline. The wall runs on across the old streets, each plot keeps the gateways on its outer sides, and nothing is left standing inside.</li>
+<li>Splitting puts each plot&#39;s own border back.</li>
+<li>Only empty air and the Market&#39;s own walls, hedges and bushes are changed. Anything players built, or a wall they knocked through on purpose, stays as it is.</li>
+<li>Border walls and bushes no longer count as &quot;something built on the street&quot; when you split.</li>
+</ul>
+<h3 id="rent-discount-for-merged-shops">Rent discount for merged shops <a class="hlink" href="#rent-discount-for-merged-shops" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Merged shops pay less rent: 5% off per plot beyond the first, up to 20% (a 2-plot shop pays 5% less, a 5-plot shop 20% less).</li>
+<li>The discount applies to Pay ahead and auto-renew. The Plot Office shows the discounted rent, e.g. &quot;(-15% merged)&quot;.</li>
+<li>Server owners can change it with <code>mergeDiscountPercent</code> and <code>mergeDiscountMax</code> in <code>lcshopfront-server.toml</code> (0 turns it off).</li>
+</ul>
+<h3 id="notes">Notes <a class="hlink" href="#notes" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Like the districts in 1.13, the new borders appear in parts of the Market generated from now on. Plots in existing chunks keep the 1.13 border until the Market dimension is reset.</li>
+</ul>
+<h2 id="shopfront-1130">Shopfront 1.13.0 <a class="hlink" href="#shopfront-1130" aria-label="Link to this section">#</a></h2>
+<p>For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman&#39;s Currency 1.21-2.3.0.6 (2.3.x). Flan is optional.</p>
+<h3 id="merged-plots">Merged plots <a class="hlink" href="#merged-plots" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Rent plots next to each other and merge them into one big shop. Stand on one of your plots and use <code>/market merge &lt;north|south|east|west&gt;</code>, or press <strong>Merge</strong> in the Plot Office to join it with all your plots next to it.</li>
+<li>The street between merged plots turns into grass that belongs to the shop, so you can build across it. Where four plots meet, the crossing in the middle is yours too.</li>
+<li>A merged shop works as one: trusted builders, staff, name, greeting, open/closed and auto-renew are shared. Its traders, safes, bells, crates and signs count for the whole shop, and the Market Directory lists it once (&quot;· 4 plots&quot;), with goods and visitors added up.</li>
+<li><strong>Pay ahead</strong> pays rent for every plot in the shop at once (as far as your money goes), and auto-renew covers them all.</li>
+<li>Split with <code>/market unmerge &lt;direction&gt;</code> or <strong>Split</strong> in the Plot Office. The street comes back, so clear anything you built on it first.</li>
+<li>Give up and Transfer ask you to split first. If a plot&#39;s rent runs out, its merges break and the street comes back.</li>
+<li>The Plot Office map draws merged plots as one block, and your plot list shows each merged shop once.</li>
+</ul>
+<h3 id="districts">Districts <a class="hlink" href="#districts" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>The Market is now split into four districts, each with its own look:<ul>
+<li><strong>Market Row:</strong> stone brick sidewalks, andesite roads, low stone brick walls.</li>
+<li><strong>Garden Row:</strong> mossy sidewalks, packed mud lanes, flowering azalea hedges.</li>
+<li><strong>Brick Lane:</strong> brick sidewalks, deepslate roads, brick walls.</li>
+<li><strong>Bazaar Row:</strong> sandstone with terracotta crossings and sandstone walls.</li>
+</ul>
+</li>
+<li>Every plot has a low wall or hedge around its sides and back, with bushes at its front corners. The shop front stays open to the street.</li>
+<li>The district&#39;s name shows as you walk into it, and the Plot Office shows which district a plot is in.</li>
+<li>The area around the Market Square stays Market Row. Districts only appear in parts of the Market that haven&#39;t been generated yet; reset the Market dimension to see them everywhere.</li>
+</ul>
+<h3 id="fixes-1">Fixes <a class="hlink" href="#fixes-1" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>The Plot Office legend no longer runs labels into the next colour swatch.</li>
+</ul>
+<h2 id="shopfront-1120">Shopfront 1.12.0 <a class="hlink" href="#shopfront-1120" aria-label="Link to this section">#</a></h2>
+<p>For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman&#39;s Currency 1.21-2.3.0.6 (2.3.x). Flan is optional.</p>
+<h3 id="shop-reviews">Shop reviews <a class="hlink" href="#shop-reviews" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Customers who have bought from a shop can rate it 1 to 5 stars with a short comment: stand in the shop and use <code>/market review &lt;stars&gt; [comment]</code>. One review per customer; a new one replaces the old. Owners and staff can&#39;t review their own shop.</li>
+<li><code>/market reviews</code> shows the shop&#39;s average and latest reviews (your own shop when you&#39;re not standing in one).</li>
+<li>The Market Directory shows each shop&#39;s rating, and the Merchant Dashboard shows yours. Owners hear about new reviews.</li>
+<li>New advancement <strong>Five Stars</strong> for getting a five-star review.</li>
+</ul>
+<h3 id="open-and-closed">Open and closed <a class="hlink" href="#open-and-closed" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Close a shop and its traders turn customers away (&quot;This shop is closed right now&quot;). The owner, staff and trusted builders can still use them.</li>
+<li>Close and open with <code>/market close</code> and <code>/market open</code> (the shop you&#39;re in, or all your shops), the new button on the Dashboard, or the <strong>Open/Closed Sign</strong>: on a rented plot the sign now opens and closes the shop itself, and only the shop&#39;s own people can flip it.</li>
+<li>The Directory marks closed shops and lists open ones first.</li>
+</ul>
+<h3 id="shop-of-the-week">Shop of the Week <a class="hlink" href="#shop-of-the-week" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Every Monday the shop with the most sales over the past seven days becomes <strong>Shop of the Week</strong>: it&#39;s announced to everyone, gets a gold star and the top spot in the Directory, and its owner gets the new <strong>Shop of the Week</strong> advancement (on next login if they were offline).</li>
+<li><code>/market shopoftheweek</code> shows the current winner.</li>
+</ul>
+<h3 id="display-pedestal">Display Pedestal <a class="hlink" href="#display-pedestal" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>A quartz stand with a velvet cushion and a brass-framed glass cover. Put an item on it and it turns slowly under the glass, a different angle for each stand. The item is really stored: the owner (or on a Market plot, anyone who may build there) puts it in and takes it out; visitors see its name when they click. Breaking the stand drops the item. Crafted from glass panes, red carpet and quartz slabs.</li>
+</ul>
+<h2 id="shopfront-1110">Shopfront 1.11.0 <a class="hlink" href="#shopfront-1110" aria-label="Link to this section">#</a></h2>
+<p>For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman&#39;s Currency 1.21-2.3.0.6 (2.3.x). Flan is optional.</p>
+<h3 id="billboards">Billboards <a class="hlink" href="#billboards" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Adjustable height:</strong> the owner can raise a free-standing billboard&#39;s board up to 4 blocks on a taller pole, from the terms page (&quot;&lt;&quot; and &quot;&gt;&quot;). It checks that the pole&#39;s path and the board&#39;s space are clear. A raised board leaves only the pole to bump into; click the pole to open it.</li>
+<li><strong>Map pictures:</strong> hold a filled map and press &quot;Show item&quot; to put its picture on the board, filling the board&#39;s height beside the text. Draw your own art on a map for a custom ad. Nearby players are sent the map&#39;s picture, the way item frames do.</li>
+<li><strong>Text alignment:</strong> left, centre or right (&quot;Mid&quot;, &quot;Left&quot;, &quot;Right&quot; next to the page button).</li>
+<li><strong>Glowing ads have outlined text,</strong> like vanilla glowing signs, so they stay readable on any board colour.</li>
+<li>A new lease starts centred again.</li>
+</ul>
+<h3 id="models">Models <a class="hlink" href="#models" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Market Parasol</strong> remodelled: a striped, domed canopy in four tiers with a scalloped edge, brass finial and collar, in all 16 colours.</li>
+<li><strong>Hanging Shop Sign</strong> remodelled: a framed board hanging on two chains from an iron bar, with gold studs. Its hitbox matches.</li>
+<li><strong>Fixed magenta and stray pixels</strong> on the Street Lamp&#39;s head, the Safe, the Market Directory and every Parasol. Faces that reached outside the block, or had zero-size texture coordinates, were sampling neighbouring textures. 256 faces corrected, and the asset check now catches both mistakes.</li>
+</ul>
+<h2 id="shopfront-1100">Shopfront 1.10.0 <a class="hlink" href="#shopfront-1100" aria-label="Link to this section">#</a></h2>
+<p>For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman&#39;s Currency 1.21-2.3.0.6 (2.3.x). Flan is optional.</p>
+<h3 id="flan-support">Flan support <a class="hlink" href="#flan-support" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Customers can shop in claims.</strong> Shopfront&#39;s traders, billboards, sandwich boards, donation boxes, bells, cash registers, coin fountains, directories, Plot Offices and plot signs, and every Lightman&#39;s Currency trader, can be used by anyone inside a Flan claim. Each block&#39;s own screen still decides who may change anything, so only owners and staff can edit trades or take money. Breaking and building stay protected by Flan.</li>
+<li><strong>Claim members can work your shop storage.</strong> Players you trust to open containers in your claim can use your merchant shelves, storage racks, baskets, money bags, coin piles and Delivery Crates there. Safes stay owner-only.</li>
+<li><strong>No Flan claims in the Market.</strong> Land there is rented at the Plot Office, so claiming tools are refused in the Market dimension.</li>
+<li>Three server config options under <code>[flan]</code>: <code>customersCanShopInClaims</code>, <code>claimMembersUseStorage</code>, <code>noClaimsInMarket</code> (all on by default). With the first turned off, Shopfront&#39;s shop blocks follow each claim&#39;s own Flan &quot;Trading&quot; permission instead.</li>
+<li>Flan is optional: Shopfront works the same without it.</li>
+</ul>
+<h3 id="every-counter-can-be-a-trader">Every counter can be a trader <a class="hlink" href="#every-counter-can-be-a-trader" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Use a Lightman&#39;s Currency Trading Core on any placed display counter or shop counter, in any wood, and it becomes that counter&#39;s trader where it stands, facing the same way and owned by you. Crafting a counter with a Trading Core still works too.</li>
+</ul>
+<h3 id="a-better-market">A better Market <a class="hlink" href="#a-better-market" aria-label="Link to this section">#</a></h3>
+<p>New Market chunks are generated with:</p>
+<ul>
+<li><strong>Streets</strong> with stone-brick sidewalks on both sides, a cobbled carriageway with a dashed centre line, zebra crossings at every junction, and street lamps at junction corners and halfway along every block (they replace the fence-post lanterns in the middle of junctions).</li>
+<li><strong>A For Rent sign</strong> on the sidewalk in front of every plot. It shows whether the plot is free, and clicking it opens the Plot Office on that plot.</li>
+<li><strong>A real Market Square:</strong> a paved plaza with a fountain whose rim has four Coin Fountains, benches facing it, flower planters, trees in the corners, street lamps, and a Plot Office and Market Directory where players arrive.</li>
+<li><strong>A hedge</strong> around the edge of the Market, so nobody walks off into the void.</li>
+<li>Players now arrive in the Square just south of the fountain.</li>
+</ul>
+<p>Chunks that were already generated keep their old look. To get the new layout on an existing server, delete the Market dimension&#39;s region folder (<code>world/dimensions/lcshopfront/market/region</code>) while the server is stopped. Plot rentals are kept, but anything built in the Market is lost.</p>
+<h3 id="screens">Screens <a class="hlink" href="#screens" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Plot Office</strong> is shorter (236 instead of 278 pixels) so it fits a 1080p window at the default GUI scale: the travel, &quot;where am I&quot; and Dashboard buttons are now in one row along the bottom, and the legend no longer runs into the PvP note.</li>
+<li><strong>Donation Box:</strong> the total no longer overlaps its label, and recent donors get a full-width row with whole names and amounts (&quot;+2&quot; when there are more).</li>
+<li>Donation boxes, billboards and safes no longer disconnect the player if their screen opens before the block has reached the client (on a laggy server).</li>
+</ul>
+<h2 id="shopfront-190">Shopfront 1.9.0 <a class="hlink" href="#shopfront-190" aria-label="Link to this section">#</a></h2>
+<p>For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman&#39;s Currency 1.21-2.3.0.6 (2.3.x).</p>
+<h3 id="billboards-1">Billboards <a class="hlink" href="#billboards-1" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>New model: taller frame and cornice, a catwalk, a sturdier pole and floodlights that shine up at the face from below, so they never cover the ad.</li>
+<li><strong>Board colours:</strong> paper, black, red, blue, green, yellow, white or wood behind the text.</li>
+<li><strong>Big first line:</strong> make the first line a larger headline.</li>
+<li><strong>Show an item:</strong> put a copy of the item in your hand on the board, next to the text. Nothing is taken from you.</li>
+<li><strong>Two pages:</strong> write a second page of four lines and the board switches between them every six seconds.</li>
+<li><strong>The lamps light up:</strong> a glowing ad turns the lamps on, and the board lights up its surroundings (light level 12).</li>
+<li><strong>Needs room:</strong> a billboard now checks that the three blocks across and the row above are free before it is placed, instead of clipping into walls.</li>
+<li><strong>New: Wall Billboard,</strong> three blocks wide and two high, flat against the wall you place it on, with lamps on top.</li>
+<li><strong>New: Sandwich Board,</strong> a small two-sided A-frame for the pavement outside a shop. Rentable like any billboard.</li>
+<li>The billboard screen has labels for each setting and a page switch, and is titled with the board you opened.</li>
+<li>Billboards from 1.8 load unchanged (their four lines, colour and glow carry over).</li>
+</ul>
+<h3 id="new-blocks">New blocks <a class="hlink" href="#new-blocks" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Market Bunting:</strong> strings of red, yellow and blue pennants that join into one long line, with hooks at the ends.</li>
+<li><strong>Market Bench:</strong> an iron-and-wood park bench. Benches side by side make one long bench.</li>
+<li><strong>Flower Planter:</strong> a planter of poppies, dandelions, cornflowers, tulips and alliums. Planters in a row join into one long bed.</li>
+<li><strong>Weighing Scale:</strong> brass balance scales for the counter.</li>
+<li><strong>Beetroot, Sweet Berry and Fish Crates.</strong></li>
+</ul>
+<h3 id="remodelled">Remodelled <a class="hlink" href="#remodelled" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Money Bag:</strong> a tied sack with a coin emblem and coins spilling out (was a stack of boxes).</li>
+<li><strong>Coin Pile:</strong> stacks of coins of different heights, a leaning coin and strays (was two gold slabs). Its hitbox now matches.</li>
+<li><strong>Shop Bell:</strong> a domed brass desk bell with a plunger on a wooden base.</li>
+<li><strong>Market Basket:</strong> woven wicker with a carrying handle and a gingham cloth.</li>
+</ul>
+<h2 id="shopfront-180">Shopfront 1.8.0 <a class="hlink" href="#shopfront-180" aria-label="Link to this section">#</a></h2>
+<p>For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman&#39;s Currency 1.21-2.3.0.6 (2.3.x).</p>
+<h3 id="finished-in-this-release">Finished in this release <a class="hlink" href="#finished-in-this-release" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Status</th>
+<th>What it does now</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Native functional traders</td>
+<td>Done</td>
+<td>Display Counter Trader (4 trades), Merchant Shelf Trader (6), Shop Counter Trader (2) and Market Basket Trader (1) are real LC item traders using LC&#39;s own block entity, trade screens, storage, logs, upgrades and item display. Craft any wood of the furniture with a Trading Core.</td>
+</tr>
+<tr>
+<td>Merchant dashboard GUI</td>
+<td>Done</td>
+<td><code>/market dashboard</code> or the Plot Office button. Tabs: Overview, Sales, Stock, Staff, Loyalty, each with action buttons (auto-renew, pay ahead, visit, festival sale, low-stock threshold, change role, fire, loyalty discounts). <code>/market dashboard text</code> keeps the chat version.</td>
+</tr>
+<tr>
+<td>Employee permissions</td>
+<td>Done</td>
+<td>Roles grant LC trader permissions on every trader the owner has on that plot. Manager: storage, trades, rules, names, settings, coins, logs. Stockkeeper: storage and logs. Cashier: collect/deposit coins and logs. Never ownership, allies, permissions, bank links or breaking. Revoked at once on firing, transfer or lapsed rent. Shopfront coin storage opens for managers and cashiers; goods storage and Delivery Crates for managers and stockkeepers.</td>
+</tr>
+<tr>
+<td>Employee salaries</td>
+<td>Done</td>
+<td><code>/market salary &lt;name&gt; &lt;amount&gt;</code> pays from the owner&#39;s LC bank into the employee&#39;s bank every salary period (default 24 h). Missed payments are counted, both sides are told, and pay pauses after 3 misses in a row (configurable). Payments appear in the Sales tab.</td>
+</tr>
+<tr>
+<td>Customer loyalty tracking</td>
+<td>Done</td>
+<td>Permanent per-owner purchase counts, Bronze/Silver/Gold tiers (3/10/25 purchases by default). <code>/market loyalty</code>, <code>/market loyalty card</code> for customers.</td>
+</tr>
+<tr>
+<td>Automatic loyalty discounts</td>
+<td>Done</td>
+<td>Owners turn on discounts per tier (default 2/5/10 %, server cap 25 %). Applied through LC&#39;s trade cost event, so the discounted price is what is charged, logged and taxed, and LC&#39;s trade screen shows the discounted price to the customer (checked in game). Owners, staff and trusted builders never get them.</td>
+</tr>
+<tr>
+<td>Continuous stock monitoring</td>
+<td>Done</td>
+<td>Every sale/barter trade on rented plots is checked every 2 minutes and after each sale. Alerts fire once when a trade goes low or out (not on every sale), go to the owner and optionally managers/stockkeepers, and owners get a summary on login. Per-plot threshold. <code>/market stock</code>.</td>
+</tr>
+<tr>
+<td>Merchant deliveries</td>
+<td>Done</td>
+<td>Delivery Crate: restocks traders on its plot with the goods they sell, emptiest first. <code>/market ship [count]</code> sends the held stack from anywhere to your crate for a small fee after a short delay; <code>/market shipments</code> lists them. Goods are returned if the crate is gone.</td>
+</tr>
+<tr>
+<td>Automatic stall connections</td>
+<td>Done</td>
+<td>Stall frames of any wood join side by side (inner posts disappear). Canopies of any colour join into one roof (end caps disappear) and turn to match a frame they are placed on. Canopies now sit on the frame instead of floating above it.</td>
+</tr>
+<tr>
+<td>Additional furniture wood variants</td>
+<td>Done</td>
+<td>Shop counter, display counter, merchant shelf, storage rack, chalkboard and stall frame in all 11 vanilla woods (60 new blocks), with recipes, loot, tags and wood-matched counter upgrade recipes.</td>
+</tr>
+<tr>
+<td>Marketplace events</td>
+<td>Done</td>
+<td><code>festival</code> (opted-in shops get their sale), <code>rent_sale</code> (rent 25 % off), <code>grand_opening</code> (both). Operators: <code>/market event start &lt;type&gt; &lt;minutes&gt; [name]</code>, <code>/market event stop</code>. Weekly schedule in the server config. Countdown bar in the Market, broadcasts, festival badge in the Market Directory. Owners opt in with <code>/market festival &lt;percent&gt;</code>.</td>
+</tr>
+</tbody></table></div>
+<h3 id="also-new-in-18">Also new in 1.8 <a class="hlink" href="#also-new-in-18" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><p>Native traders come in every wood: a birch merchant shelf plus a Trading Core makes a Birch Merchant Shelf Trader, and so on (display counter, merchant shelf and shop counter traders; 30 wood variants).</p>
+</li>
+<li><p><code>/market employee</code> hires anyone who has joined the server before, online or not.</p>
+</li>
+<li><p>Hoppers and item pipes can fill a Delivery Crate (they can never take from it), so farms can restock shops automatically.</p>
+</li>
+<li><p>Dashboard Staff tab: type a name and press Hire manager / stockkeeper / cashier; pick an employee and type a salary to Set pay, or No pay.</p>
+</li>
+<li><p>Amounts can be typed the way LC shows them: <code>5g</code>, <code>2g 5i</code> (works in the dashboard and <code>/market salary</code>).</p>
+</li>
+<li><p>Market Directory searches goods too: type &quot;bread&quot; to find every shop with bread in stock (&quot;Sells Bread&quot;).</p>
+</li>
+<li><p>Sales tab shows best sellers; <code>/market history</code> and the dashboard name the item and quantity of each sale.</p>
+</li>
+<li><p>Five new advancements: Staffed Up, Regulars, Valued Customer, Special Delivery, Festival Season.</p>
+</li>
+<li><p>Connected furniture: blocks of one kind placed side by side, facing the same way, merge into one piece. End caps (side posts, glass walls, overhangs) show only at the ends of a row, and the small gaps are filled so trims, glass, velvet and shelves run straight through. Woods and colours mix freely. Kinds: display cases (display counters and their traders), plain counters (shop counters and their traders), merchant shelves (and shelf traders), storage racks, awnings, stall frames and stall canopies.</p>
+</li>
+<li><p>All chat messages and dashboard text added in 1.8 are translatable (<code>msg.lcshopfront.*</code> in the lang file); the dashboard sends translation keys, so every player sees it in their own language.</p>
+</li>
+</ul>
+<h3 id="fixes-and-polish">Fixes and polish <a class="hlink" href="#fixes-and-polish" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><p><code>/market report</code> showed raw internal numbers (&quot;core units&quot; per currency id); it now shows real amounts (takings, paid out, salaries, taxes) like the dashboard.</p>
+</li>
+<li><p>Stall canopy hitbox now matches the lowered model.</p>
+</li>
+<li><p>Malformed dashboard messages from a client are ignored instead of throwing on the server.</p>
+</li>
+<li><p><code>coin_fountain_currency</code> recipe never loaded (unused key); fixed.</p>
+</li>
+<li><p>Merchant shelf model faced backwards (its back panel faced the player); flipped.</p>
+</li>
+<li><p>Storage rack recipe used oak planks for a spruce block; now spruce, so the oak variant has its own recipe.</p>
+</li>
+<li><p>Stall canopy was a flat wool slab; now a sloped canopy with valance and end caps.</p>
+</li>
+<li><p>Plot Office: &quot;PvP is off&quot; ran off the panel, rent label overlapped the price, legend labels touched. Three chat-only buttons replaced by the dashboard button.</p>
+</li>
+<li><p><code>/market history</code> lines now show age, verb and tax; salaries are recorded.</p>
+</li>
+<li><p>Shopfront storage blocks: only the placer (or an operator) can break them, even when staff can open them.</p>
+</li>
+<li><p>Dependency on LC pinned to <code>[1.21-2.3.0.6, 1.21-2.4)</code> since Shopfront uses LC internals.</p>
+</li>
+</ul>
+<h3 id="upgrading-from-17">Upgrading from 1.7 <a class="hlink" href="#upgrading-from-17" aria-label="Link to this section">#</a></h3>
+<p>Worlds load as before. New data is stored in <code>lcshopfront_loyalty</code>, <code>lcshopfront_deliveries</code> and <code>lcshopfront_events</code> saved data; plot records gain staff names, salaries, stock threshold and festival sale. Existing employees keep their roles but have no names on record until re-hired (they show as an id). Placed stall frames and canopies pick up connections the next time a neighbour changes. Old ledger &quot;loyalty&quot; counts are not migrated; loyalty counting starts with 1.8 purchases. The old recipes that converted Shopfront furniture into LC&#39;s own shelf/display case now make Shopfront&#39;s native traders (the storage rack one still makes an LC shelf).</p>
+<nav class="pager" aria-label="More pages in this guide">
+      <a class="prev" href="/shopfront/faq"><small>Previous</small>Questions and answers</a>
+      <span></span>
+    </nav>
+    <p class="page-meta">Something wrong or missing? <a href="https://github.com/voidpulsaryt/Voidpulsar-Mod-Wiki/edit/main/shopfront/changelog.md" target="_blank" rel="noopener">Edit this page on GitHub</a> or tell us on <a href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener">Discord</a>.</p></article>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-main">
+    <p><b>Shopfront</b> and <b>Townhall</b> are made by Voidpulsar. Questions, bug reports and ideas go in the <a href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener">Discord</a>. If the mods help your server, you can <a href="https://paypal.me/KameronBENNETT672" target="_blank" rel="noopener">support development on PayPal</a>.</p>
+  </div>
+  <nav class="foot-links" aria-label="Footer">
+    <a href="/shopfront">Shopfront guide</a>
+    <a href="/townhall">Townhall guide</a>
+    <a href="https://www.curseforge.com/minecraft/mc-mods/shopfront" target="_blank" rel="noopener">Shopfront on CurseForge</a>
+    <a href="https://www.curseforge.com/minecraft/mc-mods/townhall" target="_blank" rel="noopener">Townhall on CurseForge</a>
+    <a href="https://github.com/voidpulsaryt/Voidpulsar-Mod-Wiki" target="_blank" rel="noopener">These pages on GitHub</a>
+  </nav>
+  <p class="fine">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script src="/assets/marked.min.js"></script>
+<script src="/assets/site-data.js"></script>
+<script src="/assets/icons.js"></script>
+<script src="/assets/config.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

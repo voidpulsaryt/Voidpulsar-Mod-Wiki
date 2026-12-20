@@ -1,6 +1,6 @@
 # The Market
 
-![The Market Square](https://raw.githubusercontent.com/voidpulsaryt/Shopfront-images/main/15-market-square.png)
+![The Market Square](../images/shopfront/market-square.webp)
 
 The Market is a separate dimension: a town of rentable plots around a central **Market Square**. Every player can rent a plot, build a shop and sell to everyone else.
 
@@ -30,7 +30,7 @@ The Market is a separate dimension: a town of rentable plots around a central **
 
 ## Districts
 
-![Market streets](https://raw.githubusercontent.com/voidpulsaryt/Shopfront-images/main/16-market-streets.png)
+![Market streets](../images/shopfront/market-streets.webp)
 
 The Market has four districts, each with its own look:
 

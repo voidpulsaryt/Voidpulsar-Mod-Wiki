@@ -4,9 +4,9 @@
   const GUIDES = {
     shopfront: ["Shopfront", [["index", "Overview"], ["getting-started", "Getting started"], ["furniture", "Shop furniture"], ["the-market", "The Market"],
       ["running-a-shop", "Running a shop"], ["advertising", "Advertising"], ["trading", "Trading between players"], ["village-commerce", "Village commerce"],
-      ["commands", "Commands"], ["configuration", "Configuration"], ["data-packs", "Data packs"], ["admin", "Server admin"]]],
+      ["commands", "Commands"], ["configuration", "Configuration"], ["data-packs", "Data packs"], ["admin", "Server admin"], ["faq", "Questions and answers"], ["changelog", "Changelog"]]],
     townhall: ["Townhall", [["index", "Overview"], ["getting-started", "Getting started"], ["voting", "Voting"], ["crates", "Crates"], ["commands", "Commands"],
-      ["teleports", "Spawn and teleports"], ["money-and-claims", "Money and claims"], ["permissions", "Permissions and LuckPerms"], ["configuration", "Configuration"]]],
+      ["teleports", "Spawn and teleports"], ["money-and-claims", "Money and claims"], ["permissions", "Permissions and LuckPerms"], ["configuration", "Configuration"], ["faq", "Questions and answers"], ["changelog", "Changelog"]]],
   };
 
   const CMDS = [
@@ -55,23 +55,23 @@
   ];
 
   const SHOTS = [
-    ["Townhall", "townhall/00-six-crate-models.png", "The six crate models", "Classic, Supply Crate, Strongbox, Royal Coffer, Reliquary and Ender Vault, each with its name floating above it."],
-    ["Townhall", "townhall/01-crate-catalog.png", "Crate catalogue", "/crates shows every crate. Pick one to see its rewards."],
-    ["Townhall", "townhall/02-crate-preview.png", "Crate preview", "Every prize, your keys and how many you've opened. Hover a prize to see its chance."],
-    ["Townhall", "townhall/03-crate-spinning.png", "The reel spinning", "The prize is already picked on the server; the reel just shows it."],
-    ["Townhall", "townhall/04-crate-won.png", "A prize won", "The reel lands on your prize. Open again if you have more keys."],
-    ["Townhall", "townhall/05-configurator-models.png", "Crate setup: models", "Admins pick a crate's model with the crate wand. It changes the look, not the rewards."],
-    ["Townhall", "townhall/06-configurator-rewards.png", "Crate setup: rewards", "Pick which reward profile a crate uses."],
-    ["Townhall", "townhall/07-configurator-settings.png", "Crate setup: settings", "Turn opening on or off and set the floating label."],
-    ["Townhall", "townhall/08-homes.png", "Homes", "Search, teleport to or delete your homes, or set one where you stand."],
-    ["Townhall", "townhall/09-teleport-requests.png", "Teleport to a player", "Send a /tpa or /tpahere request to anyone online."],
-    ["Townhall", "townhall/10-warps.png", "Warps", "Search the server's warps and go to one."],
-    ["Townhall", "townhall/11-money-balance.png", "Balance", "Your bank balance and your recent payments and rewards."],
-    ["Townhall", "townhall/12-money-pay.png", "Paying a player", "Pick a player and send them money from your bank."],
-    ["Townhall", "townhall/13-money-admin.png", "Money admin", "Ops see a player's history and give, take or set their money."],
-    ["Townhall", "townhall/14-claims-overview.png", "Claims overview", "With Flan, /claims shows your claim blocks and claims, with Teleport buttons."],
-    ["Townhall", "townhall/15-claims-trust.png", "Trusting players", "Make players co-owners of a claim or change their group."],
-    ["Townhall", "townhall/16-claims-shop.png", "Buying claim blocks", "Packs of claim blocks, paid from your bank."],
+    ["Townhall", "townhall/00-six-crate-models.webp", "The six crate models", "Classic, Supply Crate, Strongbox, Royal Coffer, Reliquary and Ender Vault, each with its name floating above it."],
+    ["Townhall", "townhall/01-crate-catalog.webp", "Crate catalogue", "/crates shows every crate. Pick one to see its rewards."],
+    ["Townhall", "townhall/02-crate-preview.webp", "Crate preview", "Every prize, your keys and how many you've opened. Hover a prize to see its chance."],
+    ["Townhall", "townhall/03-crate-spinning.webp", "The reel spinning", "The prize is already picked on the server; the reel just shows it."],
+    ["Townhall", "townhall/04-crate-won.webp", "A prize won", "The reel lands on your prize. Open again if you have more keys."],
+    ["Townhall", "townhall/05-configurator-models.webp", "Crate setup: models", "Admins pick a crate's model with the crate wand. It changes the look, not the rewards."],
+    ["Townhall", "townhall/06-configurator-rewards.webp", "Crate setup: rewards", "Pick which reward profile a crate uses."],
+    ["Townhall", "townhall/07-configurator-settings.webp", "Crate setup: settings", "Turn opening on or off and set the floating label."],
+    ["Townhall", "townhall/08-homes.webp", "Homes", "Search, teleport to or delete your homes, or set one where you stand."],
+    ["Townhall", "townhall/09-teleport-requests.webp", "Teleport to a player", "Send a /tpa or /tpahere request to anyone online."],
+    ["Townhall", "townhall/10-warps.webp", "Warps", "Search the server's warps and go to one."],
+    ["Townhall", "townhall/11-money-balance.webp", "Balance", "Your bank balance and your recent payments and rewards."],
+    ["Townhall", "townhall/12-money-pay.webp", "Paying a player", "Pick a player and send them money from your bank."],
+    ["Townhall", "townhall/13-money-admin.webp", "Money admin", "Ops see a player's history and give, take or set their money."],
+    ["Townhall", "townhall/14-claims-overview.webp", "Claims overview", "With Flan, /claims shows your claim blocks and claims, with Teleport buttons."],
+    ["Townhall", "townhall/15-claims-trust.webp", "Trusting players", "Make players co-owners of a claim or change their group."],
+    ["Townhall", "townhall/16-claims-shop.webp", "Buying claim blocks", "Packs of claim blocks, paid from your bank."],
     ["Shopfront", "shopfront/shop-terminal.webp", "Shop Terminal", "Buy and sell anything that has a value, by category, with restocks."],
     ["Shopfront", "shopfront/shop-terminal-history.webp", "Terminal history", "Everything you've bought and sold at the terminal."],
     ["Shopfront", "shopfront/supply-requests.webp", "Villager supply requests", "Villagers show what they want, and how many, above their heads."],
@@ -95,7 +95,7 @@
   const SITE = {
     // The address the site is served from. Change this one line if the Vercel project gets another name or a custom domain,
     // then run `node scripts/prerender.mjs` again.
-    url: "https://voidpulsar-mods.vercel.app",
+    url: "https://voidpulsar-wiki.vercel.app",
     name: "Voidpulsar Mods",
     repo: "https://github.com/voidpulsaryt/Voidpulsar-Mod-Wiki",
     discord: "https://discord.com/invite/tg8KJkvxUn",
@@ -154,16 +154,21 @@
     <p class="page-meta">Something wrong or missing? <a href="${SITE.repo}/edit/main/${guideFile(mod, page)}" target="_blank" rel="noopener">Edit this page on GitHub</a> or tell us on <a href="${SITE.discord}" target="_blank" rel="noopener">Discord</a>.</p>`;
   }
 
-  function sideHTML(mod, page) {
+  // the h2 sections of a built guide page, for "On this page"
+  const sectionsOf = (html) => [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?) <a class="hlink"/g)].map((m) => [m[1], stripTags(m[2])]);
+  function sideHTML(mod, page, toc) {
     const other = mod === "shopfront" ? "townhall" : "shopfront";
     const [title, pages] = GUIDES[mod];
-    return `<h2><a href="/${mod}">${title}</a></h2><ul>${pages.map(([p, t]) => `<li><a href="${guidePath(mod, p)}"${p === page ? ' aria-current="page"' : ""}>${t}</a></li>`).join("")}</ul>
-      <p class="other">Also see the <a href="/${other}">${GUIDES[other][0]} guide</a>, or <a href="/commands">find a command</a>.</p>`;
+    const sub = toc && toc.length >= 3 ? `<ul class="toc" aria-label="On this page">${toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join("")}</ul>` : "";
+    return `<h2><a href="/${mod}">${title}</a></h2>
+      <button class="side-toggle" type="button" aria-expanded="false" aria-controls="side-list"><span>Pages in this guide</span><b>${esc(pageTitle(mod, page))}</b></button>
+      <div class="side-list" id="side-list"><ul>${pages.map(([p, t]) => `<li><a href="${guidePath(mod, p)}"${p === page ? ' aria-current="page"' : ""}>${t}</a>${p === page ? sub : ""}</li>`).join("")}</ul>
+      <p class="other">Also see the <a href="/${other}">${GUIDES[other][0]} guide</a>, or <a href="/commands">find a command</a>.</p></div>`;
   }
 
   const cmdHTML = ([mod, c, w]) => `<li><button class="cmd" data-mod="${mod}" data-c="${esc(c)}"><code>${esc(c)}</code><span class="what">${esc(w)}</span><span class="mod">${mod}</span></button></li>`;
   const shotHTML = (s, i) => `<figure class="shot" data-mod="${s[0]}"><button data-i="${i}" aria-label="Open ${esc(s[2])} full size"><img src="/images/${s[1]}" alt="${esc(s[2])}: ${esc(s[3])}" loading="lazy" width="400" height="250"></button><figcaption><b>${esc(s[2])}</b> ${esc(s[3])}</figcaption></figure>`;
 
-  root.VP = { GUIDES, CMDS, SHOTS, SITE, esc, stripTags, slug, guidePath, guideFile, pageTitle, docTitle, cleanMarkdown, finishGuideHTML, sideHTML, cmdHTML, shotHTML };
+  root.VP = { GUIDES, CMDS, SHOTS, SITE, esc, stripTags, slug, guidePath, guideFile, pageTitle, docTitle, cleanMarkdown, finishGuideHTML, sideHTML, sectionsOf, cmdHTML, shotHTML };
   if (typeof module !== "undefined" && module.exports) module.exports = root.VP;
 })(typeof window !== "undefined" ? window : globalThis);

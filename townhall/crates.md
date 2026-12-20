@@ -1,6 +1,6 @@
 # Crates
 
-![Six crate models](../images/townhall/00-six-crate-models.png)
+![Six crate models](../images/townhall/00-six-crate-models.webp)
 
 ## Placing crates
 
@@ -19,7 +19,7 @@ Configuring and removing crates need `townhall.crate.configure` and `townhall.cr
 
 ## Opening
 
-![See every prize first](../images/townhall/02-crate-preview.png)
+![See every prize first](../images/townhall/02-crate-preview.webp)
 
 - **Previewing:** left-click a crate, or right-click it without a key, to see every prize in its rarity's colour. Hover a prize for its exact chance.
 - **Opening:** right-click with a key, or press **Open**. A reel races past the marker, slows down and lands on your prize. Sneak while clicking to skip the spin.
@@ -29,7 +29,7 @@ Configuring and removing crates need `townhall.crate.configure` and `townhall.cr
 
 ## The catalogue
 
-![Crate catalogue](../images/townhall/01-crate-catalog.png)
+![Crate catalogue](../images/townhall/01-crate-catalog.webp)
 
 `/crates` lists every crate with key totals and how many times you've opened each. Pick one to see its prizes.
 
