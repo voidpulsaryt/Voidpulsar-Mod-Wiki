@@ -1,0 +1,37 @@
+# Voidpulsar Mod Wiki
+
+Guides for **Shopfront** and **Townhall**, two NeoForge 1.21.1 mods for running a Minecraft server with a real economy.
+
+[![Join the Discord](https://img.shields.io/badge/Discord-Join%20the%20server-5865F2?logo=discord&logoColor=white)](https://discord.com/invite/tg8KJkvxUn)
+[![Donate with PayPal](https://img.shields.io/badge/PayPal-Support%20development-00457C?logo=paypal&logoColor=white)](https://paypal.me/KameronBENNETT672)
+
+## The mods
+
+### [Shopfront](shopfront/README.md)
+![Shopfront](https://raw.githubusercontent.com/voidpulsaryt/Shopfront-images/main/header.png)
+
+An add-on for Lightman's Currency that turns it into a whole shopping town: furniture that really trades, a rentable Market dimension, staff, loyalty, billboards, buy orders, village markets, a server Shop Terminal and villager supply requests.
+
+### [Townhall](townhall/README.md)
+![Townhall](https://raw.githubusercontent.com/voidpulsaryt/Townhall-images/main/header.png)
+
+Server voting with a built-in Votifier listener, crates with a spinning reward screen, and 80+ everyday server commands (homes, warps, `/tpa`, kits, moderation), all with proper screens and LuckPerms support.
+
+## Using them together
+
+Both mods work on their own. Together they connect:
+
+- Townhall's votes and crates can give **Shopfront free Market rent** and **shop promotions**.
+- Both use **Lightman's Currency** bank accounts, so money from votes, crates, shops, the Shop Terminal and villager requests all ends up in one place.
+- Both support **Flan** claims.
+
+## Support
+
+- **Discord:** questions, bug reports and ideas: [https://discord.com/invite/tg8KJkvxUn](https://discord.com/invite/tg8KJkvxUn)
+- **Donations:** if the mods help your server, you can support development at [paypal.me/KameronBENNETT672](https://paypal.me/KameronBENNETT672). Thank you!
+
+---
+
+**Need help or have an idea?** Join the [Discord](https://discord.com/invite/tg8KJkvxUn). **Like the mods?** You can support development on [PayPal](https://paypal.me/KameronBENNETT672).
+
+[Wiki home](README.md) · [Shopfront](shopfront/README.md) · [Townhall](townhall/README.md)

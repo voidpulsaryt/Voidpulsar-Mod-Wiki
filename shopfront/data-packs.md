@@ -1,0 +1,68 @@
+# Data packs
+
+Shopfront reads three kinds of data-pack files, so you can change them without touching the mod.
+
+## Village merchants
+
+`data/<namespace>/village_merchant/<name>.json`
+
+Each file is a trader in Lightman's Currency's persistent-trader format.
+
+```json
+{
+  "Name": "Farmer",
+  "OwnerName": "Village",
+  "Trades": [
+    {"SellItem": {"id": "minecraft:bread", "count": 6}, "TradeType": "SALE", "Price": 30, "Stock": 32},
+    {"SellItem": {"id": "minecraft:wheat", "count": 16}, "TradeType": "PURCHASE", "Price": 10}
+  ]
+}
+```
+
+- **Price:** a number of copper coins (10 = 1 iron coin, 100 = 1 gold coin), or any value LC accepts in its own files.
+- **TradeType:** `SALE` sells to players, `PURCHASE` buys from them.
+- **Stock** (optional, Shopfront's own): how many times this trade can be made between restocks.
+- **Rules** (optional): any LC trade rules, written the way LC writes them.
+
+Override a file with the same name to change a merchant, e.g. `data/lcshopfront/village_merchant/farmer.json`.
+
+## Item values
+
+`data/<namespace>/item_values/<name>.json`
+
+```json
+{"values": {"minecraft:iron_ingot": 10, "#minecraft:logs": 4, "somemod:mythril_ore": 40}}
+```
+
+- **Values** are in copper coins, for items or `#tags`.
+- **Precedence:** an item named on its own wins over a tag.
+- **Derived values:** everything made from these gets its value from recipes.
+- **No value:** add items to the item tag `lcshopfront:no_value` to give them none.
+- **Not in the shop:** add items to `lcshopfront:not_in_shop` to keep them out of the Shop Terminal.
+
+After changing values, `/shop admin revalue` works them out again without a restart.
+
+## Villager requests
+
+`data/<namespace>/villager_requests/<name>.json`
+
+```json
+{
+  "profession": "minecraft:farmer",
+  "requests": [
+    {"item": "minecraft:wheat", "min": 16, "max": 32},
+    {"item": "minecraft:carrot", "min": 16, "max": 32}
+  ]
+}
+```
+
+- **Adding:** files for the same profession add to each other.
+- **Replacing:** set `"replace": true` to replace the list instead.
+- **Modded professions:** use their profession id.
+- **Rewards:** worked out from item values, so an item needs a value to be requested.
+
+---
+
+**Need help or have an idea?** Join the [Discord](https://discord.com/invite/tg8KJkvxUn). **Like the mods?** You can support development on [PayPal](https://paypal.me/KameronBENNETT672).
+
+[Wiki home](../README.md) · [Shopfront](../shopfront/README.md) · [Townhall](../townhall/README.md)
