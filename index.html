@@ -24,6 +24,8 @@
     <a href="#/townhall">Townhall</a>
     <a href="#/play">Play</a>
     <a href="#/commands">Commands</a>
+    <a href="#/config">Config<span class="lg"> editor</span></a>
+    <a href="#/screens">Screenshots</a>
   </nav>
   <div class="cta">
     <a class="btn discord" href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener">Join the Discord</a>
@@ -46,15 +48,32 @@
 
     <div class="doors">
       <a class="door door-shop" href="#/shopfront">
+        <img class="door-logo" src="assets/tex/shopfront/logo.png" alt="" width="64" height="64">
         <span class="door-name">Shopfront</span>
         <span class="door-text">Furniture that trades, a Market dimension to rent shops in, staff, billboards, village markets and a server Shop Terminal.</span>
         <span class="door-go">Read the Shopfront guide</span>
       </a>
       <a class="door door-hall" href="#/townhall">
+        <img class="door-logo" src="assets/tex/townhall/logo.png" alt="" width="64" height="64">
         <span class="door-name">Townhall</span>
         <span class="door-text">Votifier built in, crates with a spinning reel, homes, warps, <code>/tpa</code>, kits and moderation, with LuckPerms nodes.</span>
         <span class="door-go">Read the Townhall guide</span>
       </a>
+    </div>
+
+    <div class="ingame">
+      <h2>In the game</h2>
+      <p>Real screens from a test server. There are more on the screenshots page.</p>
+      <div class="ingame-row">
+        <a href="#/screens"><img src="images/townhall/00-six-crate-models.png" alt="Townhall's six crate models in a row" loading="lazy"><span>Townhall's six crate models</span></a>
+        <a href="#/screens"><img src="images/shopfront/shop-terminal.webp" alt="Shopfront's Shop Terminal screen" loading="lazy"><span>Shopfront's Shop Terminal</span></a>
+        <a href="#/screens"><img src="images/shopfront/village-market.webp" alt="A village market hall" loading="lazy"><span>A village market</span></a>
+      </div>
+      <div class="tools-strip">
+        <a href="#/config"><img src="assets/tex/shopfront/shop_terminal_screen.png" alt=""><span><b>Config editor</b><small>Change settings with forms and download the file.</small></span></a>
+        <a href="#/play"><img src="assets/tex/townhall/crate_key.png" alt=""><span><b>Open a crate</b><small>Spin a crate and help villagers in your browser.</small></span></a>
+        <a href="#/commands"><img src="assets/tex/shopfront/chalkboard.png" alt=""><span><b>Find a command</b><small>Search every command from both mods.</small></span></a>
+      </div>
     </div>
 
     <div class="together">
@@ -74,20 +93,32 @@
     <article class="toy crate-toy" aria-labelledby="crate-title">
       <div class="toy-copy">
         <h2 id="crate-title">Open a crate</h2>
-        <p>Townhall's crates spin a reel that slows down and lands on your prize. The server picks the prize the moment the key is used, so closing the screen early never loses it.</p>
+        <p>Townhall's crates spin a reel that slows down and lands on your prize. The server picks the prize the moment the key is used, so closing the screen early never loses it. Drag the crate to turn it.</p>
         <div class="seg" role="radiogroup" aria-label="Crate">
           <button role="radio" aria-checked="true" data-crate="vote">Vote Crate</button>
           <button role="radio" aria-checked="false" data-crate="legendary">Legendary Crate</button>
         </div>
+        <p class="sub" id="style-label">Crate model</p>
+        <div class="styles" id="styles" role="radiogroup" aria-labelledby="style-label"></div>
         <p class="tally" id="tally" aria-live="polite">No crates opened yet.</p>
       </div>
       <div class="crate-stage">
-        <div class="reel-window">
-          <div class="marker" aria-hidden="true"></div>
-          <div class="reel" id="reel"></div>
+        <div class="crate-scene" id="crate-scene">
+          <div class="crate-name" id="crate-name">Vote Crate</div>
+          <div class="beam" id="beam" aria-hidden="true"></div>
+          <div class="crate3d" id="crate3d" role="img" aria-label="A Townhall crate"></div>
+          <div class="crate-shadow" aria-hidden="true"></div>
         </div>
-        <div class="won" id="won" aria-live="polite">&nbsp;</div>
-        <button class="btn big" id="open-crate">Open with a key</button>
+        <div class="th-gui">
+          <div class="th-title" id="gui-title">Vote Crate</div>
+          <div class="reel-window">
+            <div class="marker" aria-hidden="true"></div>
+            <div class="reel" id="reel"></div>
+          </div>
+          <div class="won" id="won" aria-live="polite">Use a key to open the crate.</div>
+          <div class="th-bar" aria-hidden="true"><i id="th-bar"></i></div>
+        </div>
+        <button class="btn big keybtn" id="open-crate"><img src="assets/tex/townhall/crate_key.png" alt="" width="32" height="32">Open with a key</button>
       </div>
     </article>
 
@@ -105,13 +136,25 @@
         </div>
       </div>
       <div class="worth-out">
-        <div class="tree" id="worth-tree"></div>
-        <div class="prices">
-          <div><span>Worth</span><strong id="p-value"></strong></div>
-          <div><span>Terminal sells for</span><strong id="p-buy"></strong></div>
-          <div><span>Terminal buys for</span><strong id="p-sell"></strong></div>
+        <div class="mc-panel terminal" aria-label="Shop Terminal">
+          <div class="mc-head"><span>Shop Terminal</span><span class="bank">Bank: 2i9c</span></div>
+          <div class="term-row">
+            <span class="em" id="t-icon" aria-hidden="true"></span>
+            <span class="t-text"><span class="t-name" id="t-name"></span><span class="t-price" id="t-price"></span></span>
+            <span class="t-left" id="t-left"></span>
+            <span class="mc-btn" aria-hidden="true">Buy</span><span class="mc-btn" aria-hidden="true">Sell</span>
+          </div>
+          <div class="prices">
+            <div><span>Worth</span><strong id="p-value"></strong></div>
+            <div><span>Terminal sells for</span><strong id="p-buy"></strong></div>
+            <div><span>Terminal buys for</span><strong id="p-sell"></strong></div>
+          </div>
         </div>
         <p class="warn" id="worth-warn" hidden>Sell rate is above the buy markup: players could buy and sell back for profit.</p>
+        <details class="how-worked" open>
+          <summary>How the value is worked out</summary>
+          <div class="tree" id="worth-tree"></div>
+        </details>
       </div>
     </article>
 
@@ -148,6 +191,69 @@
     <ul class="cmds" id="cmds"></ul>
   </section>
 
+  <!-- ============================================================ config editor -->
+  <section id="view-config" class="view" hidden>
+    <div class="page-head">
+      <h1>Config editor</h1>
+      <p>Change a setting and watch the file update on the right. When it looks right, download it and put it where it says, then restart the server. Your changes are kept in this browser.</p>
+    </div>
+    <div class="cfg">
+      <div class="cfg-files" id="cfg-files" role="tablist" aria-label="Config file"></div>
+      <p class="cfg-where" id="cfg-where"></p>
+      <div class="cfg-tools">
+        <input id="cfg-q" type="search" placeholder="Search settings" aria-label="Search settings" autocomplete="off">
+        <label class="check"><input type="checkbox" id="cfg-changed"> Only changed</label>
+        <label class="btn ghost file-btn">Open my file<input type="file" id="cfg-import" accept=".toml,text/plain"></label>
+        <button class="btn ghost" id="cfg-paste">Paste my file</button>
+        <button class="btn ghost" id="cfg-reset">Reset all</button>
+      </div>
+      <div class="cfg-pastebox" id="cfg-pastebox" hidden>
+        <textarea rows="6" aria-label="Paste your config file" placeholder="Paste the contents of your .toml file here"></textarea>
+        <button class="btn" id="cfg-paste-go">Load these settings</button>
+      </div>
+      <p class="cfg-note" id="cfg-note" aria-live="polite"></p>
+      <p class="count" id="cfg-count" aria-live="polite"></p>
+      <div class="cfg-grid">
+        <nav class="cfg-toc" id="cfg-toc" aria-label="Sections"></nav>
+        <div class="cfg-form" id="cfg-form"><p class="empty">Loading the settings…</p></div>
+        <aside class="cfg-out" aria-label="Your file">
+          <div class="cfg-out-head">
+            <span>Your file</span>
+            <button class="btn" id="cfg-copy">Copy</button>
+            <button class="btn" id="cfg-download">Download</button>
+          </div>
+          <ul class="cfg-checks" id="cfg-checks" hidden></ul>
+          <pre class="cfg-preview" id="cfg-preview" tabindex="0" aria-label="Generated config file"></pre>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ screenshots -->
+  <section id="view-screens" class="view" hidden>
+    <div class="page-head">
+      <h1>Screenshots</h1>
+      <p>Every screen here is from the game, taken on a test server with the mods' current versions. Click one to see it full size.</p>
+    </div>
+    <div class="shots-filter">
+      <div class="seg" role="radiogroup" aria-label="Mod">
+        <button role="radio" aria-checked="true" data-shots="all">Both</button>
+        <button role="radio" aria-checked="false" data-shots="Shopfront">Shopfront</button>
+        <button role="radio" aria-checked="false" data-shots="Townhall">Townhall</button>
+      </div>
+    </div>
+    <div class="shots" id="shots"></div>
+  </section>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+    <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+    <div class="lb-nav">
+      <button class="btn ghost" id="lb-prev">Previous</button>
+      <button class="btn ghost" id="lb-close">Close</button>
+      <button class="btn ghost" id="lb-next">Next</button>
+    </div>
+  </dialog>
+
   <!-- ============================================================ docs -->
   <section id="view-docs" class="view" hidden>
     <div class="docs">
@@ -173,6 +279,7 @@
 <canvas id="confetti" aria-hidden="true"></canvas>
 
 <script src="assets/marked.min.js"></script>
+<script src="assets/config.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

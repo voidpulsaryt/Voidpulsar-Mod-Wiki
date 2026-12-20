@@ -2,7 +2,7 @@
 
 Guides for **Shopfront** and **Townhall**, two NeoForge 1.21.1 mods for running a Minecraft server with a real economy.
 
-This repo is also the website: `index.html` is an interactive site (a pixel market street, a crate opener, a price calculator, a villager mini-game and a command finder) that reads these Markdown pages. It's plain HTML, CSS and JavaScript with no build step, so Vercel can serve it as it is.
+This repo is also the website: `index.html` is an interactive site (a pixel market street, a crate opener, a price calculator, a villager mini-game, a command finder, a config editor and a screenshot gallery) that reads these Markdown pages. It's plain HTML, CSS and JavaScript with no build step, so Vercel can serve it as it is.
 
 [![Join the Discord](https://img.shields.io/badge/Discord-Join%20the%20server-5865F2?logo=discord&logoColor=white)](https://discord.com/invite/tg8KJkvxUn)
 [![Donate with PayPal](https://img.shields.io/badge/PayPal-Support%20development-00457C?logo=paypal&logoColor=white)](https://paypal.me/KameronBENNETT672)

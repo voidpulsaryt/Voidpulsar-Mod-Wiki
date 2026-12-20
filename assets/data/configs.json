@@ -1,0 +1,2816 @@
+{
+ "townhall-common": {
+  "sections": [
+   {
+    "name": "votifier",
+    "about": "",
+    "raw": [],
+    "keys": [
+     {
+      "key": "enabled",
+      "about": "Listen for votes from server lists (Votifier v1 with RSA keys, NuVotifier v2 with tokens). Keys and tokens are made on first start in config/townhall/votifier/.",
+      "default": true,
+      "raw": [
+       "Listen for votes from server lists (Votifier v1 with RSA keys, NuVotifier v2 with tokens).",
+       "Keys and tokens are made on first start in config/townhall/votifier/."
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "host",
+      "about": "Address to listen on. 0.0.0.0 listens on every network interface.",
+      "default": "0.0.0.0",
+      "raw": [
+       "Address to listen on. 0.0.0.0 listens on every network interface."
+      ],
+      "type": "string",
+      "value": "0.0.0.0"
+     },
+     {
+      "key": "port",
+      "about": "Port to listen on: give this to the server lists, and open it in your firewall/host panel.",
+      "default": 8192,
+      "raw": [
+       "Port to listen on: give this to the server lists, and open it in your firewall/host panel.",
+       "Default: 8192",
+       "Range: 1 ~ 65535"
+      ],
+      "defaultText": "8192",
+      "min": 1.0,
+      "max": 65535.0,
+      "type": "int",
+      "value": 8192
+     },
+     {
+      "key": "debug",
+      "about": "Log every incoming connection and why a vote was turned down.",
+      "default": false,
+      "raw": [
+       "Log every incoming connection and why a vote was turned down."
+      ],
+      "type": "bool",
+      "value": false
+     }
+    ]
+   },
+   {
+    "name": "commands",
+    "about": "Each command: EVERYONE, OP (operators only) or DISABLED (not added at all; needs a restart). With a permission mod such as LuckPerms, this is only the default: a node you set there (townhall.command.<name>) wins.",
+    "raw": [],
+    "keys": [
+     {
+      "key": "yieldToOtherMods",
+      "about": "Skip a Townhall command if another mod already registered one with the same name.",
+      "default": true,
+      "raw": [
+       "Each command: EVERYONE, OP (operators only) or DISABLED (not added at all; needs a restart).",
+       "With a permission mod such as LuckPerms, this is only the default: a node you set there (townhall.command.<name>) wins.",
+       "Skip a Townhall command if another mod already registered one with the same name."
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "ignorePermissionMods",
+      "about": "Use only these settings, even if LuckPerms (or another permission mod) is installed.",
+      "default": false,
+      "raw": [
+       "Use only these settings, even if LuckPerms (or another permission mod) is installed."
+      ],
+      "type": "bool",
+      "value": false
+     }
+    ]
+   },
+   {
+    "name": "commands.voting",
+    "about": "",
+    "raw": [],
+    "keys": [
+     {
+      "key": "vote",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     },
+     {
+      "key": "votetop",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     },
+     {
+      "key": "votes",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     },
+     {
+      "key": "voteparty",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     }
+    ]
+   },
+   {
+    "name": "commands.crates",
+    "about": "",
+    "raw": [],
+    "keys": [
+     {
+      "key": "crate",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "keys",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     },
+     {
+      "key": "crates",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     }
+    ]
+   },
+   {
+    "name": "commands.teleport",
+    "about": "",
+    "raw": [],
+    "keys": [
+     {
+      "key": "home",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     },
+     {
+      "key": "homes",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     },
+     {
+      "key": "sethome",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     },
+     {
+      "key": "delhome",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     },
+     {
+      "key": "spawn",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     },
+     {
+      "key": "setspawn",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "warp",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     },
+     {
+      "key": "warps",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     },
+     {
+      "key": "setwarp",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "delwarp",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "tpa",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     },
+     {
+      "key": "tpahere",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     },
+     {
+      "key": "tpaccept",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     },
+     {
+      "key": "tpdeny",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     },
+     {
+      "key": "tpacancel",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     },
+     {
+      "key": "tpall",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "tphere",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "tpoffline",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "back",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     },
+     {
+      "key": "rtp",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     }
+    ]
+   },
+   {
+    "name": "commands.players",
+    "about": "",
+    "raw": [],
+    "keys": [
+     {
+      "key": "heal",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "feed",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "fly",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "god",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "gm",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "gmc",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "gms",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "gma",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "gmsp",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "speed",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "repair",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "invsee",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "ec",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "workbench",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     },
+     {
+      "key": "trash",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     },
+     {
+      "key": "clearinventory",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "inventory",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     },
+     {
+      "key": "kit",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     },
+     {
+      "key": "kits",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     }
+    ]
+   },
+   {
+    "name": "commands.items",
+    "about": "",
+    "raw": [],
+    "keys": [
+     {
+      "key": "rename",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "addlore",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "setlore",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "removelore",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "glow",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "unbreakable",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "skull",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     }
+    ]
+   },
+   {
+    "name": "commands.chat",
+    "about": "",
+    "raw": [],
+    "keys": [
+     {
+      "key": "reply",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     },
+     {
+      "key": "nick",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "broadcast",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "afk",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     },
+     {
+      "key": "seen",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     },
+     {
+      "key": "playtime",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     },
+     {
+      "key": "motd",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     }
+    ]
+   },
+   {
+    "name": "commands.moderation",
+    "about": "",
+    "raw": [],
+    "keys": [
+     {
+      "key": "mute",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "unmute",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "tempmute",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "tempban",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "freeze",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "vanish",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "staffchat",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "sudo",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "clean",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "cleanh",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "delete",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     }
+    ]
+   },
+   {
+    "name": "commands.world",
+    "about": "",
+    "raw": [],
+    "keys": [
+     {
+      "key": "day",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "night",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "sun",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "rain",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     },
+     {
+      "key": "thunder",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     }
+    ]
+   },
+   {
+    "name": "commands.economy",
+    "about": "",
+    "raw": [],
+    "keys": [
+     {
+      "key": "pay",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     },
+     {
+      "key": "balance",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     },
+     {
+      "key": "eco",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
+     }
+    ]
+   },
+   {
+    "name": "commands.claims",
+    "about": "",
+    "raw": [],
+    "keys": [
+     {
+      "key": "claims",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     }
+    ]
+   },
+   {
+    "name": "teleport",
+    "about": "",
+    "raw": [],
+    "keys": [
+     {
+      "key": "warmupSeconds",
+      "about": "Seconds a player must stand still before /home, /spawn, /warp, /tpa, /back and /rtp teleport them. 0 = instant. Ops skip it.",
+      "default": 3,
+      "raw": [
+       "Seconds a player must stand still before /home, /spawn, /warp, /tpa, /back and /rtp teleport them. 0 = instant. Ops skip it.",
+       "Default: 3",
+       "Range: 0 ~ 60"
+      ],
+      "defaultText": "3",
+      "min": 0.0,
+      "max": 60.0,
+      "type": "int",
+      "value": 3
+     },
+     {
+      "key": "cooldownSeconds",
+      "about": "Seconds between teleports for the same player. Ops skip it.",
+      "default": 5,
+      "raw": [
+       "Seconds between teleports for the same player. Ops skip it.",
+       "Default: 5",
+       "Range: 0 ~ 3600"
+      ],
+      "defaultText": "5",
+      "min": 0.0,
+      "max": 3600.0,
+      "type": "int",
+      "value": 5
+     },
+     {
+      "key": "tpaTimeoutSeconds",
+      "about": "Seconds a teleport request stays open.",
+      "default": 60,
+      "raw": [
+       "Seconds a teleport request stays open.",
+       "Default: 60",
+       "Range: 10 ~ 600"
+      ],
+      "defaultText": "60",
+      "min": 10.0,
+      "max": 600.0,
+      "type": "int",
+      "value": 60
+     },
+     {
+      "key": "maxHomes",
+      "about": "Homes per player.",
+      "default": 3,
+      "raw": [
+       "Homes per player.",
+       "Default: 3",
+       "Range: 1 ~ 100"
+      ],
+      "defaultText": "3",
+      "min": 1.0,
+      "max": 100.0,
+      "type": "int",
+      "value": 3
+     },
+     {
+      "key": "maxHomesOp",
+      "about": "Homes for ops (permission level 2+).",
+      "default": 20,
+      "raw": [
+       "Homes for ops (permission level 2+).",
+       "Default: 20",
+       "Range: 1 ~ 1000"
+      ],
+      "defaultText": "20",
+      "min": 1.0,
+      "max": 1000.0,
+      "type": "int",
+      "value": 20
+     },
+     {
+      "key": "rtpRadius",
+      "about": "/rtp picks a spot up to this many blocks from the world spawn.",
+      "default": 5000,
+      "raw": [
+       "/rtp picks a spot up to this many blocks from the world spawn.",
+       "Default: 5000",
+       "Range: 100 ~ 1000000"
+      ],
+      "defaultText": "5000",
+      "min": 100.0,
+      "max": 1000000.0,
+      "type": "int",
+      "value": 5000
+     },
+     {
+      "key": "rtpMinDistance",
+      "about": "...and at least this far.",
+      "default": 500,
+      "raw": [
+       "...and at least this far.",
+       "Default: 500",
+       "Range: 0 ~ 1000000"
+      ],
+      "defaultText": "500",
+      "min": 0.0,
+      "max": 1000000.0,
+      "type": "int",
+      "value": 500
+     },
+     {
+      "key": "rtpCooldownSeconds",
+      "about": "Seconds between /rtp uses for the same player.",
+      "default": 300,
+      "raw": [
+       "Seconds between /rtp uses for the same player.",
+       "Default: 300",
+       "Range: 0 ~ 86400"
+      ],
+      "defaultText": "300",
+      "min": 0.0,
+      "max": 86400.0,
+      "type": "int",
+      "value": 300
+     },
+     {
+      "key": "backOnDeath",
+      "about": "/back takes players to where they died.",
+      "default": true,
+      "raw": [
+       "/back takes players to where they died."
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "exactSpawn",
+      "about": "Once /setspawn is used, new players and players respawning without a bed or respawn anchor appear on that exact block, facing the same way, instead of vanilla's spawn spot on the highest block nearby.",
+      "default": true,
+      "raw": [
+       "Once /setspawn is used, new players and players respawning without a bed or respawn anchor appear on that exact block,",
+       "facing the same way, instead of vanilla's spawn spot on the highest block nearby."
+      ],
+      "type": "bool",
+      "value": true
+     }
+    ]
+   },
+   {
+    "name": "chat",
+    "about": "",
+    "raw": [],
+    "keys": [
+     {
+      "key": "customJoinMessageEnabled",
+      "about": "Replace the vanilla join message.",
+      "default": false,
+      "raw": [
+       "Replace the vanilla join message."
+      ],
+      "type": "bool",
+      "value": false
+     },
+     {
+      "key": "joinMessage",
+      "about": "Placeholders: {player}, {online}. & colour codes work.",
+      "default": "&a+ &7{player}",
+      "raw": [
+       "Placeholders: {player}, {online}. & colour codes work."
+      ],
+      "type": "string",
+      "value": "&a+ &7{player}"
+     },
+     {
+      "key": "firstJoinMessage",
+      "about": "Shown instead of the join message the first time someone joins.",
+      "default": "&dWelcome &f{player}&d to the server!",
+      "raw": [
+       "Shown instead of the join message the first time someone joins."
+      ],
+      "type": "string",
+      "value": "&dWelcome &f{player}&d to the server!"
+     },
+     {
+      "key": "customLeaveMessageEnabled",
+      "about": "Replace the vanilla leave message.",
+      "default": false,
+      "raw": [
+       "Replace the vanilla leave message."
+      ],
+      "type": "bool",
+      "value": false
+     },
+     {
+      "key": "leaveMessage",
+      "about": "",
+      "default": "&c- &7{player}",
+      "raw": [],
+      "type": "string",
+      "value": "&c- &7{player}"
+     },
+     {
+      "key": "afkMinutes",
+      "about": "Minutes without moving before a player is marked AFK. 0 = only /afk.",
+      "default": 5,
+      "raw": [
+       "Minutes without moving before a player is marked AFK. 0 = only /afk.",
+       "Default: 5",
+       "Range: 0 ~ 120"
+      ],
+      "defaultText": "5",
+      "min": 0.0,
+      "max": 120.0,
+      "type": "int",
+      "value": 5
+     },
+     {
+      "key": "nickColors",
+      "about": "Allow & colour codes in nicknames.",
+      "default": true,
+      "raw": [
+       "Allow & colour codes in nicknames."
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "cleanRadius",
+      "about": "Radius /clean and /cleanh work in.",
+      "default": 64,
+      "raw": [
+       "Radius /clean and /cleanh work in.",
+       "Default: 64",
+       "Range: 8 ~ 512"
+      ],
+      "defaultText": "64",
+      "min": 8.0,
+      "max": 512.0,
+      "type": "int",
+      "value": 64
+     }
+    ]
+   },
+   {
+    "name": "compat",
+    "about": "",
+    "raw": [],
+    "keys": [
+     {
+      "key": "flanHomesRespectClaims",
+      "about": "With Flan: /sethome only works in claims where the player may interact (or unclaimed land).",
+      "default": true,
+      "raw": [
+       "With Flan: /sethome only works in claims where the player may interact (or unclaimed land)."
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "flanRtpAvoidsClaims",
+      "about": "With Flan: /rtp never lands inside a claim.",
+      "default": true,
+      "raw": [
+       "With Flan: /rtp never lands inside a claim."
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "claimTeleport",
+      "about": "With Flan: the /claims screen has a Teleport button for your own claims (with the usual warm-up).",
+      "default": true,
+      "raw": [
+       "With Flan: the /claims screen has a Teleport button for your own claims (with the usual warm-up)."
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "claimShop",
+      "about": "With Flan and Lightman's Currency: players can buy claim blocks in the /claims screen, paid from their bank account.",
+      "default": true,
+      "raw": [
+       "With Flan and Lightman's Currency: players can buy claim blocks in the /claims screen, paid from their bank account."
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "claimPacks",
+      "about": "The claim block packs on sale: blocks=price, separated by commas. Prices as Lightman's Currency shows them, or its config format.",
+      "default": "100=1g, 500=4g, 1000=7g, 5000=3e",
+      "raw": [
+       "The claim block packs on sale: blocks=price, separated by commas. Prices as Lightman's Currency shows them, or its config format."
+      ],
+      "type": "string",
+      "value": "100=1g, 500=4g, 1000=7g, 5000=3e"
+     }
+    ]
+   }
+  ],
+  "mod": "Townhall",
+  "file": "config/townhall-common.toml",
+  "about": "The main Townhall settings: the vote listener, which commands are on, teleports, chat and Flan/Lightman's Currency options.",
+  "version": ""
+ },
+ "lcshopfront-server": {
+  "sections": [
+   {
+    "name": "",
+    "about": "",
+    "raw": [],
+    "keys": [
+     {
+      "key": "lowStockThreshold",
+      "about": "A sale trade with this much stock or less counts as low stock. Owners can override it per plot with /market stock threshold.",
+      "default": 0,
+      "raw": [
+       "A sale trade with this much stock or less counts as low stock. Owners can override it per plot with /market stock threshold.",
+       "Default: 0",
+       "Range: 0 ~ 10000"
+      ],
+      "defaultText": "0",
+      "min": 0.0,
+      "max": 10000.0,
+      "type": "int",
+      "value": 0
+     }
+    ]
+   },
+   {
+    "name": "market",
+    "about": "The Market: a separate shopping dimension split into rentable plots.",
+    "raw": [
+     "The Market: a separate shopping dimension split into rentable plots."
+    ],
+    "keys": [
+     {
+      "key": "enabled",
+      "about": "Allow players to visit the Market dimension.",
+      "default": true,
+      "raw": [
+       "Allow players to visit the Market dimension."
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "publicTravelCommand",
+      "about": "Let every player use /market to travel there. If false, only operators can, and players need a Plot Office block.",
+      "default": true,
+      "raw": [
+       "Let every player use /market to travel there. If false, only operators can, and players need a Plot Office block."
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "pvp",
+      "about": "Allow players to hurt each other in the Market. Off by default so shopping is safe.",
+      "default": false,
+      "raw": [
+       "Allow players to hurt each other in the Market. Off by default so shopping is safe."
+      ],
+      "type": "bool",
+      "value": false
+     },
+     {
+      "key": "monsters",
+      "about": "Allow hostile mobs to spawn in the Market.",
+      "default": false,
+      "raw": [
+       "Allow hostile mobs to spawn in the Market."
+      ],
+      "type": "bool",
+      "value": false
+     },
+     {
+      "key": "enterMessages",
+      "about": "Show the plot name, owner or rent price above the hotbar when players walk onto a plot.",
+      "default": true,
+      "raw": [
+       "Show the plot name, owner or rent price above the hotbar when players walk onto a plot."
+      ],
+      "type": "bool",
+      "value": true
+     }
+    ]
+   },
+   {
+    "name": "layout",
+    "about": "Plot layout. Change these before anyone visits the Market: chunks that are already generated keep the old layout.",
+    "raw": [
+     "Plot layout. Change these before anyone visits the Market: chunks that are already generated keep the old layout."
+    ],
+    "keys": [
+     {
+      "key": "plotSize",
+      "about": "Width of each plot in blocks.",
+      "default": 24,
+      "raw": [
+       "Width of each plot in blocks.",
+       "Default: 24",
+       "Range: 8 ~ 128"
+      ],
+      "defaultText": "24",
+      "min": 8.0,
+      "max": 128.0,
+      "type": "int",
+      "value": 24
+     },
+     {
+      "key": "roadWidth",
+      "about": "Width of the roads between plots.",
+      "default": 5,
+      "raw": [
+       "Width of the roads between plots.",
+       "Default: 5",
+       "Range: 2 ~ 32"
+      ],
+      "defaultText": "5",
+      "min": 2.0,
+      "max": 32.0,
+      "type": "int",
+      "value": 5
+     },
+     {
+      "key": "radius",
+      "about": "How many plots the Market extends in each direction from the central Market Square. 10 gives a 21 x 21 grid.",
+      "default": 10,
+      "raw": [
+       "How many plots the Market extends in each direction from the central Market Square. 10 gives a 21 x 21 grid.",
+       "Default: 10",
+       "Range: 1 ~ 200"
+      ],
+      "defaultText": "10",
+      "min": 1.0,
+      "max": 200.0,
+      "type": "int",
+      "value": 10
+     }
+    ]
+   },
+   {
+    "name": "rent",
+    "about": "Renting.",
+    "raw": [
+     "Renting."
+    ],
+    "keys": [
+     {
+      "key": "price",
+      "about": "Price for one rent period, in Lightman's Currency's money format, e.g. \"10-lightmanscurrency:coin_gold\" or \"1-lightmanscurrency:coin_emerald,5-lightmanscurrency:coin_gold\".",
+      "default": "10-lightmanscurrency:coin_gold",
+      "raw": [
+       "Price for one rent period, in Lightman's Currency's money format, e.g. \"10-lightmanscurrency:coin_gold\" or \"1-lightmanscurrency:coin_emerald,5-lightmanscurrency:coin_gold\"."
+      ],
+      "type": "string",
+      "value": "10-lightmanscurrency:coin_gold"
+     },
+     {
+      "key": "periodHours",
+      "about": "Length of one rent period in real-time hours.",
+      "default": 168,
+      "raw": [
+       "Length of one rent period in real-time hours.",
+       "Default: 168",
+       "Range: 1 ~ 8760"
+      ],
+      "defaultText": "168",
+      "min": 1.0,
+      "max": 8760.0,
+      "type": "int",
+      "value": 168
+     },
+     {
+      "key": "maxPrepaidPeriods",
+      "about": "How many periods a player can pay ahead.",
+      "default": 4,
+      "raw": [
+       "How many periods a player can pay ahead.",
+       "Default: 4",
+       "Range: 1 ~ 52"
+      ],
+      "defaultText": "4",
+      "min": 1.0,
+      "max": 52.0,
+      "type": "int",
+      "value": 4
+     },
+     {
+      "key": "maxPlotsPerPlayer",
+      "about": "Most plots one player can rent at once.",
+      "default": 2,
+      "raw": [
+       "Most plots one player can rent at once.",
+       "Default: 2",
+       "Range: 1 ~ 100"
+      ],
+      "defaultText": "2",
+      "min": 1.0,
+      "max": 100.0,
+      "type": "int",
+      "value": 2
+     },
+     {
+      "key": "graceHours",
+      "about": "After rent runs out the plot is frozen (no building) for this many hours before it is freed.",
+      "default": 48,
+      "raw": [
+       "After rent runs out the plot is frozen (no building) for this many hours before it is freed.",
+       "Default: 48",
+       "Range: 0 ~ 1440"
+      ],
+      "defaultText": "48",
+      "min": 0.0,
+      "max": 1440.0,
+      "type": "int",
+      "value": 48
+     },
+     {
+      "key": "resetExpiredPlots",
+      "about": "Clear a plot back to grass when it is freed. Off by default; anything left on it, including traders, would be deleted.",
+      "default": false,
+      "raw": [
+       "Clear a plot back to grass when it is freed. Off by default; anything left on it, including traders, would be deleted."
+      ],
+      "type": "bool",
+      "value": false
+     },
+     {
+      "key": "primeRadius",
+      "about": "Plots this many steps from the Market Square count as prime plots. 0 turns prime pricing off.",
+      "default": 1,
+      "raw": [
+       "Plots this many steps from the Market Square count as prime plots. 0 turns prime pricing off.",
+       "Default: 1",
+       "Range: 0 ~ 50"
+      ],
+      "defaultText": "1",
+      "min": 0.0,
+      "max": 50.0,
+      "type": "int",
+      "value": 1
+     },
+     {
+      "key": "primePercent",
+      "about": "Rent for prime plots, as a percentage of the normal price. 200 means double.",
+      "default": 200,
+      "raw": [
+       "Rent for prime plots, as a percentage of the normal price. 200 means double.",
+       "Default: 200",
+       "Range: 100 ~ 1000"
+      ],
+      "defaultText": "200",
+      "min": 100.0,
+      "max": 1000.0,
+      "type": "int",
+      "value": 200
+     },
+     {
+      "key": "rentRecipient",
+      "about": "Player whose Lightman's Currency bank account receives rent, e.g. a server owner. Leave empty to remove rent from the economy.",
+      "default": "",
+      "raw": [
+       "Player whose Lightman's Currency bank account receives rent, e.g. a server owner. Leave empty to remove rent from the economy."
+      ],
+      "type": "string",
+      "value": ""
+     },
+     {
+      "key": "protectContainers",
+      "about": "Stop visitors opening chests, barrels and other containers on plots they don't rent. Lightman's Currency traders always stay usable.",
+      "default": true,
+      "raw": [
+       "Stop visitors opening chests, barrels and other containers on plots they don't rent. Lightman's Currency traders always stay usable."
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "mergeDiscountPercent",
+      "about": "Rent discount for merged shops, in percent per plot beyond the first. 0 turns it off.",
+      "default": 5,
+      "raw": [
+       "Rent discount for merged shops, in percent per plot beyond the first. 0 turns it off.",
+       "Default: 5",
+       "Range: 0 ~ 50"
+      ],
+      "defaultText": "5",
+      "min": 0.0,
+      "max": 50.0,
+      "type": "int",
+      "value": 5
+     },
+     {
+      "key": "mergeDiscountMax",
+      "about": "The most a merged shop's rent discount can reach, in percent.",
+      "default": 20,
+      "raw": [
+       "The most a merged shop's rent discount can reach, in percent.",
+       "Default: 20",
+       "Range: 0 ~ 90"
+      ],
+      "defaultText": "20",
+      "min": 0.0,
+      "max": 90.0,
+      "type": "int",
+      "value": 20
+     },
+     {
+      "key": "wantedMaxOrders",
+      "about": "Most open buy orders (Wanted board) one player can have.",
+      "default": 5,
+      "raw": [
+       "Most open buy orders (Wanted board) one player can have.",
+       "Default: 5",
+       "Range: 0 ~ 100"
+      ],
+      "defaultText": "5",
+      "min": 0.0,
+      "max": 100.0,
+      "type": "int",
+      "value": 5
+     },
+     {
+      "key": "wantedDays",
+      "about": "Days a buy order stays up before what's left of its money is refunded.",
+      "default": 7,
+      "raw": [
+       "Days a buy order stays up before what's left of its money is refunded.",
+       "Default: 7",
+       "Range: 1 ~ 90"
+      ],
+      "defaultText": "7",
+      "min": 1.0,
+      "max": 90.0,
+      "type": "int",
+      "value": 7
+     },
+     {
+      "key": "promotePrice",
+      "about": "Price to promote a shop to the top of the Market Directory, in Lightman's Currency's money format.",
+      "default": "5-lightmanscurrency:coin_gold",
+      "raw": [
+       "Price to promote a shop to the top of the Market Directory, in Lightman's Currency's money format."
+      ],
+      "type": "string",
+      "value": "5-lightmanscurrency:coin_gold"
+     },
+     {
+      "key": "promoteHours",
+      "about": "How long one promotion lasts, in real-time hours.",
+      "default": 24,
+      "raw": [
+       "How long one promotion lasts, in real-time hours.",
+       "Default: 24",
+       "Range: 1 ~ 720"
+      ],
+      "defaultText": "24",
+      "min": 1.0,
+      "max": 720.0,
+      "type": "int",
+      "value": 24
+     }
+    ]
+   },
+   {
+    "name": "loyalty",
+    "about": "Customer loyalty. Purchases are counted per shop owner across all of their plots.",
+    "raw": [
+     "Customer loyalty. Purchases are counted per shop owner across all of their plots."
+    ],
+    "keys": [
+     {
+      "key": "bronzePurchases",
+      "about": "Purchases needed to become a Bronze customer.",
+      "default": 3,
+      "raw": [
+       "Purchases needed to become a Bronze customer.",
+       "Default: 3",
+       "Range: 1 ~ 100000"
+      ],
+      "defaultText": "3",
+      "min": 1.0,
+      "max": 100000.0,
+      "type": "int",
+      "value": 3
+     },
+     {
+      "key": "silverPurchases",
+      "about": "Purchases needed to become a Silver customer.",
+      "default": 10,
+      "raw": [
+       "Purchases needed to become a Silver customer.",
+       "Default: 10",
+       "Range: 1 ~ 100000"
+      ],
+      "defaultText": "10",
+      "min": 1.0,
+      "max": 100000.0,
+      "type": "int",
+      "value": 10
+     },
+     {
+      "key": "goldPurchases",
+      "about": "Purchases needed to become a Gold customer.",
+      "default": 25,
+      "raw": [
+       "Purchases needed to become a Gold customer.",
+       "Default: 25",
+       "Range: 1 ~ 100000"
+      ],
+      "defaultText": "25",
+      "min": 1.0,
+      "max": 100000.0,
+      "type": "int",
+      "value": 25
+     },
+     {
+      "key": "maxDiscountPercent",
+      "about": "Highest loyalty discount a shop owner may offer, in percent. 0 turns loyalty discounts off server-wide.",
+      "default": 25,
+      "raw": [
+       "Highest loyalty discount a shop owner may offer, in percent. 0 turns loyalty discounts off server-wide.",
+       "Default: 25",
+       "Range: 0 ~ 90"
+      ],
+      "defaultText": "25",
+      "min": 0.0,
+      "max": 90.0,
+      "type": "int",
+      "value": 25
+     }
+    ]
+   },
+   {
+    "name": "staff",
+    "about": "Employees.",
+    "raw": [
+     "Employees."
+    ],
+    "keys": [
+     {
+      "key": "salaryPeriodHours",
+      "about": "Real-time hours between salary payments.",
+      "default": 24,
+      "raw": [
+       "Real-time hours between salary payments.",
+       "Default: 24",
+       "Range: 1 ~ 720"
+      ],
+      "defaultText": "24",
+      "min": 1.0,
+      "max": 720.0,
+      "type": "int",
+      "value": 24
+     },
+     {
+      "key": "maxSalary",
+      "about": "Largest salary per period an owner may set, in Lightman's Currency's money format. Empty means no limit.",
+      "default": "",
+      "raw": [
+       "Largest salary per period an owner may set, in Lightman's Currency's money format. Empty means no limit."
+      ],
+      "type": "string",
+      "value": ""
+     },
+     {
+      "key": "pauseAfterMissedPayments",
+      "about": "Salaries the owner's bank can't cover in a row before that employee's salary is paused. 0 never pauses.",
+      "default": 3,
+      "raw": [
+       "Salaries the owner's bank can't cover in a row before that employee's salary is paused. 0 never pauses.",
+       "Default: 3",
+       "Range: 0 ~ 100"
+      ],
+      "defaultText": "3",
+      "min": 0.0,
+      "max": 100.0,
+      "type": "int",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "name": "stock",
+    "about": "Stock monitoring for traders on rented plots.",
+    "raw": [
+     "Stock monitoring for traders on rented plots."
+    ],
+    "keys": [
+     {
+      "key": "scanSeconds",
+      "about": "Seconds between stock checks of every shop trader. 0 turns continuous monitoring off (sale-time alerts still work).",
+      "default": 120,
+      "raw": [
+       "Seconds between stock checks of every shop trader. 0 turns continuous monitoring off (sale-time alerts still work).",
+       "Default: 120",
+       "Range: 0 ~ 3600"
+      ],
+      "defaultText": "120",
+      "min": 0.0,
+      "max": 3600.0,
+      "type": "int",
+      "value": 120
+     },
+     {
+      "key": "notifyStaff",
+      "about": "Also alert managers and stockkeepers when a shop runs low.",
+      "default": true,
+      "raw": [
+       "Also alert managers and stockkeepers when a shop runs low."
+      ],
+      "type": "bool",
+      "value": true
+     }
+    ]
+   },
+   {
+    "name": "deliveries",
+    "about": "Merchant deliveries: Delivery Crates restock traders on the same plot, and /market ship sends goods to your crate.",
+    "raw": [
+     "Merchant deliveries: Delivery Crates restock traders on the same plot, and /market ship sends goods to your crate."
+    ],
+    "keys": [
+     {
+      "key": "restockSeconds",
+      "about": "Seconds between Delivery Crate restocking passes. 0 turns restocking off.",
+      "default": 30,
+      "raw": [
+       "Seconds between Delivery Crate restocking passes. 0 turns restocking off.",
+       "Default: 30",
+       "Range: 0 ~ 3600"
+      ],
+      "defaultText": "30",
+      "min": 0.0,
+      "max": 3600.0,
+      "type": "int",
+      "value": 30
+     },
+     {
+      "key": "shipFee",
+      "about": "Fee for /market ship, per shipment, in Lightman's Currency's money format. Empty means free.",
+      "default": "1-lightmanscurrency:coin_iron",
+      "raw": [
+       "Fee for /market ship, per shipment, in Lightman's Currency's money format. Empty means free."
+      ],
+      "type": "string",
+      "value": "1-lightmanscurrency:coin_iron"
+     },
+     {
+      "key": "shipMinutes",
+      "about": "Real-time minutes a shipment takes to arrive.",
+      "default": 5,
+      "raw": [
+       "Real-time minutes a shipment takes to arrive.",
+       "Default: 5",
+       "Range: 0 ~ 1440"
+      ],
+      "defaultText": "5",
+      "min": 0.0,
+      "max": 1440.0,
+      "type": "int",
+      "value": 5
+     },
+     {
+      "key": "maxPendingShipments",
+      "about": "Most shipments one player may have on the way at once.",
+      "default": 8,
+      "raw": [
+       "Most shipments one player may have on the way at once.",
+       "Default: 8",
+       "Range: 1 ~ 100"
+      ],
+      "defaultText": "8",
+      "min": 1.0,
+      "max": 100.0,
+      "type": "int",
+      "value": 8
+     }
+    ]
+   },
+   {
+    "name": "events",
+    "about": "Marketplace events. Operators run them with /market event, or schedule them here.",
+    "raw": [
+     "Marketplace events. Operators run them with /market event, or schedule them here."
+    ],
+    "keys": [
+     {
+      "key": "schedule",
+      "about": "Weekly events, each \"DAY HH:MM MINUTES TYPE [name]\" in server local time, e.g. \"SATURDAY 18:00 120 festival Saturday Night Market\". Types: festival, rent_sale, grand_opening.",
+      "default": [],
+      "raw": [
+       "Weekly events, each \"DAY HH:MM MINUTES TYPE [name]\" in server local time, e.g. \"SATURDAY 18:00 120 festival Saturday Night Market\". Types: festival, rent_sale, grand_opening."
+      ],
+      "type": "list",
+      "value": []
+     },
+     {
+      "key": "rentSalePercent",
+      "about": "Rent discount during rent_sale and grand_opening events, in percent.",
+      "default": 25,
+      "raw": [
+       "Rent discount during rent_sale and grand_opening events, in percent.",
+       "Default: 25",
+       "Range: 0 ~ 90"
+      ],
+      "defaultText": "25",
+      "min": 0.0,
+      "max": 90.0,
+      "type": "int",
+      "value": 25
+     },
+     {
+      "key": "maxFestivalSalePercent",
+      "about": "Highest festival sale a shop may opt into, in percent.",
+      "default": 50,
+      "raw": [
+       "Highest festival sale a shop may opt into, in percent.",
+       "Default: 50",
+       "Range: 0 ~ 90"
+      ],
+      "defaultText": "50",
+      "min": 0.0,
+      "max": 90.0,
+      "type": "int",
+      "value": 50
+     },
+     {
+      "key": "bossbar",
+      "about": "Show a countdown bar to players in the Market while an event runs.",
+      "default": true,
+      "raw": [
+       "Show a countdown bar to players in the Market while an event runs."
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "broadcast",
+      "about": "Announce event start and end to every player on the server.",
+      "default": true,
+      "raw": [
+       "Announce event start and end to every player on the server."
+      ],
+      "type": "bool",
+      "value": true
+     }
+    ]
+   },
+   {
+    "name": "flan",
+    "about": "Flan claims (only used when Flan is installed).",
+    "raw": [
+     "Flan claims (only used when Flan is installed)."
+    ],
+    "keys": [
+     {
+      "key": "customersCanShopInClaims",
+      "about": "Anyone may use shop blocks inside a claim: traders (Shopfront's and Lightman's Currency's), billboards, donation boxes, bells, directories and Plot Offices. Their own screens still decide what each player may change. Turn off to leave it to each claim's Flan \"Trading\" permission instead.",
+      "default": true,
+      "raw": [
+       "Anyone may use shop blocks inside a claim: traders (Shopfront's and Lightman's Currency's), billboards, donation boxes, bells, directories and Plot Offices.",
+       "Their own screens still decide what each player may change. Turn off to leave it to each claim's Flan \"Trading\" permission instead."
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "claimMembersUseStorage",
+      "about": "Players a claim owner trusts to open containers may also use that owner's Shopfront storage in the claim (shelves, racks, baskets, crates, money bags). Safes stay owner-only.",
+      "default": true,
+      "raw": [
+       "Players a claim owner trusts to open containers may also use that owner's Shopfront storage in the claim (shelves, racks, baskets, crates, money bags). Safes stay owner-only."
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "noClaimsInMarket",
+      "about": "Stop Flan claims being made in the Market dimension, where Shopfront's plots already handle land.",
+      "default": true,
+      "raw": [
+       "Stop Flan claims being made in the Market dimension, where Shopfront's plots already handle land."
+      ],
+      "type": "bool",
+      "value": true
+     }
+    ]
+   }
+  ],
+  "mod": "Shopfront",
+  "file": "serverconfig/lcshopfront-server.toml",
+  "about": "The Market, renting, staff, loyalty, stock alerts, deliveries, events and Flan. It lives in each world's serverconfig folder; put a copy in defaultconfigs to use it for new worlds.",
+  "version": ""
+ },
+ "lcshopfront-commerce": {
+  "sections": [
+   {
+    "name": "item_values",
+    "about": "Item values: what an item is worth, in copper coins (10 copper = 1 iron coin, 100 = 1 gold coin). Raw materials get their value from data packs (data/<namespace>/item_values/*.json). Everything crafted, smelted, cut or smithed from them is worked out from its recipe, so modded items are valued too.",
+    "raw": [
+     "Item values: what an item is worth, in copper coins (10 copper = 1 iron coin, 100 = 1 gold coin).",
+     "Raw materials get their value from data packs (data/<namespace>/item_values/*.json). Everything crafted, smelted,",
+     "cut or smithed from them is worked out from its recipe, so modded items are valued too."
+    ],
+    "keys": [
+     {
+      "key": "craftMarkup",
+      "about": "A crafted item is worth its ingredients times this, for the work of making it.",
+      "default": 1.1,
+      "raw": [
+       "A crafted item is worth its ingredients times this, for the work of making it.",
+       "Default: 1.1",
+       "Range: 1.0 ~ 5.0"
+      ],
+      "defaultText": "1.1",
+      "min": 1.0,
+      "max": 5.0,
+      "type": "float",
+      "value": 1.1
+     },
+     {
+      "key": "smeltCost",
+      "about": "Copper added for each smelted, blasted, smoked or campfire-cooked item: the fuel.",
+      "default": 1.0,
+      "raw": [
+       "Copper added for each smelted, blasted, smoked or campfire-cooked item: the fuel.",
+       "Default: 1.0",
+       "Range: 0.0 ~ 100.0"
+      ],
+      "defaultText": "1.0",
+      "min": 0.0,
+      "max": 100.0,
+      "type": "float",
+      "value": 1.0
+     },
+     {
+      "key": "enchantLevelValue",
+      "about": "Copper added per enchantment level on an item.",
+      "default": 25,
+      "raw": [
+       "Copper added per enchantment level on an item.",
+       "Default: 25",
+       "Range: 0 ~ 100000"
+      ],
+      "defaultText": "25",
+      "min": 0.0,
+      "max": 100000.0,
+      "type": "int",
+      "value": 25
+     }
+    ]
+   },
+   {
+    "name": "shop_terminal",
+    "about": "The Shop Terminal: a server-run shop where players buy and sell anything that has a value.",
+    "raw": [
+     "The Shop Terminal: a server-run shop where players buy and sell anything that has a value."
+    ],
+    "keys": [
+     {
+      "key": "enabled",
+      "about": "Shop Terminals open. Turn off to close every terminal without removing them.",
+      "default": true,
+      "raw": [
+       "Shop Terminals open. Turn off to close every terminal without removing them."
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "shopCommand",
+      "about": "/shop opens the catalogue from anywhere, not only at a terminal.",
+      "default": false,
+      "raw": [
+       "/shop opens the catalogue from anywhere, not only at a terminal."
+      ],
+      "type": "bool",
+      "value": false
+     },
+     {
+      "key": "buyMarkup",
+      "about": "Players pay the item's value times this.",
+      "default": 1.5,
+      "raw": [
+       "Players pay the item's value times this.",
+       "Default: 1.5",
+       "Range: 0.01 ~ 100.0"
+      ],
+      "defaultText": "1.5",
+      "min": 0.01,
+      "max": 100.0,
+      "type": "float",
+      "value": 1.5
+     },
+     {
+      "key": "sellRate",
+      "about": "Players get the item's value times this when they sell. Keep it below buyMarkup, or players can buy and sell for profit.",
+      "default": 0.4,
+      "raw": [
+       "Players get the item's value times this when they sell. Keep it below buyMarkup, or players can buy and sell for profit.",
+       "Default: 0.4",
+       "Range: 0.0 ~ 100.0"
+      ],
+      "defaultText": "0.4",
+      "min": 0.0,
+      "max": 100.0,
+      "type": "float",
+      "value": 0.4
+     },
+     {
+      "key": "restockMinutes",
+      "about": "Minutes between restocks. Each restock fills every item back up to its full stock and resets player limits.",
+      "default": 60,
+      "raw": [
+       "Minutes between restocks. Each restock fills every item back up to its full stock and resets player limits.",
+       "Default: 60",
+       "Range: 1 ~ 10080"
+      ],
+      "defaultText": "60",
+      "min": 1.0,
+      "max": 10080.0,
+      "type": "int",
+      "value": 60
+     },
+     {
+      "key": "stockBudget",
+      "about": "How much stock each item gets: this many copper coins' worth, so cheap items come in bigger piles. 4000 is 400 cobblestone, 40 iron ingots or a dozen diamonds.",
+      "default": 4000,
+      "raw": [
+       "How much stock each item gets: this many copper coins' worth, so cheap items come in bigger piles.",
+       "4000 is 400 cobblestone, 40 iron ingots or a dozen diamonds.",
+       "Default: 4000",
+       "Range: 1 ~ 1000000000"
+      ],
+      "defaultText": "4000",
+      "min": 1.0,
+      "max": 1000000000.0,
+      "type": "int",
+      "value": 4000
+     },
+     {
+      "key": "minStock",
+      "about": "Fewest of any item in stock after a restock.",
+      "default": 2,
+      "raw": [
+       "Fewest of any item in stock after a restock.",
+       "Default: 2",
+       "Range: 1 ~ 100000"
+      ],
+      "defaultText": "2",
+      "min": 1.0,
+      "max": 100000.0,
+      "type": "int",
+      "value": 2
+     },
+     {
+      "key": "maxStock",
+      "about": "Most of any item in stock after a restock. Players selling can push stock up to twice this.",
+      "default": 512,
+      "raw": [
+       "Most of any item in stock after a restock. Players selling can push stock up to twice this.",
+       "Default: 512",
+       "Range: 1 ~ 1000000"
+      ],
+      "defaultText": "512",
+      "min": 1.0,
+      "max": 1000000.0,
+      "type": "int",
+      "value": 512
+     },
+     {
+      "key": "playerLimit",
+      "about": "Most of one item one player can buy between restocks. 0 means no limit.",
+      "default": 128,
+      "raw": [
+       "Most of one item one player can buy between restocks. 0 means no limit.",
+       "Default: 128",
+       "Range: 0 ~ 1000000"
+      ],
+      "defaultText": "128",
+      "min": 0.0,
+      "max": 1000000.0,
+      "type": "int",
+      "value": 128
+     },
+     {
+      "key": "exclude",
+      "about": "Items never in the catalogue: item ids, #tags, or a namespace like \"somemod:*\". The item tag lcshopfront:not_in_shop works too.",
+      "default": [
+       "minecraft:bedrock",
+       "minecraft:barrier",
+       "minecraft:command_block",
+       "minecraft:chain_command_block",
+       "minecraft:repeating_command_block",
+       "minecraft:command_block_minecart",
+       "minecraft:structure_block",
+       "minecraft:structure_void",
+       "minecraft:jigsaw",
+       "minecraft:light",
+       "minecraft:debug_stick",
+       "minecraft:knowledge_book",
+       "minecraft:spawner",
+       "minecraft:trial_spawner",
+       "minecraft:vault",
+       "minecraft:end_portal_frame",
+       "minecraft:reinforced_deepslate",
+       "minecraft:budding_amethyst",
+       "minecraft:petrified_oak_slab",
+       "minecraft:written_book",
+       "minecraft:filled_map",
+       "#c:spawn_eggs",
+       "lightmanscurrency:*",
+       "lcshopfront:*"
+      ],
+      "raw": [
+       "Items never in the catalogue: item ids, #tags, or a namespace like \"somemod:*\". The item tag lcshopfront:not_in_shop works too."
+      ],
+      "type": "list",
+      "value": [
+       "minecraft:bedrock",
+       "minecraft:barrier",
+       "minecraft:command_block",
+       "minecraft:chain_command_block",
+       "minecraft:repeating_command_block",
+       "minecraft:command_block_minecart",
+       "minecraft:structure_block",
+       "minecraft:structure_void",
+       "minecraft:jigsaw",
+       "minecraft:light",
+       "minecraft:debug_stick",
+       "minecraft:knowledge_book",
+       "minecraft:spawner",
+       "minecraft:trial_spawner",
+       "minecraft:vault",
+       "minecraft:end_portal_frame",
+       "minecraft:reinforced_deepslate",
+       "minecraft:budding_amethyst",
+       "minecraft:petrified_oak_slab",
+       "minecraft:written_book",
+       "minecraft:filled_map",
+       "#c:spawn_eggs",
+       "lightmanscurrency:*",
+       "lcshopfront:*"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "supply_requests",
+    "about": "Villager supply requests: villagers ask for goods of their trade and pay in coins.",
+    "raw": [
+     "Villager supply requests: villagers ask for goods of their trade and pay in coins."
+    ],
+    "keys": [
+     {
+      "key": "enabled",
+      "about": "",
+      "default": true,
+      "raw": [],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "chance",
+      "about": "Chance, in percent, that a villager with a profession posts a request each time villagers are checked (every 5 minutes).",
+      "default": 20,
+      "raw": [
+       "Chance, in percent, that a villager with a profession posts a request each time villagers are checked (every 5 minutes).",
+       "Default: 20",
+       "Range: 0 ~ 100"
+      ],
+      "defaultText": "20",
+      "min": 0.0,
+      "max": 100.0,
+      "type": "int",
+      "value": 20
+     },
+     {
+      "key": "cooldownMinutes",
+      "about": "Minutes a villager waits after a request is filled or runs out before it asks again.",
+      "default": 20,
+      "raw": [
+       "Minutes a villager waits after a request is filled or runs out before it asks again.",
+       "Default: 20",
+       "Range: 0 ~ 10080"
+      ],
+      "defaultText": "20",
+      "min": 0.0,
+      "max": 10080.0,
+      "type": "int",
+      "value": 20
+     },
+     {
+      "key": "expiresMinutes",
+      "about": "Minutes a request stays open.",
+      "default": 60,
+      "raw": [
+       "Minutes a request stays open.",
+       "Default: 60",
+       "Range: 1 ~ 10080"
+      ],
+      "defaultText": "60",
+      "min": 1.0,
+      "max": 10080.0,
+      "type": "int",
+      "value": 60
+     },
+     {
+      "key": "rewardBonus",
+      "about": "A request pays the goods' value times this.",
+      "default": 1.5,
+      "raw": [
+       "A request pays the goods' value times this.",
+       "Default: 1.5",
+       "Range: 0.0 ~ 100.0"
+      ],
+      "defaultText": "1.5",
+      "min": 0.0,
+      "max": 100.0,
+      "type": "float",
+      "value": 1.5
+     },
+     {
+      "key": "reputation",
+      "about": "Reputation a villager gives for a filled request; better reputation means cheaper trades. 0 turns it off.",
+      "default": 10,
+      "raw": [
+       "Reputation a villager gives for a filled request; better reputation means cheaper trades. 0 turns it off.",
+       "Default: 10",
+       "Range: 0 ~ 100"
+      ],
+      "defaultText": "10",
+      "min": 0.0,
+      "max": 100.0,
+      "type": "int",
+      "value": 10
+     }
+    ]
+   }
+  ],
+  "mod": "Shopfront",
+  "file": "serverconfig/lcshopfront-commerce.toml",
+  "about": "Item values, the Shop Terminal and villager supply requests. Also per world, like the server config.",
+  "version": ""
+ },
+ "lcshopfront-common": {
+  "sections": [
+   {
+    "name": "village_markets",
+    "about": "Village markets: a market hall that can generate in plains, desert, savanna, taiga and snowy villages, with NPC merchants (server-owned creative traders), an ATM and Shopfront stalls.",
+    "raw": [
+     "Village markets: a market hall that can generate in plains, desert, savanna, taiga and snowy villages,",
+     "with NPC merchants (server-owned creative traders), an ATM and Shopfront stalls."
+    ],
+    "keys": [
+     {
+      "key": "enabled",
+      "about": "Generate village markets in new chunks.",
+      "default": true,
+      "raw": [
+       "Generate village markets in new chunks."
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "weight",
+      "about": "How often a village picks the market among its houses. Vanilla houses use 1 to 6 each; Lightman's Currency's shops use 3. 0 turns markets off without touching the other settings.",
+      "default": 2,
+      "raw": [
+       "How often a village picks the market among its houses. Vanilla houses use 1 to 6 each; Lightman's Currency's",
+       "shops use 3. 0 turns markets off without touching the other settings.",
+       "Default: 2",
+       "Range: 0 ~ 50"
+      ],
+      "defaultText": "2",
+      "min": 0.0,
+      "max": 50.0,
+      "type": "int",
+      "value": 2
+     },
+     {
+      "key": "merchantsBuy",
+      "about": "Village merchants also buy goods from players (wheat, iron, cobblestone and so on), which brings new money into the world. Turn this off if coins should only come from players and the bank.",
+      "default": true,
+      "raw": [
+       "Village merchants also buy goods from players (wheat, iron, cobblestone and so on), which brings new money",
+       "into the world. Turn this off if coins should only come from players and the bank."
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "limitedStock",
+      "about": "Merchants run out: each trade can be made a set number of times, then the merchant restocks on a timer. Off gives every merchant endless stock.",
+      "default": true,
+      "raw": [
+       "Merchants run out: each trade can be made a set number of times, then the merchant restocks on a timer.",
+       "Off gives every merchant endless stock."
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "stock",
+      "about": "How many times each trade can be made between restocks, unless the merchant's file gives the trade its own \"Stock\".",
+      "default": 16,
+      "raw": [
+       "How many times each trade can be made between restocks, unless the merchant's file gives the trade its own \"Stock\".",
+       "Default: 16",
+       "Range: 1 ~ 100000"
+      ],
+      "defaultText": "16",
+      "min": 1.0,
+      "max": 100000.0,
+      "type": "int",
+      "value": 16
+     },
+     {
+      "key": "playerLimit",
+      "about": "Most times one player can make each trade between restocks. 0 means no per-player limit.",
+      "default": 0,
+      "raw": [
+       "Most times one player can make each trade between restocks. 0 means no per-player limit.",
+       "Default: 0",
+       "Range: 0 ~ 100000"
+      ],
+      "defaultText": "0",
+      "min": 0.0,
+      "max": 100000.0,
+      "type": "int",
+      "value": 0
+     },
+     {
+      "key": "restockMinutes",
+      "about": "Minutes between restocks. 20 is one Minecraft day.",
+      "default": 20,
+      "raw": [
+       "Minutes between restocks. 20 is one Minecraft day.",
+       "Default: 20",
+       "Range: 1 ~ 10080"
+      ],
+      "defaultText": "20",
+      "min": 1.0,
+      "max": 10080.0,
+      "type": "int",
+      "value": 20
+     }
+    ]
+   }
+  ],
+  "mod": "Shopfront",
+  "file": "config/lcshopfront-common.toml",
+  "about": "Village markets and their merchants' stock.",
+  "version": ""
+ }
+}

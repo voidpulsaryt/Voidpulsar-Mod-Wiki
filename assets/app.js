@@ -22,6 +22,7 @@
     return out || '<span class="coin c-c"><i></i>0</span>';
   }
 
+  window.vpToast = (t) => toast(t);
   function toast(text) {
     const t = $("#toast");
     t.textContent = text;
@@ -180,8 +181,67 @@
       ["🛡️", "Totem of Undying", "epic", 6], ["🪽", "Elytra", "legendary", 2], ["⬛", "Netherite Ingot", "legendary", 3], ["🗺️", "500 claim blocks", "rare", 14],
     ],
   };
-  let crate = "vote", spinning = false;
+  // The six crate models, drawn from Townhall's own block textures
+  const STYLES = [["classic", "Classic"], ["supply", "Supply Crate"], ["iron", "Strongbox"], ["royal", "Royal Coffer"], ["arcane", "Reliquary"], ["ender", "Ender Vault"]];
+  const CRATE_LOOK = { vote: { name: "Vote Crate", colour: "#f2c175", style: "classic" }, legendary: { name: "Legendary Crate", colour: "#e06bff", style: "royal" } };
+  let crate = "vote", style = "classic", spinning = false, rotY = -32, rotX = -20;
   const opened = { common: 0, uncommon: 0, rare: 0, epic: 0, legendary: 0 };
+
+  function buildCrate() {
+    // a box is six faces; the lid is a second box hinged along its back edge
+    const S = 150, LID = 46, BODY = S - LID;
+    const face = (w, h, t, cls) => `<div class="f ${cls}" style="width:${w}px;height:${h}px;margin:${-h / 2}px 0 0 ${-w / 2}px;transform:${t}"></div>`;
+    const box = (cx, cy, cz, w, h, d, part) =>
+      face(w, h, `translate3d(${cx}px,${cy}px,${cz + d / 2}px)`, `${part} front`) +
+      face(w, h, `translate3d(${cx}px,${cy}px,${cz - d / 2}px) rotateY(180deg)`, `${part} back`) +
+      face(d, h, `translate3d(${cx + w / 2}px,${cy}px,${cz}px) rotateY(90deg)`, `${part} side`) +
+      face(d, h, `translate3d(${cx - w / 2}px,${cy}px,${cz}px) rotateY(-90deg)`, `${part} side`) +
+      face(w, d, `translate3d(${cx}px,${cy - h / 2}px,${cz}px) rotateX(90deg)`, `${part} top`) +
+      face(w, d, `translate3d(${cx}px,${cy + h / 2}px,${cz}px) rotateX(-90deg)`, `${part} bottom`);
+    const bodyTop = S / 2 - BODY;
+    $("#crate3d").innerHTML =
+      `<div class="spin" id="crate-spin">${box(0, S / 2 - BODY / 2, 0, S, BODY, S, "body")}
+        <div class="glow" style="transform:translate3d(-65px,${bodyTop - 65 + 1}px,0) rotateX(90deg)"></div>
+        <div class="lid" id="lid" style="transform:translate3d(0,${bodyTop}px,${-S / 2}px)"><div class="lid-in">${box(0, -LID / 2, S / 2, S, LID, S, "lidp")}</div></div>
+        <div class="plate" style="transform:translate3d(-26px,${bodyTop + 14}px,${S / 2 + 1}px)"><img src="assets/tex/townhall/crate_gem.png" alt=""></div>
+      </div>`;
+    setStyle(style);
+    turn();
+  }
+  function turn() { const s = $("#crate-spin"); if (s) s.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`; }
+  function setStyle(st) {
+    style = st;
+    const c = $("#crate3d");
+    for (const part of ["body", "trim", "accent"]) c.style.setProperty(`--${part}`, `url("${new URL(`assets/tex/townhall/${st}_${part}.png`, location.href).href}")`);
+    $$("#styles button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.style === st)));
+    $("#crate3d").setAttribute("aria-label", `A Townhall crate, ${STYLES.find((s) => s[0] === st)[1]} model`);
+  }
+  function setLid(open, colour) {
+    $("#crate-scene").classList.toggle("open", open);
+    if (colour) $("#crate-scene").style.setProperty("--glow", colour);
+  }
+  function dragCrate() {
+    const el = $("#crate-scene");
+    let down = null;
+    el.addEventListener("pointerdown", (e) => { down = [e.clientX, e.clientY, rotY, rotX]; el.setPointerCapture(e.pointerId); el.classList.add("grab"); });
+    el.addEventListener("pointermove", (e) => {
+      if (!down) return;
+      rotY = down[2] + (e.clientX - down[0]) * .5;
+      rotX = Math.max(-60, Math.min(10, down[3] - (e.clientY - down[1]) * .3));
+      turn();
+    });
+    const up = () => { down = null; el.classList.remove("grab"); };
+    el.addEventListener("pointerup", up);
+    el.addEventListener("pointercancel", up);
+    el.tabIndex = 0;
+    el.setAttribute("aria-label", "Crate. Use the arrow keys to turn it");
+    el.addEventListener("keydown", (e) => {
+      const d = { ArrowLeft: [-15, 0], ArrowRight: [15, 0], ArrowUp: [0, 8], ArrowDown: [0, -8] }[e.key];
+      if (!d) return;
+      e.preventDefault(); rotY += d[0]; rotX = Math.max(-60, Math.min(10, rotX - d[1])); turn();
+    });
+  }
+
   function pickPrize(list) {
     const total = list.reduce((a, p) => a + p[3], 0);
     let r = Math.random() * total;
@@ -189,6 +249,7 @@
     return list[0];
   }
   function tileHTML(p) { return `<div class="tile" style="--r:${RARITY[p[2]][1]}" title="${esc(p[1])}">${p[0]}${p[4] ? `<small>${p[4]}</small>` : ""}</div>`; }
+  const TILE = 66;
   function fillReel(prize) {
     const list = CRATES[crate], tiles = [];
     for (let i = 0; i < 60; i++) tiles.push(i === 52 && prize ? prize : pickPrize(list));
@@ -197,20 +258,31 @@
     reel.style.transform = "translateX(0)";
     reel.innerHTML = tiles.map(tileHTML).join("");
   }
+  function setBar(pct, secs) {
+    const b = $("#th-bar");
+    b.style.transition = secs ? `width ${secs}s linear` : "none";
+    b.style.width = pct + "%";
+  }
   function openCrate() {
     if (spinning) return;
     spinning = true;
     const prize = pickPrize(CRATES[crate]);
+    setLid(false);
     fillReel(prize);
-    $("#won").innerHTML = "Spinning…";
+    $("#won").textContent = "Spinning…";
     $("#open-crate").disabled = true;
-    const reel = $("#reel"), win = $(".reel-window").clientWidth, tile = 84;
-    const target = 52 * tile + 38 - win / 2 + rand(-24, 24);
+    $("#crate-scene").classList.add("shake");
+    setBar(0);
+    const reel = $("#reel"), win = $(".reel-window").clientWidth;
+    const target = 52 * TILE + (TILE - 6) / 2 - win / 2 + rand(-20, 20);
     const done = () => {
       spinning = false;
       $("#open-crate").disabled = false;
+      $("#crate-scene").classList.remove("shake");
       const [name, col] = RARITY[prize[2]];
+      setLid(true, col);
       $("#won").innerHTML = `<span style="color:${col}">${prize[0]} ${esc(prize[1])}</span><small>${name}</small>`;
+      setBar(100);
       opened[prize[2]]++;
       const n = Object.values(opened).reduce((a, b) => a + b, 0);
       $("#tally").textContent = `${n} opened: ` + Object.entries(opened).filter(([, v]) => v).map(([k, v]) => `${v} ${RARITY[k][0].toLowerCase()}`).join(", ") + ".";
@@ -220,19 +292,30 @@
     requestAnimationFrame(() => requestAnimationFrame(() => {
       reel.style.transition = "transform 4.2s cubic-bezier(.1,.62,.12,1)";
       reel.style.transform = `translateX(${-target}px)`;
+      setBar(100, 4.2);
     }));
     reel.addEventListener("transitionend", done, { once: true });
   }
+  function pickCrate(c) {
+    crate = c;
+    const look = CRATE_LOOK[c];
+    $$(".crate-toy [data-crate]").forEach((x) => x.setAttribute("aria-checked", String(x.dataset.crate === c)));
+    $("#crate-name").textContent = $("#gui-title").textContent = look.name;
+    $("#crate-name").style.color = look.colour;
+    setStyle(look.style);
+    setLid(false);
+    setBar(0);
+    $("#won").textContent = "Use a key to open the crate.";
+    fillReel(null);
+  }
   function initCrates() {
+    $("#styles").innerHTML = STYLES.map(([k, n]) => `<button role="radio" aria-checked="${k === style}" data-style="${k}"><img src="assets/tex/townhall/${k}_body.png" alt="" width="32" height="32"><img src="assets/tex/townhall/${k}_trim.png" alt="" width="16" height="16" class="mini"><span>${n}</span></button>`).join("");
+    $("#styles").addEventListener("click", (e) => { const b = e.target.closest("button[data-style]"); if (b && !spinning) { setStyle(b.dataset.style); setLid(false); } });
+    buildCrate();
+    dragCrate();
     fillReel(null);
     $("#open-crate").addEventListener("click", openCrate);
-    $$(".crate-toy [data-crate]").forEach((b) => b.addEventListener("click", () => {
-      if (spinning) return;
-      crate = b.dataset.crate;
-      $$(".crate-toy [data-crate]").forEach((x) => x.setAttribute("aria-checked", String(x === b)));
-      $("#won").innerHTML = "&nbsp;";
-      fillReel(null);
-    }));
+    $$(".crate-toy [data-crate]").forEach((b) => b.addEventListener("click", () => { if (!spinning) pickCrate(b.dataset.crate); }));
   }
 
   // ------------------------------------------------------------------ toy: what's it worth
@@ -274,6 +357,11 @@
   function renderWorth() {
     const id = $("#worth-item").value, v = value(id);
     $("#worth-tree").innerHTML = nodeHTML(id, 1, 0);
+    const r = RECIPES[id], buyP = Math.max(1, Math.round(v * buyM)), sellP = sellR <= 0 ? 0 : Math.max(1, Math.round(v * sellR));
+    $("#t-icon").textContent = r[0];
+    $("#t-name").textContent = r[1];
+    $("#t-price").textContent = `Buy ${coinText(buyP)} · ${sellP ? "Sell " + coinText(sellP) : "Not bought"}`;
+    $("#t-left").textContent = `${Math.max(2, Math.min(512, Math.floor(4000 / Math.max(v, .01))))} left`;
     $("#p-value").innerHTML = coinHTML(v);
     $("#p-buy").innerHTML = coinHTML(Math.max(1, Math.round(v * buyM)));
     $("#p-sell").innerHTML = sellR <= 0 ? "won't buy" : coinHTML(Math.max(1, Math.round(v * sellR)));
@@ -486,7 +574,7 @@
   }
 
   // ------------------------------------------------------------------ routing
-  const VIEWS = ["home", "play", "commands", "docs"];
+  const VIEWS = ["home", "play", "commands", "config", "screens", "docs"];
   function route() {
     const h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
     const [pathPart, anchor] = h.split("~");
@@ -494,6 +582,8 @@
     let view = "home";
     if (parts[0] === "play") view = "play";
     else if (parts[0] === "commands") view = "commands";
+    else if (parts[0] === "config") view = "config";
+    else if (parts[0] === "screens") view = "screens";
     else if (GUIDES[parts[0]]) view = "docs";
     VIEWS.forEach((v) => ($(`#view-${v}`).hidden = v !== view));
     $$(".links a").forEach((a) => {
@@ -504,10 +594,80 @@
     if (view === "docs") {
       const page = parts[1] && GUIDES[parts[0]][1].some((p) => p[0] === parts[1]) ? parts[1] : "index";
       showDoc(parts[0], page, anchor);
+    } else if (view === "config") {
+      document.title = "Config editor: Voidpulsar Mods";
+      if (!anchor) window.scrollTo(0, 0);
+      window.vpConfigEditor(anchor);
     } else {
-      document.title = view === "play" ? "Try the mods: Voidpulsar Mods" : view === "commands" ? "Find a command: Voidpulsar Mods" : "Voidpulsar Mods: Shopfront and Townhall";
+      document.title = { play: "Try the mods", commands: "Find a command", screens: "Screenshots" }[view] ? `${{ play: "Try the mods", commands: "Find a command", screens: "Screenshots" }[view]}: Voidpulsar Mods` : "Voidpulsar Mods: Shopfront and Townhall";
       if (!anchor) window.scrollTo(0, 0);
     }
+  }
+
+  // ------------------------------------------------------------------ screenshots
+  const SHOTS = [
+    ["Townhall", "townhall/00-six-crate-models.png", "The six crate models", "Classic, Supply Crate, Strongbox, Royal Coffer, Reliquary and Ender Vault, each with its name floating above it."],
+    ["Townhall", "townhall/01-crate-catalog.png", "Crate catalogue", "/crates shows every crate. Pick one to see its rewards."],
+    ["Townhall", "townhall/02-crate-preview.png", "Crate preview", "Every prize, your keys and how many you've opened. Hover a prize to see its chance."],
+    ["Townhall", "townhall/03-crate-spinning.png", "The reel spinning", "The prize is already picked on the server; the reel just shows it."],
+    ["Townhall", "townhall/04-crate-won.png", "A prize won", "The reel lands on your prize. Open again if you have more keys."],
+    ["Townhall", "townhall/05-configurator-models.png", "Crate setup: models", "Admins pick a crate's model with the crate wand. It changes the look, not the rewards."],
+    ["Townhall", "townhall/06-configurator-rewards.png", "Crate setup: rewards", "Pick which reward profile a crate uses."],
+    ["Townhall", "townhall/07-configurator-settings.png", "Crate setup: settings", "Turn opening on or off and set the floating label."],
+    ["Townhall", "townhall/08-homes.png", "Homes", "Search, teleport to or delete your homes, or set one where you stand."],
+    ["Townhall", "townhall/09-teleport-requests.png", "Teleport to a player", "Send a /tpa or /tpahere request to anyone online."],
+    ["Townhall", "townhall/10-warps.png", "Warps", "Search the server's warps and go to one."],
+    ["Townhall", "townhall/11-money-balance.png", "Balance", "Your bank balance and your recent payments and rewards."],
+    ["Townhall", "townhall/12-money-pay.png", "Paying a player", "Pick a player and send them money from your bank."],
+    ["Townhall", "townhall/13-money-admin.png", "Money admin", "Ops see a player's history and give, take or set their money."],
+    ["Townhall", "townhall/14-claims-overview.png", "Claims overview", "With Flan, /claims shows your claim blocks and claims, with Teleport buttons."],
+    ["Townhall", "townhall/15-claims-trust.png", "Trusting players", "Make players co-owners of a claim or change their group."],
+    ["Townhall", "townhall/16-claims-shop.png", "Buying claim blocks", "Packs of claim blocks, paid from your bank."],
+    ["Shopfront", "shopfront/shop-terminal.webp", "Shop Terminal", "Buy and sell anything that has a value, by category, with restocks."],
+    ["Shopfront", "shopfront/shop-terminal-history.webp", "Terminal history", "Everything you've bought and sold at the terminal."],
+    ["Shopfront", "shopfront/supply-requests.webp", "Villager supply requests", "Villagers show what they want, and how many, above their heads."],
+    ["Shopfront", "shopfront/village-market.webp", "A village market", "A market hall can generate in villages, with stalls, lanterns and bunting."],
+    ["Shopfront", "shopfront/village-merchants.webp", "Village merchants", "Farmer, butcher, blacksmith, mason, gardener, jeweler and two vending machines."],
+    ["Shopfront", "shopfront/village-farmer.webp", "Buying from a merchant", "Merchants sell food, tools and blocks for coins, and buy crops, ore and stone."],
+    ["Shopfront", "shopfront/desert-market.webp", "Desert market", "Plains, desert, savanna, taiga and snowy villages each get their own style."],
+    ["Shopfront", "shopfront/snowy-market.webp", "Snowy market", "Spruce, stone and an icy path."],
+    ["Shopfront", "shopfront/furniture-that-trades.webp", "Furniture that trades", "Counters, shelves and baskets that are real Lightman's Currency traders."],
+    ["Shopfront", "shopfront/connected-furniture.webp", "Connected furniture", "Counters, glass cases and awnings join into one long shopfront."],
+    ["Shopfront", "shopfront/market-stalls.webp", "Market stalls", "Frames and canopies in every wood and all 16 colours."],
+    ["Shopfront", "shopfront/billboards.webp", "Billboards", "Show an item and a few lines of text. Glowing ones light up at night."],
+    ["Shopfront", "shopfront/dashboard.webp", "Merchant Dashboard", "Every plot, visitor and restock alert in one screen."],
+    ["Shopfront", "shopfront/staff.webp", "Staff", "Hire managers, stockkeepers and cashiers and pay them a salary."],
+    ["Shopfront", "shopfront/customer-discount.webp", "Loyal customers", "Loyal customers see their discounted price before they buy."],
+    ["Shopfront", "shopfront/market-square.webp", "Market Square", "A fountain, benches and the Plot Office where you arrive in the Market."],
+    ["Shopfront", "shopfront/market-streets.webp", "Market streets", "Sidewalks, street lamps and a For Rent sign at every plot."],
+    ["Shopfront", "shopfront/new-blocks.webp", "The blocks", "Bunting, benches, planters, scales, crates and more."],
+  ];
+  let shotFilter = "all", shotList = [], shotAt = 0;
+  function renderShots() {
+    shotList = SHOTS.filter((s) => shotFilter === "all" || s[0] === shotFilter);
+    $("#shots").innerHTML = shotList.map((s, i) => `<figure class="shot" data-mod="${s[0]}"><button data-i="${i}" aria-label="Open ${esc(s[2])} full size"><img src="images/${s[1]}" alt="${esc(s[2])}: ${esc(s[3])}" loading="lazy"></button><figcaption><b>${esc(s[2])}</b> ${esc(s[3])}</figcaption></figure>`).join("");
+  }
+  function showShot(i) {
+    shotAt = (i + shotList.length) % shotList.length;
+    const s = shotList[shotAt];
+    $("#lb-img").src = "images/" + s[1];
+    $("#lb-img").alt = s[2];
+    $("#lb-cap").innerHTML = `<b>${esc(s[2])}</b> ${esc(s[3])} <span>${s[0]}</span>`;
+  }
+  function initShots() {
+    renderShots();
+    $$("[data-shots]").forEach((b) => b.addEventListener("click", () => {
+      shotFilter = b.dataset.shots;
+      $$("[data-shots]").forEach((x) => x.setAttribute("aria-checked", String(x === b)));
+      renderShots();
+    }));
+    const lb = $("#lightbox");
+    $("#shots").addEventListener("click", (e) => { const b = e.target.closest("button[data-i]"); if (b) { showShot(+b.dataset.i); lb.showModal(); } });
+    $("#lb-prev").addEventListener("click", () => showShot(shotAt - 1));
+    $("#lb-next").addEventListener("click", () => showShot(shotAt + 1));
+    $("#lb-close").addEventListener("click", () => lb.close());
+    lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+    lb.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") showShot(shotAt - 1); if (e.key === "ArrowRight") showShot(shotAt + 1); });
   }
 
   // ------------------------------------------------------------------ coin confetti
@@ -546,6 +706,7 @@
   initWorth();
   initVillagers();
   initCmds();
+  initShots();
   addEventListener("hashchange", route);
   route();
 })();
