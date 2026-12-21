@@ -7,6 +7,9 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   const FILES = ["townhall-common", "lcshopfront-server", "lcshopfront-commerce", "lcshopfront-common"];
+  const APPLY = { "townhall-common": "/townhall applyedits", "lcshopfront-server": "/shopfront applyedits", "lcshopfront-commerce": "/shopfront applyedits", "lcshopfront-common": "/shopfront applyedits" };
+  const CHAT_LIMIT = 256;   // the longest command a player can type in chat
+  let live = null;          // the server's settings, when opened from /townhall editor or /shopfront editor: { file, mod, version, values }
   const CHOICE_LABEL = { EVERYONE: "Everyone", OP: "Ops", DISABLED: "Off" };
   let DATA = null, file = "townhall-common", values = {}, query = "", changedOnly = false;
 
@@ -21,6 +24,8 @@
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const val = (s, k) => (id(s, k) in values ? values[id(s, k)] : k.default);
   const isChanged = (s, k) => !same(val(s, k), k.default);
+  /** What the server has now: its settings when opened live, otherwise the defaults. */
+  const serverValue = (s, k) => (live && live.file === file && id(s, k) in live.values ? live.values[id(s, k)] : k.default);
   function fmtNum(k, v) {
     if (k.type === "float") { const t = String(+v); return t.includes(".") || t.includes("e") ? t : t + ".0"; }
     return String(Math.round(v));
@@ -61,6 +66,99 @@
       if (t.startsWith("[")) return `<span class="h">${esc(l)}</span>`;
       return esc(l);
     }).join("\n");
+  }
+
+  // ------------------------------------------------------------------ codes, the same format the mods read: JSON, deflated, base64url
+  async function encode(obj) {
+    const stream = new Blob([JSON.stringify(obj)]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+    const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+    let bin = "";
+    for (const b of bytes) bin += String.fromCharCode(b);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  async function decode(code) {
+    const bin = atob(code.replace(/-/g, "+").replace(/_/g, "/"));
+    const bytes = Uint8Array.from(bin, (ch) => ch.charCodeAt(0));
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return JSON.parse(await new Response(stream).text());
+  }
+
+  /** The settings that differ from what the server has now, ready to send. */
+  function edits() {
+    const out = {};
+    for (const s of DATA[file].sections) for (const k of s.keys) if (!same(val(s, k), serverValue(s, k))) out[id(s, k)] = val(s, k);
+    return out;
+  }
+
+  /** One command if it fits in chat; otherwise several, each with some of the settings, plus one long one for the console. */
+  async function commands(e) {
+    const keys = Object.keys(e), cmd = APPLY[file];
+    const one = `${cmd} ${await encode({ f: file, c: e })}`;
+    if (one.length <= CHAT_LIMIT) return { chat: [one], console: one };
+    const chat = [];
+    let part = {};
+    for (const key of keys) {
+      const tryPart = { ...part, [key]: e[key] };
+      const line = `${cmd} ${await encode({ f: file, c: tryPart })}`;
+      if (line.length > CHAT_LIMIT && Object.keys(part).length) {
+        chat.push(`${cmd} ${await encode({ f: file, c: part })}`);
+        part = { [key]: e[key] };
+      } else part = tryPart;
+    }
+    if (Object.keys(part).length) chat.push(`${cmd} ${await encode({ f: file, c: part })}`);
+    return { chat, console: one };
+  }
+
+  let applyTurn = 0;
+  async function renderApply() {
+    const box = $("#cfg-apply"), turn = ++applyTurn, e = edits(), n = Object.keys(e).length;
+    const where = live && live.file === file ? "your server has now" : "the defaults";
+    if (!n) {
+      box.innerHTML = live && live.file === file
+        ? `<p>No changes yet. Change a setting and the command to apply it to your server appears here.</p>`
+        : `<p>Change a setting and you'll get a command that applies it to a running server, no restart needed. To start from your server's current settings, run <code>${APPLY[file].split(" ")[0]} editor</code> in game and open its link.</p>`;
+      return;
+    }
+    let out;
+    try { out = await commands(e); }
+    catch { box.innerHTML = `<p>This browser can't make apply commands. Download the file instead, then run <code>${APPLY[file].split(" ")[0]} reload</code>.</p>`; return; }
+    if (turn !== applyTurn) return;   // settings changed again while this was working
+    const line = (cmd, i) => `<div class="apply-line"><code>${esc(cmd)}</code><button class="btn small" data-copy="${esc(cmd)}">${i == null ? "Copy" : `Copy ${i + 1}`}</button></div>`;
+    box.innerHTML = `<p>${n} ${n === 1 ? "setting differs" : "settings differ"} from what ${where}. ${out.chat.length === 1 ? "Run this in game or in the server console:" : `Run these ${out.chat.length} commands in game, in order (chat only takes ${CHAT_LIMIT} characters):`}</p>`
+      + out.chat.map((c2, i) => line(c2, out.chat.length > 1 ? i : null)).join("")
+      + (out.chat.length > 1 ? `<p class="apply-console">Or run it as one command in the server console:</p>${line(out.console)}` : "")
+      + `<p class="apply-note">Most settings take effect at once. The command says if any need a restart.</p>`;
+  }
+
+  // ------------------------------------------------------------------ opened from the game: /config?live=<the server's settings>
+  async function loadLive() {
+    const raw = new URLSearchParams(location.search).get("live");
+    if (raw) {
+      try {
+        const o = await decode(raw);
+        if (!FILES.includes(o.f) || typeof o.c !== "object") throw 0;
+        live = { file: o.f, mod: o.m, version: o.v || "", values: o.c };
+        store.set("vp-live", live);
+      } catch { $("#cfg-note").textContent = "That editor link is damaged, so your server's settings didn't load. Run the editor command again for a fresh link."; }
+      history.replaceState(null, "", "/config");
+    } else live = store.get("vp-live");
+    if (!live) return;
+    file = live.file;
+    values = {};
+    const known = new Set();
+    for (const s of DATA[file].sections) for (const k of s.keys) known.add(id(s, k));
+    const skipped = Object.keys(live.values).filter((k) => !known.has(k));
+    for (const [k, v] of Object.entries(live.values)) if (known.has(k)) { const [, key] = find(k); if (!same(v, key.default)) values[k] = v; }
+    const modName = live.mod === "townhall" ? "Townhall" : "Shopfront";
+    const want = window.VP && window.VP.SITE.versions[live.mod === "townhall" ? "townhall" : "shopfront"];
+    $("#cfg-live").hidden = false;
+    $("#cfg-live").innerHTML = `<p><b>Editing your server's settings</b> for ${esc(DATA[file].file.split("/").pop())}${live.version ? `, from ${modName} ${esc(live.version)}` : ""}. Change what you like, then run the command under <i>Apply without restarting</i>.</p>`
+      + (want && live.version && live.version !== want ? `<p>This editor matches ${modName} ${esc(want)}. Settings your version doesn't have are still shown; the server skips them.</p>` : "")
+      + (skipped.length ? `<p>Your server has settings this editor doesn't know: ${esc(skipped.join(", "))}. They stay as they are.</p>` : "")
+      + `<button class="btn ghost small" id="cfg-unlive">Stop editing the server's settings</button>`;
+    $("#cfg-unlive").addEventListener("click", () => {
+      live = null; store.set("vp-live", null); $("#cfg-live").hidden = true; values = store.get("vp-cfg-" + file) || {}; render();
+    });
   }
 
   // ------------------------------------------------------------------ checks: settings that fight each other
@@ -150,7 +248,8 @@
     const c = checks();
     $("#cfg-checks").innerHTML = c.map((t) => `<li>${esc(t)}</li>`).join("");
     $("#cfg-checks").hidden = !c.length;
-    store.set("vp-cfg-" + file, values);
+    if (!(live && live.file === file)) store.set("vp-cfg-" + file, values);
+    renderApply();
   }
   function refreshRow(name) {
     // keep focus where it is: update only the bits of the row that show state
@@ -269,6 +368,12 @@
       e.preventDefault();
       document.getElementById(a.dataset.sec)?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     });
+    $("#cfg-apply").addEventListener("click", async (e) => {
+      const b = e.target.closest("button[data-copy]");
+      if (!b) return;
+      try { await navigator.clipboard.writeText(b.dataset.copy); window.vpToast?.("Copied. Paste it in game or in the console"); }
+      catch { prompt("Copy this command", b.dataset.copy); }
+    });
     $("#cfg-copy").addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(toml(false)); window.vpToast?.("Copied the file"); }
       catch { const r = document.createRange(); r.selectNodeContents($("#cfg-preview")); getSelection().removeAllRanges(); getSelection().addRange(r); window.vpToast?.("Press Ctrl+C to copy"); }
@@ -289,7 +394,8 @@
       catch { prompt("Copy this link", url); }
     });
     $("#cfg-reset").addEventListener("click", () => {
-      if (!Object.keys(values).length) { window.vpToast?.("Already at the defaults"); return; }
+      if (!Object.keys(values).length && !(live && live.file === file)) { window.vpToast?.("Already at the defaults"); return; }
+      if (live && live.file === file) { values = {}; for (const [k, v] of Object.entries(live.values)) { const [, key] = find(k); if (key && !same(v, key.default)) values[k] = v; } render(); window.vpToast?.("Back to your server's settings"); return; }
       values = {}; render(); window.vpToast?.("Back to the defaults");
     });
     $("#cfg-import").addEventListener("change", async (e) => {
@@ -342,6 +448,7 @@
       values = store.get("vp-cfg-" + file) || {};
       bind();
       loadShared();
+      await loadLive();
       render();
     }
     if (anchor) document.getElementById(anchor)?.scrollIntoView();

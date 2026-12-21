@@ -1,6 +1,6 @@
 # Configuration
 
-Shopfront has three config files in the server's `config` folder.
+Shopfront has three config files in the server's `config` folder. You can change all three while the server runs: see [Changing settings without a restart](#changing-settings-without-a-restart).
 
 ## lcshopfront-server.toml
 
@@ -58,6 +58,18 @@ Village markets. This is a common config because the buildings are added while t
 | `stock` | 16 | Times each trade can be made between restocks |
 | `playerLimit` | 0 | Times one player can make each trade between restocks (0 = none) |
 | `restockMinutes` | 20 | Minutes between restocks (20 = one Minecraft day) |
+
+## Changing settings without a restart
+
+Since Shopfront 1.19.0:
+
+1. Run **`/shopfront editor`** for `lcshopfront-server.toml`, or `/shopfront editor commerce` or `/shopfront editor common` for the other two. Click **Open the editor**.
+2. The [config editor](/config) opens with your server's current settings. Change what you like.
+3. Copy the `/shopfront applyedits …` command it shows under **Apply without restarting** and run it in game or in the console.
+
+Every value is checked first, and refused ones are listed. Changes apply at once: the Market's layout settings are recalculated, item values are worked out again if you changed an item value setting, and players' command lists update.
+
+Edited a file by hand? **`/shopfront reload`** re-reads all three and lists what changed. The `editorUrl` setting in the editor section of `lcshopfront-server.toml` is only for hosting your own copy of the editor.
 
 ---
 

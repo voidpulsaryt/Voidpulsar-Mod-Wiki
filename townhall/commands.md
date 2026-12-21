@@ -6,7 +6,7 @@ Every command can be set to `EVERYONE`, `OP` or `DISABLED` in `config/townhall-c
 
 - `/vote`, `/votetop [month|all]`, `/votes [player]`, `/voteparty`
 - `/keys`, `/crates`
-- Admin: `/townhall info|reload|commands|fakevote|testvote|setparty`, `/crate give|givevirtual|giveall|set|config|list|preview|open`
+- Admin: `/townhall info|reload|editor|applyedits|commands|fakevote|testvote|setparty`, `/crate give|givevirtual|giveall|set|config|list|preview|open`
 
 ## Teleports
 

@@ -9,6 +9,8 @@ The Market is a separate dimension: a town of rentable plots around a central **
 - `/market` takes you to the Market Square; `/market leave` takes you back.
 - Players arrive just south of the fountain, next to a **Plot Office** and a **Market Directory**.
 
+![The Market Square's fountain, benches and planters](../images/shopfront/square-fountain.webp)
+
 ## Renting a plot
 
 - Open the **Plot Office** in the Square, or click the **For Rent** sign in front of any plot, to see the map. Rent with one click, or use `/market rent` while standing on a plot.

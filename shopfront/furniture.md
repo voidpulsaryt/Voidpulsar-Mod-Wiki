@@ -35,6 +35,9 @@ Stand a **Stall Frame** on a counter and put a **Stall Canopy** on top. A row of
 
 - **Storage and money:** Safes (owner only), Coin Piles, Money Bags, Delivery Crates (see [Running a shop](running-a-shop.md)).
 - **Decoration:** produce crates, street lamps, benches, flower planters, bunting, parasols, a weighing scale, a shop bell, cash registers and coin fountains.
+- **Benches are seats.** Right-click a Market Bench with an empty hand to sit down; sneak to stand up. One person per bench block, and holding a block still places it as usual.
+
+![A player sitting on a bench in the Market Square](../images/shopfront/bench-sitting.webp)
 - **Display Pedestal:** an item turns slowly under a glass cover. The item is really stored, so only the owner (or, on a Market plot, anyone who may build there) can change it.
 - **Signs:** an Open/Closed Sign (on a Market plot it opens and closes the shop), Hanging Shop Signs and chalkboards.
 - **Market Directory** and **Plot Office**: see [The Market](the-market.md).

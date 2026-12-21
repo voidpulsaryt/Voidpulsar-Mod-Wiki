@@ -92,7 +92,7 @@
         <figure><a href="/screens"><img src="/images/shopfront/shop-terminal.webp" alt="The Shop Terminal screen listing oak blocks with buy and sell prices" width="800" height="820" loading="lazy"></a>
           <figcaption>The Shop Terminal, with prices worked out from recipes.</figcaption></figure>
       </div>
-      <p class="more"><a href="/screens">See all 35 screenshots</a></p>
+      <p class="more"><a href="/screens">See all 40 screenshots</a></p>
     </section>
 
     <div class="home-split">
@@ -115,7 +115,7 @@
         <h2 id="tools-h">Tools on this site</h2>
         <dl class="tools">
           <dt><a href="/config">Config editor</a></dt><dd>Change either mod's settings with switches and sliders, then download the finished file.</dd>
-          <dt><a href="/commands">Command finder</a></dt><dd>All 95 commands from both mods. Search, then click one to copy it.</dd>
+          <dt><a href="/commands">Command finder</a></dt><dd>All 102 commands from both mods. Search, then click one to copy it.</dd>
           <dt><a href="/play">Try the mods</a></dt><dd>Open a Townhall crate, price an item the way the Shop Terminal does, and fill villager requests.</dd>
           <dt><a href="/screens">Screenshots</a></dt><dd>Every screen and building, taken in game.</dd>
         </dl>
@@ -240,6 +240,7 @@
     <div class="cfg">
       <div class="cfg-files" id="cfg-files" role="tablist" aria-label="Config file"></div>
       <p class="cfg-where" id="cfg-where"></p>
+      <div class="cfg-live" id="cfg-live" hidden></div>
       <div class="cfg-tools">
         <input id="cfg-q" type="search" placeholder="Search settings" aria-label="Search settings" autocomplete="off">
         <label class="check"><input type="checkbox" id="cfg-changed"> Only changed</label>
@@ -264,6 +265,10 @@
             <button class="btn ghost" id="cfg-share" title="Copy a link that opens the editor with your changes">Share link</button>
           </div>
           <ul class="cfg-checks" id="cfg-checks" hidden></ul>
+          <section class="cfg-apply" aria-labelledby="cfg-apply-h">
+            <h2 id="cfg-apply-h">Apply without restarting</h2>
+            <div id="cfg-apply"></div>
+          </section>
           <pre class="cfg-preview" id="cfg-preview" tabindex="0" aria-label="Generated config file"></pre>
         </aside>
       </div>
@@ -328,7 +333,7 @@
     <div class="docs">
       <nav class="side" id="side" aria-label="Guide pages"><h2><a href="/shopfront">Shopfront</a></h2>
       <button class="side-toggle" type="button" aria-expanded="false" aria-controls="side-list"><span>Pages in this guide</span><b>Village commerce</b></button>
-      <div class="side-list" id="side-list"><ul><li><a href="/shopfront">Overview</a></li><li><a href="/shopfront/getting-started">Getting started</a></li><li><a href="/shopfront/furniture">Shop furniture</a></li><li><a href="/shopfront/the-market">The Market</a></li><li><a href="/shopfront/running-a-shop">Running a shop</a></li><li><a href="/shopfront/advertising">Advertising</a></li><li><a href="/shopfront/trading">Trading between players</a></li><li><a href="/shopfront/village-commerce" aria-current="page">Village commerce</a><ul class="toc" aria-label="On this page"><li><a href="#village-markets">Village markets</a></li><li><a href="#the-shop-terminal">The Shop Terminal</a></li><li><a href="#item-values">Item values</a></li><li><a href="#villager-supply-requests">Villager supply requests</a></li></ul></li><li><a href="/shopfront/commands">Commands</a></li><li><a href="/shopfront/configuration">Configuration</a></li><li><a href="/shopfront/data-packs">Data packs</a></li><li><a href="/shopfront/admin">Server admin</a></li><li><a href="/shopfront/faq">Questions and answers</a></li><li><a href="/shopfront/changelog">Changelog</a></li></ul>
+      <div class="side-list" id="side-list"><ul><li><a href="/shopfront">Overview</a></li><li><a href="/shopfront/getting-started">Getting started</a></li><li><a href="/shopfront/furniture">Shop furniture</a></li><li><a href="/shopfront/the-market">The Market</a></li><li><a href="/shopfront/running-a-shop">Running a shop</a></li><li><a href="/shopfront/advertising">Advertising</a></li><li><a href="/shopfront/trading">Trading between players</a></li><li><a href="/shopfront/village-commerce" aria-current="page">Village commerce</a><ul class="toc" aria-label="On this page"><li><a href="#village-markets">Village markets</a></li><li><a href="#market-towns">Market towns</a></li><li><a href="#the-shop-terminal">The Shop Terminal</a></li><li><a href="#item-values">Item values</a></li><li><a href="#villager-supply-requests">Villager supply requests</a></li></ul></li><li><a href="/shopfront/commands">Commands</a></li><li><a href="/shopfront/configuration">Configuration</a></li><li><a href="/shopfront/data-packs">Data packs</a></li><li><a href="/shopfront/admin">Server admin</a></li><li><a href="/shopfront/faq">Questions and answers</a></li><li><a href="/shopfront/changelog">Changelog</a></li></ul>
       <p class="other">Also see the <a href="/townhall">Townhall guide</a>, or <a href="/commands">find a command</a>.</p></div></nav>
       <article class="paper" id="paper" data-route="shopfront/village-commerce"><h1 id="village-commerce">Village commerce</h1>
 <p>Ways to spend and earn money outside the Market, for survival worlds.</p>
@@ -412,6 +417,18 @@
 <p>Each village type has its own style:</p>
 <p><img loading="lazy" src="/images/shopfront/desert-market.webp" width="1600" height="900" alt="The desert market"></p>
 <p>Markets only appear in newly generated chunks. Change how often they appear, or turn them off, in <a href="/shopfront/configuration#lcshopfront-commontoml">Configuration</a>.</p>
+<h2 id="market-towns">Market towns <a class="hlink" href="#market-towns" aria-label="Link to this section">#</a></h2>
+<p><img loading="lazy" src="/images/shopfront/market-town.webp" width="1600" height="900" alt="Inside a market town: the roofed well, benches and striped stalls"></p>
+<p>Since 1.19.0 a walled market town now and then generates on its own in plains, meadows, forests, taiga and savanna, well away from villages.</p>
+<ul>
+<li>A timber-and-stone wall with corner towers, and arched gates in the north and south walls.</li>
+<li>Eight striped stalls, each run by a merchant who buys and sells for coins: farmer, butcher, gardener, snack vendor, blacksmith, mason, jeweler and supplies.</li>
+<li>A roofed well where the roads cross, benches you can sit on, trees, street lamps and bunting.</li>
+<li>A farm store, a smithy, a reading nook and a place to sit in the corners.</li>
+</ul>
+<p>Operators can build one anywhere with <strong><code>/shopfront place town</code></strong>. It&#39;s built centred on you, so stand in an open, flat spot. Its merchants work like the ones in <a href="#village-markets">village markets</a>: limited stock that restocks on its own.</p>
+<p><img loading="lazy" src="/images/shopfront/market-town-gate.webp" width="1600" height="900" alt="The north gate of a market town"></p>
+<p>To stop towns generating, override <code>data/lcshopfront/worldgen/structure_set/market_towns.json</code> in a data pack.</p>
 <h2 id="the-shop-terminal">The Shop Terminal <a class="hlink" href="#the-shop-terminal" aria-label="Link to this section">#</a></h2>
 <p><img loading="lazy" src="/images/shopfront/shop-terminal.webp" width="800" height="820" alt="The Shop Terminal"></p>
 <p>A server-run shop where players buy and sell anything that has a value. Every terminal on the server shares one catalogue and its stock.</p>

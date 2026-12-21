@@ -92,7 +92,7 @@
         <figure><a href="/screens"><img src="/images/shopfront/shop-terminal.webp" alt="The Shop Terminal screen listing oak blocks with buy and sell prices" width="800" height="820" loading="lazy"></a>
           <figcaption>The Shop Terminal, with prices worked out from recipes.</figcaption></figure>
       </div>
-      <p class="more"><a href="/screens">See all 35 screenshots</a></p>
+      <p class="more"><a href="/screens">See all 40 screenshots</a></p>
     </section>
 
     <div class="home-split">
@@ -115,7 +115,7 @@
         <h2 id="tools-h">Tools on this site</h2>
         <dl class="tools">
           <dt><a href="/config">Config editor</a></dt><dd>Change either mod's settings with switches and sliders, then download the finished file.</dd>
-          <dt><a href="/commands">Command finder</a></dt><dd>All 95 commands from both mods. Search, then click one to copy it.</dd>
+          <dt><a href="/commands">Command finder</a></dt><dd>All 102 commands from both mods. Search, then click one to copy it.</dd>
           <dt><a href="/play">Try the mods</a></dt><dd>Open a Townhall crate, price an item the way the Shop Terminal does, and fill villager requests.</dd>
           <dt><a href="/screens">Screenshots</a></dt><dd>Every screen and building, taken in game.</dd>
         </dl>
@@ -240,6 +240,7 @@
     <div class="cfg">
       <div class="cfg-files" id="cfg-files" role="tablist" aria-label="Config file"></div>
       <p class="cfg-where" id="cfg-where"></p>
+      <div class="cfg-live" id="cfg-live" hidden></div>
       <div class="cfg-tools">
         <input id="cfg-q" type="search" placeholder="Search settings" aria-label="Search settings" autocomplete="off">
         <label class="check"><input type="checkbox" id="cfg-changed"> Only changed</label>
@@ -264,6 +265,10 @@
             <button class="btn ghost" id="cfg-share" title="Copy a link that opens the editor with your changes">Share link</button>
           </div>
           <ul class="cfg-checks" id="cfg-checks" hidden></ul>
+          <section class="cfg-apply" aria-labelledby="cfg-apply-h">
+            <h2 id="cfg-apply-h">Apply without restarting</h2>
+            <div id="cfg-apply"></div>
+          </section>
           <pre class="cfg-preview" id="cfg-preview" tabindex="0" aria-label="Generated config file"></pre>
         </aside>
       </div>
@@ -374,6 +379,10 @@
 <ul>
 <li><strong>Storage and money:</strong> Safes (owner only), Coin Piles, Money Bags, Delivery Crates (see <a href="/shopfront/running-a-shop">Running a shop</a>).</li>
 <li><strong>Decoration:</strong> produce crates, street lamps, benches, flower planters, bunting, parasols, a weighing scale, a shop bell, cash registers and coin fountains.</li>
+<li><strong>Benches are seats.</strong> Right-click a Market Bench with an empty hand to sit down; sneak to stand up. One person per bench block, and holding a block still places it as usual.</li>
+</ul>
+<p><img loading="lazy" src="/images/shopfront/bench-sitting.webp" width="1600" height="900" alt="A player sitting on a bench in the Market Square"></p>
+<ul>
 <li><strong>Display Pedestal:</strong> an item turns slowly under a glass cover. The item is really stored, so only the owner (or, on a Market plot, anyone who may build there) can change it.</li>
 <li><strong>Signs:</strong> an Open/Closed Sign (on a Market plot it opens and closes the shop), Hanging Shop Signs and chalkboards.</li>
 <li><strong>Market Directory</strong> and <strong>Plot Office</strong>: see <a href="/shopfront/the-market">The Market</a>.</li>

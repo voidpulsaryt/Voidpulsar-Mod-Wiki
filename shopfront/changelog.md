@@ -2,6 +2,55 @@
 
 What changed in each version of Shopfront, newest first. Downloads are on [CurseForge](https://www.curseforge.com/minecraft/mc-mods/shopfront/files).
 
+## Shopfront 1.19.0: Market Towns
+
+For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman's Currency 1.21-2.3.0.6 (2.3.x). Flan is optional.
+
+### Market towns
+- **A new structure:** a walled market town that now and then generates in plains, meadows, forests, taiga and savanna. It keeps its distance from villages so the two never overlap.
+- **Inside the walls:**
+  - a timber-and-stone wall with four corner towers and arched gates north and south;
+  - eight striped stalls, each run by a merchant who buys and sells: farmer, butcher, gardener, snack vendor, blacksmith, mason, jeweler and a supplies vendor;
+  - a roofed well with benches where the two roads cross, a tree in each quarter, street lamps and bunting;
+  - a farm store, a smithy, a reading nook and a place to sit in the corners.
+- **`/shopfront place town`** builds one wherever you stand (operators only).
+- To stop towns generating, a data pack can override `data/lcshopfront/worldgen/structure_set/market_towns.json`.
+
+### Sit on benches
+- **Market Benches are now seats.** Right-click one with an empty hand to sit down, facing the way the bench faces. Sneak to stand up.
+  - Standing up puts you in front of the bench, or on top if the front is blocked.
+  - One person per bench block. Holding a block still places it as usual.
+  - Breaking the bench stands you up.
+
+### A more detailed Market
+- **Market Square:**
+  - The fountain has a raised inner basin, a stepped stone rim and a carved column in the middle.
+  - New paving: rings round the fountain, eight rays across the plaza and a dark border.
+  - Bunting hangs between the corner lamps.
+  - The trees sit in kerbed planters with flowers.
+  - The Plot Office has a roofed booth.
+- **Plots and streets:**
+  - Gateways have stone pillars topped with lanterns.
+  - A short path of trodden earth leads in from each gateway, with wildflowers along the inside of the walls.
+  - Street corners without a lamp get a flower planter.
+- New Market chunks get the new look. Areas already generated stay as they are until the Market is reset.
+
+### A more detailed village market hall
+- A two-tone roof with overhanging eaves, and a bell tower with a working bell on top.
+- Beams along the tops of the walls, with carved brackets beside the posts.
+- Floorboards, a stone aisle from the door to the fountain, and a stone ring round the fountain.
+- Lanterns on chains, flowers in planters outside the rails, barrels, hay and crates by the corners.
+- New villages get the new hall; ones already generated keep theirs.
+
+### Live config editor
+- **`/shopfront editor [server|commerce|common]`** gives you a link to the config editor on the website with your server's current settings loaded. Change things there, then run the command the page gives you: **`/shopfront applyedits <code>`**. The changes apply straight away, without a restart.
+  - Every value is checked against the setting's type and range. Bad values are refused and listed.
+  - If the changes are too long for chat, the page splits them into several commands, or gives one command for the server console.
+  - Who applied what is written to the server log.
+- **`/shopfront reload`** re-reads all three config files after you edit them by hand.
+- **`/shopfront`** on its own lists these commands; **`/shopfront version`** shows the installed version.
+- A new setting, `editorUrl` in the editor section of `lcshopfront-server.toml`, in case you host your own copy of the editor.
+
 ## Shopfront 1.18.0: Village Commerce
 
 For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman's Currency 1.21-2.3.0.6 (2.3.x). Flan is optional.

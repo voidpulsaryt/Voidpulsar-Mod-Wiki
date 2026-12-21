@@ -73,6 +73,11 @@
 | `/market admin plots <player>` | List someone's plots |
 | `/market admin rebuild streets` / `rebuild plots` / `rebuild stop` | Rebuild the Market |
 | `/market admin wipe` / `wipe cancel` | A fresh Market at the next restart (backed up first) |
+| `/shopfront editor [server\|commerce\|common]` | Open a config file in the website's editor with your server's settings |
+| `/shopfront applyedits <code>` | Apply changes made in the editor, no restart needed |
+| `/shopfront reload` | Re-read the config files after editing them by hand |
+| `/shopfront place town` | Build a walled market town where you stand |
+| `/shopfront version` | Show the installed version |
 
 ---
 

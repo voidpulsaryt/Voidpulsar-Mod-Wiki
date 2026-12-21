@@ -91,7 +91,7 @@
         <figure><a href="/screens"><img src="/images/shopfront/shop-terminal.webp" alt="The Shop Terminal screen listing oak blocks with buy and sell prices" width="800" height="820" loading="lazy"></a>
           <figcaption>The Shop Terminal, with prices worked out from recipes.</figcaption></figure>
       </div>
-      <p class="more"><a href="/screens">See all 35 screenshots</a></p>
+      <p class="more"><a href="/screens">See all 40 screenshots</a></p>
     </section>
 
     <div class="home-split">
@@ -114,7 +114,7 @@
         <h2 id="tools-h">Tools on this site</h2>
         <dl class="tools">
           <dt><a href="/config">Config editor</a></dt><dd>Change either mod's settings with switches and sliders, then download the finished file.</dd>
-          <dt><a href="/commands">Command finder</a></dt><dd>All 95 commands from both mods. Search, then click one to copy it.</dd>
+          <dt><a href="/commands">Command finder</a></dt><dd>All 102 commands from both mods. Search, then click one to copy it.</dd>
           <dt><a href="/play">Try the mods</a></dt><dd>Open a Townhall crate, price an item the way the Shop Terminal does, and fill villager requests.</dd>
           <dt><a href="/screens">Screenshots</a></dt><dd>Every screen and building, taken in game.</dd>
         </dl>
@@ -239,6 +239,7 @@
     <div class="cfg">
       <div class="cfg-files" id="cfg-files" role="tablist" aria-label="Config file"></div>
       <p class="cfg-where" id="cfg-where"></p>
+      <div class="cfg-live" id="cfg-live" hidden></div>
       <div class="cfg-tools">
         <input id="cfg-q" type="search" placeholder="Search settings" aria-label="Search settings" autocomplete="off">
         <label class="check"><input type="checkbox" id="cfg-changed"> Only changed</label>
@@ -263,6 +264,10 @@
             <button class="btn ghost" id="cfg-share" title="Copy a link that opens the editor with your changes">Share link</button>
           </div>
           <ul class="cfg-checks" id="cfg-checks" hidden></ul>
+          <section class="cfg-apply" aria-labelledby="cfg-apply-h">
+            <h2 id="cfg-apply-h">Apply without restarting</h2>
+            <div id="cfg-apply"></div>
+          </section>
           <pre class="cfg-preview" id="cfg-preview" tabindex="0" aria-label="Generated config file"></pre>
         </aside>
       </div>

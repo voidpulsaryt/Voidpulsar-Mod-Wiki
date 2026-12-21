@@ -92,7 +92,7 @@
         <figure><a href="/screens"><img src="/images/shopfront/shop-terminal.webp" alt="The Shop Terminal screen listing oak blocks with buy and sell prices" width="800" height="820" loading="lazy"></a>
           <figcaption>The Shop Terminal, with prices worked out from recipes.</figcaption></figure>
       </div>
-      <p class="more"><a href="/screens">See all 35 screenshots</a></p>
+      <p class="more"><a href="/screens">See all 40 screenshots</a></p>
     </section>
 
     <div class="home-split">
@@ -115,7 +115,7 @@
         <h2 id="tools-h">Tools on this site</h2>
         <dl class="tools">
           <dt><a href="/config">Config editor</a></dt><dd>Change either mod's settings with switches and sliders, then download the finished file.</dd>
-          <dt><a href="/commands">Command finder</a></dt><dd>All 95 commands from both mods. Search, then click one to copy it.</dd>
+          <dt><a href="/commands">Command finder</a></dt><dd>All 102 commands from both mods. Search, then click one to copy it.</dd>
           <dt><a href="/play">Try the mods</a></dt><dd>Open a Townhall crate, price an item the way the Shop Terminal does, and fill villager requests.</dd>
           <dt><a href="/screens">Screenshots</a></dt><dd>Every screen and building, taken in game.</dd>
         </dl>
@@ -240,6 +240,7 @@
     <div class="cfg">
       <div class="cfg-files" id="cfg-files" role="tablist" aria-label="Config file"></div>
       <p class="cfg-where" id="cfg-where"></p>
+      <div class="cfg-live" id="cfg-live" hidden></div>
       <div class="cfg-tools">
         <input id="cfg-q" type="search" placeholder="Search settings" aria-label="Search settings" autocomplete="off">
         <label class="check"><input type="checkbox" id="cfg-changed"> Only changed</label>
@@ -264,6 +265,10 @@
             <button class="btn ghost" id="cfg-share" title="Copy a link that opens the editor with your changes">Share link</button>
           </div>
           <ul class="cfg-checks" id="cfg-checks" hidden></ul>
+          <section class="cfg-apply" aria-labelledby="cfg-apply-h">
+            <h2 id="cfg-apply-h">Apply without restarting</h2>
+            <div id="cfg-apply"></div>
+          </section>
           <pre class="cfg-preview" id="cfg-preview" tabindex="0" aria-label="Generated config file"></pre>
         </aside>
       </div>
@@ -328,10 +333,72 @@
     <div class="docs">
       <nav class="side" id="side" aria-label="Guide pages"><h2><a href="/shopfront">Shopfront</a></h2>
       <button class="side-toggle" type="button" aria-expanded="false" aria-controls="side-list"><span>Pages in this guide</span><b>Changelog</b></button>
-      <div class="side-list" id="side-list"><ul><li><a href="/shopfront">Overview</a></li><li><a href="/shopfront/getting-started">Getting started</a></li><li><a href="/shopfront/furniture">Shop furniture</a></li><li><a href="/shopfront/the-market">The Market</a></li><li><a href="/shopfront/running-a-shop">Running a shop</a></li><li><a href="/shopfront/advertising">Advertising</a></li><li><a href="/shopfront/trading">Trading between players</a></li><li><a href="/shopfront/village-commerce">Village commerce</a></li><li><a href="/shopfront/commands">Commands</a></li><li><a href="/shopfront/configuration">Configuration</a></li><li><a href="/shopfront/data-packs">Data packs</a></li><li><a href="/shopfront/admin">Server admin</a></li><li><a href="/shopfront/faq">Questions and answers</a></li><li><a href="/shopfront/changelog" aria-current="page">Changelog</a><ul class="toc" aria-label="On this page"><li><a href="#shopfront-1180-village-commerce">Shopfront 1.18.0: Village Commerce</a></li><li><a href="#shopfront-1170">Shopfront 1.17.0</a></li><li><a href="#shopfront-1160">Shopfront 1.16.0</a></li><li><a href="#shopfront-1150">Shopfront 1.15.0</a></li><li><a href="#shopfront-1140">Shopfront 1.14.0</a></li><li><a href="#shopfront-1130">Shopfront 1.13.0</a></li><li><a href="#shopfront-1120">Shopfront 1.12.0</a></li><li><a href="#shopfront-1110">Shopfront 1.11.0</a></li><li><a href="#shopfront-1100">Shopfront 1.10.0</a></li><li><a href="#shopfront-190">Shopfront 1.9.0</a></li><li><a href="#shopfront-180">Shopfront 1.8.0</a></li></ul></li></ul>
+      <div class="side-list" id="side-list"><ul><li><a href="/shopfront">Overview</a></li><li><a href="/shopfront/getting-started">Getting started</a></li><li><a href="/shopfront/furniture">Shop furniture</a></li><li><a href="/shopfront/the-market">The Market</a></li><li><a href="/shopfront/running-a-shop">Running a shop</a></li><li><a href="/shopfront/advertising">Advertising</a></li><li><a href="/shopfront/trading">Trading between players</a></li><li><a href="/shopfront/village-commerce">Village commerce</a></li><li><a href="/shopfront/commands">Commands</a></li><li><a href="/shopfront/configuration">Configuration</a></li><li><a href="/shopfront/data-packs">Data packs</a></li><li><a href="/shopfront/admin">Server admin</a></li><li><a href="/shopfront/faq">Questions and answers</a></li><li><a href="/shopfront/changelog" aria-current="page">Changelog</a><ul class="toc" aria-label="On this page"><li><a href="#shopfront-1190-market-towns">Shopfront 1.19.0: Market Towns</a></li><li><a href="#shopfront-1180-village-commerce">Shopfront 1.18.0: Village Commerce</a></li><li><a href="#shopfront-1170">Shopfront 1.17.0</a></li><li><a href="#shopfront-1160">Shopfront 1.16.0</a></li><li><a href="#shopfront-1150">Shopfront 1.15.0</a></li><li><a href="#shopfront-1140">Shopfront 1.14.0</a></li><li><a href="#shopfront-1130">Shopfront 1.13.0</a></li><li><a href="#shopfront-1120">Shopfront 1.12.0</a></li><li><a href="#shopfront-1110">Shopfront 1.11.0</a></li><li><a href="#shopfront-1100">Shopfront 1.10.0</a></li><li><a href="#shopfront-190">Shopfront 1.9.0</a></li><li><a href="#shopfront-180">Shopfront 1.8.0</a></li></ul></li></ul>
       <p class="other">Also see the <a href="/townhall">Townhall guide</a>, or <a href="/commands">find a command</a>.</p></div></nav>
       <article class="paper" id="paper" data-route="shopfront/changelog"><h1 id="changelog">Changelog</h1>
 <p>What changed in each version of Shopfront, newest first. Downloads are on <a href="https://www.curseforge.com/minecraft/mc-mods/shopfront/files" target="_blank" rel="noopener">CurseForge</a>.</p>
+<h2 id="shopfront-1190-market-towns">Shopfront 1.19.0: Market Towns <a class="hlink" href="#shopfront-1190-market-towns" aria-label="Link to this section">#</a></h2>
+<p>For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman&#39;s Currency 1.21-2.3.0.6 (2.3.x). Flan is optional.</p>
+<h3 id="market-towns">Market towns <a class="hlink" href="#market-towns" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>A new structure:</strong> a walled market town that now and then generates in plains, meadows, forests, taiga and savanna. It keeps its distance from villages so the two never overlap.</li>
+<li><strong>Inside the walls:</strong><ul>
+<li>a timber-and-stone wall with four corner towers and arched gates north and south;</li>
+<li>eight striped stalls, each run by a merchant who buys and sells: farmer, butcher, gardener, snack vendor, blacksmith, mason, jeweler and a supplies vendor;</li>
+<li>a roofed well with benches where the two roads cross, a tree in each quarter, street lamps and bunting;</li>
+<li>a farm store, a smithy, a reading nook and a place to sit in the corners.</li>
+</ul>
+</li>
+<li><strong><code>/shopfront place town</code></strong> builds one wherever you stand (operators only).</li>
+<li>To stop towns generating, a data pack can override <code>data/lcshopfront/worldgen/structure_set/market_towns.json</code>.</li>
+</ul>
+<h3 id="sit-on-benches">Sit on benches <a class="hlink" href="#sit-on-benches" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Market Benches are now seats.</strong> Right-click one with an empty hand to sit down, facing the way the bench faces. Sneak to stand up.<ul>
+<li>Standing up puts you in front of the bench, or on top if the front is blocked.</li>
+<li>One person per bench block. Holding a block still places it as usual.</li>
+<li>Breaking the bench stands you up.</li>
+</ul>
+</li>
+</ul>
+<h3 id="a-more-detailed-market">A more detailed Market <a class="hlink" href="#a-more-detailed-market" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Market Square:</strong><ul>
+<li>The fountain has a raised inner basin, a stepped stone rim and a carved column in the middle.</li>
+<li>New paving: rings round the fountain, eight rays across the plaza and a dark border.</li>
+<li>Bunting hangs between the corner lamps.</li>
+<li>The trees sit in kerbed planters with flowers.</li>
+<li>The Plot Office has a roofed booth.</li>
+</ul>
+</li>
+<li><strong>Plots and streets:</strong><ul>
+<li>Gateways have stone pillars topped with lanterns.</li>
+<li>A short path of trodden earth leads in from each gateway, with wildflowers along the inside of the walls.</li>
+<li>Street corners without a lamp get a flower planter.</li>
+</ul>
+</li>
+<li>New Market chunks get the new look. Areas already generated stay as they are until the Market is reset.</li>
+</ul>
+<h3 id="a-more-detailed-village-market-hall">A more detailed village market hall <a class="hlink" href="#a-more-detailed-village-market-hall" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>A two-tone roof with overhanging eaves, and a bell tower with a working bell on top.</li>
+<li>Beams along the tops of the walls, with carved brackets beside the posts.</li>
+<li>Floorboards, a stone aisle from the door to the fountain, and a stone ring round the fountain.</li>
+<li>Lanterns on chains, flowers in planters outside the rails, barrels, hay and crates by the corners.</li>
+<li>New villages get the new hall; ones already generated keep theirs.</li>
+</ul>
+<h3 id="live-config-editor">Live config editor <a class="hlink" href="#live-config-editor" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong><code>/shopfront editor [server|commerce|common]</code></strong> gives you a link to the config editor on the website with your server&#39;s current settings loaded. Change things there, then run the command the page gives you: <strong><code>/shopfront applyedits &lt;code&gt;</code></strong>. The changes apply straight away, without a restart.<ul>
+<li>Every value is checked against the setting&#39;s type and range. Bad values are refused and listed.</li>
+<li>If the changes are too long for chat, the page splits them into several commands, or gives one command for the server console.</li>
+<li>Who applied what is written to the server log.</li>
+</ul>
+</li>
+<li><strong><code>/shopfront reload</code></strong> re-reads all three config files after you edit them by hand.</li>
+<li><strong><code>/shopfront</code></strong> on its own lists these commands; <strong><code>/shopfront version</code></strong> shows the installed version.</li>
+<li>A new setting, <code>editorUrl</code> in the editor section of <code>lcshopfront-server.toml</code>, in case you host your own copy of the editor.</li>
+</ul>
 <h2 id="shopfront-1180-village-commerce">Shopfront 1.18.0: Village Commerce <a class="hlink" href="#shopfront-1180-village-commerce" aria-label="Link to this section">#</a></h2>
 <p>For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman&#39;s Currency 1.21-2.3.0.6 (2.3.x). Flan is optional.</p>
 <h3 id="item-values">Item values <a class="hlink" href="#item-values" aria-label="Link to this section">#</a></h3>

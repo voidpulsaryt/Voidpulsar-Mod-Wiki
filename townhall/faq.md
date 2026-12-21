@@ -46,6 +46,10 @@ Every command has a permission node, `townhall.command.<name>`. With LuckPerms, 
 
 Set it to `DISABLED` in `townhall-common.toml` and restart. A disabled command isn't added at all, so it can't clash with another mod's command of the same name. The [config editor](/config) can do this for a whole group at once.
 
+## Can I change settings without restarting the server?
+
+Yes. Run `/townhall editor`, change settings in the [config editor](/config) that opens, then run the `/townhall applyedits` command it gives you. If you edited the config file by hand instead, run `/townhall reload`. See [Configuration](configuration.md#changing-settings-without-a-restart).
+
 ---
 
 **Need help or have an idea?** Join the [Discord](https://discord.com/invite/tg8KJkvxUn). **Like the mods?** You can support development on [PayPal](https://paypal.me/KameronBENNETT672).

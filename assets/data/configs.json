@@ -1652,6 +1652,23 @@
       "value": "100=1g, 500=4g, 1000=7g, 5000=3e"
      }
     ]
+   },
+   {
+    "name": "editor",
+    "about": "",
+    "raw": [],
+    "keys": [
+     {
+      "key": "editorUrl",
+      "about": "The web page /townhall editor links to. Change it only if you host your own copy of the config editor.",
+      "default": "https://voidpulsar-wiki.vercel.app/config",
+      "raw": [
+       "The web page /townhall editor links to. Change it only if you host your own copy of the config editor."
+      ],
+      "type": "string",
+      "value": "https://voidpulsar-wiki.vercel.app/config"
+     }
+    ]
    }
   ],
   "mod": "Townhall",
@@ -2342,6 +2359,25 @@
       ],
       "type": "bool",
       "value": true
+     }
+    ]
+   },
+   {
+    "name": "editor",
+    "about": "The website's config editor.",
+    "raw": [
+     "The website's config editor."
+    ],
+    "keys": [
+     {
+      "key": "editorUrl",
+      "about": "The web page /shopfront editor links to. Change it only if you host your own copy of the config editor.",
+      "default": "https://voidpulsar-wiki.vercel.app/config",
+      "raw": [
+       "The web page /shopfront editor links to. Change it only if you host your own copy of the config editor."
+      ],
+      "type": "string",
+      "value": "https://voidpulsar-wiki.vercel.app/config"
      }
     ]
    }

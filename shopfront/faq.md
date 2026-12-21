@@ -46,6 +46,14 @@ Yes. Customers can shop inside claims, claim members can use your shop storage, 
 
 Yes. Both use Lightman's Currency bank accounts, and Townhall vote and crate rewards can give Shopfront free Market rent and shop promotions. See the [Townhall guide](../townhall/README.md).
 
+## Can I change settings without restarting the server?
+
+Yes. Run `/shopfront editor`, change settings in the [config editor](/config) that opens, then run the `/shopfront applyedits` command it gives you. If you edited the config file by hand instead, run `/shopfront reload`. See [Configuration](configuration.md#changing-settings-without-a-restart).
+
+## Can players sit on benches?
+
+Yes, since 1.19.0. Right-click a Market Bench with an empty hand to sit, and sneak to stand up.
+
 ---
 
 **Need help or have an idea?** Join the [Discord](https://discord.com/invite/tg8KJkvxUn). **Like the mods?** You can support development on [PayPal](https://paypal.me/KameronBENNETT672).

@@ -2,6 +2,23 @@
 
 What changed in each version of Townhall, newest first. Downloads are on [CurseForge](https://www.curseforge.com/minecraft/mc-mods/townhall/files).
 
+## Townhall 1.3.0
+
+For Minecraft 1.21.1, NeoForge 21.1.197+. Lightman's Currency, Shopfront and Flan stay optional.
+
+### Live config editor
+- **`/townhall editor`** gives you a link to the config editor on the website with your server's current settings loaded. Change things in your browser, then run the command the page gives you: **`/townhall applyedits <code>`**. Like LuckPerms' web editor, there's nothing to host and no restart.
+  - Every value is checked against the setting's type and range. Bad values are refused and listed, and so are settings your version doesn't have.
+  - **Applies at once:**
+    - who can use each command (everyone or ops), with every player's command list refreshed;
+    - teleport, chat and Flan settings.
+  - **Changes to the vote listener** (on/off, host, port) restart it on the spot.
+  - **Switching a command fully on or off** takes `/reload` or a restart, and the reply says so.
+  - Long sets of changes are split into several chat-sized commands, or one command for the console.
+  - Who applied what is written to the server log.
+- **`/townhall reload` now re-reads `townhall-common.toml` too**, not just the vote and crate files, and reports what changed.
+- A new setting, `editorUrl` in the editor section, in case you host your own copy of the editor.
+
 ## Townhall 1.2.1
 
 For Minecraft 1.21.1, NeoForge 21.1.197+. Lightman's Currency, Shopfront and Flan stay optional.
