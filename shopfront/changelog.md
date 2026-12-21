@@ -4,16 +4,20 @@ What changed in each version of Shopfront, newest first. Downloads are on [Curse
 
 ## Shopfront 1.19.0: Market Towns
 
-For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman's Currency 1.21-2.3.0.6 (2.3.x). Flan, Chipped and Rechiseled are optional.
+For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman's Currency 1.21-2.3.0.6 (2.3.x). Optional: Flan, Chipped, Rechiseled, Biomes O' Plenty, Terralith, Structory, Cobblemon and Create.
 
 ### Market towns
-- **A new structure:** a walled market town that now and then generates in plains, meadows, forests, taiga and savanna. It keeps its distance from villages so the two never overlap.
+- **A new structure:** a walled market town that now and then generates. It keeps its distance from villages so the two never overlap.
+- **Three styles,** each with its own biomes:
+  - **timber** in plains, meadows, forests, taiga and savanna;
+  - **stone** in windswept hills, savanna plateaus, snowy plains, snowy taiga and groves: stone walls, deepslate roofs, stone counters and benches, spruce trees;
+  - **sandstone** in deserts and badlands: sandstone walls with jungle-wood timbers, red sandstone roofs, sandstone counters, acacia trees.
 - **Inside the walls:**
   - a timber-and-stone wall with four corner towers and arched gates north and south;
   - eight striped stalls, each run by a merchant who buys and sells: farmer, butcher, gardener, snack vendor, blacksmith, mason, jeweler and a supplies vendor;
   - a roofed well with benches where the two roads cross, a tree in each quarter, street lamps and bunting;
   - a farm store, a smithy, a reading nook and a place to sit in the corners.
-- **`/shopfront place town`** builds one wherever you stand (operators only).
+- **`/shopfront place town [timber|stone|sandstone]`** builds one wherever you stand (operators only).
 - To stop towns generating, a data pack can override `data/lcshopfront/worldgen/structure_set/market_towns.json`.
 
 ### Sit on benches
@@ -35,15 +39,53 @@ For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman's Currency 1.21-2.3.0.6 (2.3.
   - Street corners without a lamp get a flower planter.
 - New Market chunks get the new look. Areas already generated stay as they are until the Market is reset.
 
+### Stone furniture
+- **New: stone versions** of the Shop Counter, Display Counter, Stall Frame, Market Bench and Flower Planter, and of the Shop Counter and Display Counter traders.
+- Twelve stones: stone, cobblestone, stone brick, deepslate, granite, diorite, andesite, sandstone, red sandstone, brick, blackstone and tuff.
+- Crafted like the wooden ones, with that stone's block and slab in place of planks. Mined with a pickaxe.
+- The stone benches are seats too.
+
 ### Chipped and Rechiseled
 - **Swap between variants of the same piece.** With Chipped, put one in any Chipped workbench; with Rechiseled, use the chisel, or left-click a placed block with it.
-- Seven groups, 83 blocks:
+- Twelve groups:
   - awnings (16 colours) and stall canopies (16 colours);
-  - produce crates (apple, carrot, potato, beetroot, melon, sweet berry, fish);
-  - stall frames, chalkboards, shop counters and display counters (11 woods each).
+  - produce crates (apple, carrot, potato, beetroot, melon, sweet berry, fish, plus the Cobblemon crates);
+  - stall frames, chalkboards, shop counters and display counters (every wood);
+  - stone shop counters, display counters, stall frames, benches and planters (every stone). Stone swaps only with stone, so wood never turns into stone.
 - Only decorative pieces are included. Traders, shelves, racks, safes and anything else that holds items are left out, so nothing can be lost by swapping.
-- Nothing changes without these mods. Tested with Chipped 4.0.2 and Rechiseled 1.3.0.
+- Nothing changes without these mods.
 - Pack makers can add blocks to a group: for Chipped through the item tag `lcshopfront:variants/<group>`, for Rechiseled with a file of the same name in `chiseling_recipes`, which merges with ours.
+
+### Biomes O' Plenty
+- **Furniture in BOP's 13 woods:** fir, pine, maple, redwood, mahogany, jacaranda, palm, willow, dead, magic, umbran, hellbark and empyreal. Every wooden family gets them: shop and display counters, merchant shelves, storage racks, chalkboards, stall frames, and the counter and shelf traders.
+- Crafted from BOP's planks and slabs, the same way as the vanilla woods. They use BOP's own textures.
+- Market towns generate in 20 of BOP's biomes (grassland, prairie, lavender fields, orchards, maple woods and more); stone towns in its highlands and snowy forests; sandstone towns in its drylands and lush deserts.
+- BOP's villages already get village market halls, since they use the vanilla village pieces.
+
+### Terralith
+- Market towns generate in Terralith's biomes: timber towns in its valleys, steppes, shrublands and forested highlands; stone towns in its highlands and alpine groves; sandstone towns in its oases, sandstone valleys and arid highlands.
+- Terralith's villages get village market halls as before.
+
+### Structory
+- **Market towns keep clear of Structory's structures** (its settlements, ruins and manors), as well as of villages.
+- **An outcast merchant's camp** joins Structory's settlements, in a grassy and a desert version: a striped tent with a merchant selling supplies, a handcart, and a campfire with a bench.
+
+### Cobblemon
+- **Poke Mart:** the supplies merchant in village halls, market towns and Structory camps sells Poke Balls, Great Balls, Ultra Balls, Potions, Super Potions and Revives instead.
+- **Wild Pokemon** turn up in a market town when it is first visited, picked to suit the style: Eevee, Pidgey and Growlithe in timber towns, Geodude and Machop in stone ones, Sandshrew and Trapinch in sandstone ones.
+- **13 new crates:** the seven apricorns, and Oran, Pecha, Cheri, Chesto, Rawst and Sitrus Berries.
+- **Prices** for about 60 Cobblemon items (balls, medicine, vitamins, candies, berries, apricorns, evolution stones), so the Shop Terminal and supply requests know them.
+- Two new settings in `lcshopfront-common.toml`, under `cobblemon`: `pokeMart` and `wildPokemon`.
+
+### Create
+- **Furniture in Create's seven stones** (asurine, crimsite, limestone, ochrum, scorchia, scoria and veridium), crafted from their cut blocks and slabs.
+- **Prices** for Create's parts and materials: andesite alloy, zinc, brass, sheets, cogwheels, shafts, casings, mechanisms, food and more.
+- Create's funnels, chutes and mechanical arms can fill a Delivery Crate, like a hopper can. They can't take anything out of shop storage.
+- Needs Create 6.0.10 or newer (which itself needs NeoForge 21.1.219+).
+
+### For all of these
+- Nothing changes without the other mod, and nothing is copied from it: blocks for another mod's woods, stones or crops exist only when it is installed, and models use that mod's own textures.
+- Tested with Biomes O' Plenty 21.1.0.14, Terralith 2.6.2, Structory 1.3.17, Cobblemon 1.8.4, Create 6.0.10, Chipped 4.0.2 and Rechiseled 1.3.0.
 
 ### A more detailed village market hall
 - A two-tone roof with overhanging eaves, and a bell tower with a working bell on top.

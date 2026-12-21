@@ -4,7 +4,7 @@
   const GUIDES = {
     shopfront: ["Shopfront", [["index", "Overview"], ["getting-started", "Getting started"], ["furniture", "Shop furniture"], ["the-market", "The Market"],
       ["running-a-shop", "Running a shop"], ["advertising", "Advertising"], ["trading", "Trading between players"], ["village-commerce", "Village commerce"],
-      ["commands", "Commands"], ["configuration", "Configuration"], ["data-packs", "Data packs"], ["admin", "Server admin"], ["faq", "Questions and answers"], ["changelog", "Changelog"]]],
+      ["commands", "Commands"], ["configuration", "Configuration"], ["data-packs", "Data packs"], ["admin", "Server admin"], ["mod-support", "Other mods"], ["faq", "Questions and answers"], ["changelog", "Changelog"]]],
     townhall: ["Townhall", [["index", "Overview"], ["getting-started", "Getting started"], ["voting", "Voting"], ["crates", "Crates"], ["commands", "Commands"],
       ["teleports", "Spawn and teleports"], ["money-and-claims", "Money and claims"], ["permissions", "Permissions and LuckPerms"], ["configuration", "Configuration"], ["faq", "Questions and answers"], ["changelog", "Changelog"]]],
   };
@@ -34,7 +34,7 @@
     ["Shopfront", "/shopfront editor [file]", "Edit a config file in your browser with your server's settings (operator)"],
     ["Shopfront", "/shopfront applyedits <code>", "Apply changes made in the config editor, no restart (operator)"],
     ["Shopfront", "/shopfront reload", "Re-read the config files after editing them by hand (operator)"],
-    ["Shopfront", "/shopfront place town", "Build a walled market town where you stand (operator)"],
+    ["Shopfront", "/shopfront place town [timber|stone|sandstone]", "Build a walled market town where you stand, in any style (operator)"],
     ["Townhall", "/vote", "Vote links, your votes and streak"], ["Townhall", "/votetop", "This month's top voters"], ["Townhall", "/voteparty", "Votes until the next vote party"],
     ["Townhall", "/keys", "Your virtual crate keys"], ["Townhall", "/crates", "Browse every crate and its prizes"],
     ["Townhall", "/crate set <crate>", "Point the crate you look at to a crate file (operator)"], ["Townhall", "/crate give <player> <crate> [count]", "Give crate keys (operator)"],
@@ -81,6 +81,10 @@
     ["Townhall", "townhall/16-claims-shop.webp", "Buying claim blocks", "Packs of claim blocks, paid from your bank."],
     ["Shopfront", "shopfront/market-town.webp", "A market town", "A walled town with eight merchants' stalls, a well and benches you can sit on."],
     ["Shopfront", "shopfront/market-town-gate.webp", "Market town gate", "Corner towers, a timber-and-stone wall and arched gates."],
+    ["Shopfront", "shopfront/market-town-stone.webp", "Stone market town", "The stone style, for hills, plateaus and snowy lands: deepslate roofs and stone counters."],
+    ["Shopfront", "shopfront/market-town-sandstone.webp", "Sandstone market town", "The desert style: sandstone walls, red sandstone roofs and acacia trees."],
+    ["Shopfront", "shopfront/stone-furniture.webp", "Stone furniture", "Counters, stall frames, benches and planters in twelve stones."],
+    ["Shopfront", "shopfront/merchant-camp.webp", "Outcast merchant camps", "With Structory, a merchant's camp can be one of its settlements."],
     ["Shopfront", "shopfront/square-fountain.webp", "The Market Square fountain", "A raised basin, a carved column and benches round it."],
     ["Shopfront", "shopfront/bench-sitting.webp", "Sitting on a bench", "Right-click a Market Bench to sit; sneak to stand."],
     ["Shopfront", "shopfront/plot-gateway.webp", "Plot gateways", "Lantern-topped pillars and a path in from the street."],

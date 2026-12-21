@@ -46,6 +46,14 @@ Yes. Customers can shop inside claims, claim members can use your shop storage, 
 
 Yes, since 1.19.0. Awnings, stall canopies, produce crates, stall frames, chalkboards and decorative counters can be swapped between colours and woods in a Chipped workbench or with the Rechiseled chisel. See [Shop furniture](furniture.md#swapping-colours-and-woods-with-chipped-or-rechiseled).
 
+## Does it work with Biomes O' Plenty, Terralith, Structory, Cobblemon or Create?
+
+Yes, since 1.19.0. BOP and Create get furniture in their woods and stones. Market towns generate in BOP and Terralith biomes and keep clear of Structory's structures. Cobblemon gets a Poke Mart, Pokemon in market towns and apricorn crates. See [Other mods](mod-support.md).
+
+## Is there stone furniture?
+
+Yes, since 1.19.0. Counters, stall frames, benches and planters come in twelve stones. See [Shop furniture](furniture.md#stone-furniture).
+
 ## Does it work with Townhall?
 
 Yes. Both use Lightman's Currency bank accounts, and Townhall vote and crate rewards can give Shopfront free Market rent and shop promotions. See the [Townhall guide](../townhall/README.md).

@@ -45,16 +45,26 @@ Markets only appear in newly generated chunks. Change how often they appear, or 
 
 ![Inside a market town: the roofed well, benches and striped stalls](../images/shopfront/market-town.webp)
 
-Since 1.19.0 a walled market town now and then generates on its own in plains, meadows, forests, taiga and savanna, well away from villages.
+Since 1.19.0 a walled market town now and then generates on its own, well away from villages. It comes in three styles, each in its own biomes:
+
+- **Timber:** plains, meadows, forests, taiga and savanna.
+- **Stone:** windswept hills, savanna plateaus, snowy plains, snowy taiga and groves. It has stone walls, deepslate roofs, and stone counters and benches.
+- **Sandstone:** deserts and badlands. It has sandstone walls with jungle-wood timbers, red sandstone roofs and acacia trees.
+
+With [Biomes O' Plenty or Terralith](mod-support.md) installed, towns also generate in their biomes. With Structory, they also keep clear of its structures.
 
 - A timber-and-stone wall with corner towers, and arched gates in the north and south walls.
 - Eight striped stalls, each run by a merchant who buys and sells for coins: farmer, butcher, gardener, snack vendor, blacksmith, mason, jeweler and supplies.
 - A roofed well where the roads cross, benches you can sit on, trees, street lamps and bunting.
 - A farm store, a smithy, a reading nook and a place to sit in the corners.
 
-Operators can build one anywhere with **`/shopfront place town`**. It's built centred on you, so stand in an open, flat spot. Its merchants work like the ones in [village markets](#village-markets): limited stock that restocks on its own.
+Operators can build one anywhere with **`/shopfront place town`**, adding `stone` or `sandstone` for those styles. It's built centred on you, so stand in an open, flat spot. Its merchants work like the ones in [village markets](#village-markets): limited stock that restocks on its own.
 
 ![The north gate of a market town](../images/shopfront/market-town-gate.webp)
+
+![A stone market town](../images/shopfront/market-town-stone.webp)
+
+![A sandstone market town in the desert style](../images/shopfront/market-town-sandstone.webp)
 
 To stop towns generating, override `data/lcshopfront/worldgen/structure_set/market_towns.json` in a data pack.
 

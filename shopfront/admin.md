@@ -25,6 +25,7 @@
 - **Plots:** only renters, people they trust and their staff can build on a plot.
 - **Shop storage:** only the placer (or an operator) can break Shopfront storage blocks.
 - **Flan:** customers can shop inside claims, claim members can use your shop storage, and nobody can claim land in the Market. Each is a config option.
+- **Other mods:** Biomes O' Plenty, Terralith, Structory, Cobblemon and Create are covered on [Other mods](mod-support.md).
 - **Chipped and Rechiseled:** players can swap decorative pieces between colours and woods (see [Shop furniture](furniture.md#swapping-colours-and-woods-with-chipped-or-rechiseled)). It's data only, so it has no settings. A data pack can add blocks: for Chipped through the item tag `lcshopfront:variants/<group>`, for Rechiseled with a file in `data/lcshopfront/chiseling_recipes/` named like ours (`awnings.json`, `stall_frames.json` and so on), which merges with it.
 
 ## Village merchants and the Shop Terminal

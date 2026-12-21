@@ -61,9 +61,15 @@ After changing values, `/shop admin revalue` works them out again without a rest
 - **Modded professions:** use their profession id.
 - **Rewards:** worked out from item values, so an item needs a value to be requested.
 
+## Market towns
+
+- **Structures:** `lcshopfront:market_town`, `market_town_stone` and `market_town_sandstone`. Each has a biome tag, `data/lcshopfront/tags/worldgen/biome/has_structure/<structure>.json`, that you can add biomes to.
+- **Spacing:** all three share the structure set `market_towns`. Its placement, `lcshopfront:random_spread_apart`, works like vanilla's random spread but can keep clear of several structure sets at once. List them under `keep_apart`; sets from mods that aren't installed are ignored.
+- **Turning towns off:** override `data/lcshopfront/worldgen/structure_set/market_towns.json`.
+
 ## Chipped and Rechiseled groups
 
-Shopfront's variant groups are `awnings`, `stall_canopies`, `produce_crates`, `stall_frames`, `chalkboards`, `shop_counters` and `display_counters`.
+Shopfront's variant groups are `awnings`, `stall_canopies`, `produce_crates`, `stall_frames`, `chalkboards`, `shop_counters`, `display_counters`, `stone_shop_counters`, `stone_display_counters`, `stone_stall_frames`, `stone_market_benches` and `stone_flower_planters`.
 
 - **Chipped:** add items to the tag `data/lcshopfront/tags/item/variants/<group>.json`. The Chipped workbench offers everything in the tag.
 - **Rechiseled:** add a file at `data/lcshopfront/chiseling_recipes/<group>.json`. Files with the same name merge, so you only list the new blocks:

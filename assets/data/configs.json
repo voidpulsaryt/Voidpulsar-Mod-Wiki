@@ -2842,11 +2842,40 @@
       "value": 20
      }
     ]
+   },
+   {
+    "name": "cobblemon",
+    "about": "Only used when Cobblemon is installed.",
+    "raw": [
+     "Only used when Cobblemon is installed."
+    ],
+    "keys": [
+     {
+      "key": "pokeMart",
+      "about": "The supplies merchant in village halls and market towns opens as a Poke Mart, selling Poke Balls and medicine.",
+      "default": true,
+      "raw": [
+       "The supplies merchant in village halls and market towns opens as a Poke Mart, selling Poke Balls and medicine."
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "wildPokemon",
+      "about": "A few wild Pokemon are about when a market town is first visited.",
+      "default": true,
+      "raw": [
+       "A few wild Pokemon are about when a market town is first visited."
+      ],
+      "type": "bool",
+      "value": true
+     }
+    ]
    }
   ],
   "mod": "Shopfront",
   "file": "config/lcshopfront-common.toml",
-  "about": "Village markets and their merchants' stock.",
+  "about": "Village markets, their merchants' stock, and the Cobblemon options.",
   "version": ""
  }
 }

@@ -59,6 +59,13 @@ Village markets. This is a common config because the buildings are added while t
 | `playerLimit` | 0 | Times one player can make each trade between restocks (0 = none) |
 | `restockMinutes` | 20 | Minutes between restocks (20 = one Minecraft day) |
 
+The `cobblemon` section is only used when [Cobblemon](mod-support.md#cobblemon) is installed:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `pokeMart` | true | The supplies merchant in village halls, market towns and Structory camps runs a Poke Mart |
+| `wildPokemon` | true | A few wild Pokemon are about when a market town is first visited |
+
 ## Changing settings without a restart
 
 Since Shopfront 1.19.0:

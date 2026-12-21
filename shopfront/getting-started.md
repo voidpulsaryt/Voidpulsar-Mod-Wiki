@@ -9,6 +9,7 @@
 | Lightman's Currency | 2.3.x (1.21-2.3.0.6 or newer) |
 | Flan | optional, for claims |
 | Chipped or Rechiseled | optional, for swapping colours and woods |
+| Biomes O' Plenty, Terralith, Structory, Cobblemon, Create | optional, see [Other mods](mod-support.md) |
 
 Install Shopfront on **the server and every client**, and keep the versions the same on both.
 

@@ -15,7 +15,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Commands","description":"/market help in game lists every command, grouped. Commands for operators need permission level 2.","url":"https://voidpulsar-wiki.vercel.app/shopfront/commands","dateModified":"2026-12-20","inLanguage":"en","about":{"@id":"https://voidpulsar-wiki.vercel.app/shopfront#mod"},"isPartOf":{"@type":"WebSite","name":"Voidpulsar Mods","url":"https://voidpulsar-wiki.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://voidpulsar-wiki.vercel.app/"},{"@type":"ListItem","position":2,"name":"Shopfront guide","item":"https://voidpulsar-wiki.vercel.app/shopfront"},{"@type":"ListItem","position":3,"name":"Commands","item":"https://voidpulsar-wiki.vercel.app/shopfront/commands"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Commands","description":"/market help in game lists every command, grouped. Commands for operators need permission level 2.","url":"https://voidpulsar-wiki.vercel.app/shopfront/commands","dateModified":"2026-12-21","inLanguage":"en","about":{"@id":"https://voidpulsar-wiki.vercel.app/shopfront#mod"},"isPartOf":{"@type":"WebSite","name":"Voidpulsar Mods","url":"https://voidpulsar-wiki.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://voidpulsar-wiki.vercel.app/"},{"@type":"ListItem","position":2,"name":"Shopfront guide","item":"https://voidpulsar-wiki.vercel.app/shopfront"},{"@type":"ListItem","position":3,"name":"Commands","item":"https://voidpulsar-wiki.vercel.app/shopfront/commands"}]}]}</script>
 <meta name="theme-color" content="#0f1424">
 <meta name="google-site-verification" content="b6Em_u7gFS0TMg9tjtdWQ2M8hc-BjFnhsKqOLu7CHzI">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -92,7 +92,7 @@
         <figure><a href="/screens"><img src="/images/shopfront/shop-terminal.webp" alt="The Shop Terminal screen listing oak blocks with buy and sell prices" width="800" height="820" loading="lazy"></a>
           <figcaption>The Shop Terminal, with prices worked out from recipes.</figcaption></figure>
       </div>
-      <p class="more"><a href="/screens">See all 40 screenshots</a></p>
+      <p class="more"><a href="/screens">See all 44 screenshots</a></p>
     </section>
 
     <div class="home-split">
@@ -333,7 +333,7 @@
     <div class="docs">
       <nav class="side" id="side" aria-label="Guide pages"><h2><a href="/shopfront">Shopfront</a></h2>
       <button class="side-toggle" type="button" aria-expanded="false" aria-controls="side-list"><span>Pages in this guide</span><b>Commands</b></button>
-      <div class="side-list" id="side-list"><ul><li><a href="/shopfront">Overview</a></li><li><a href="/shopfront/getting-started">Getting started</a></li><li><a href="/shopfront/furniture">Shop furniture</a></li><li><a href="/shopfront/the-market">The Market</a></li><li><a href="/shopfront/running-a-shop">Running a shop</a></li><li><a href="/shopfront/advertising">Advertising</a></li><li><a href="/shopfront/trading">Trading between players</a></li><li><a href="/shopfront/village-commerce">Village commerce</a></li><li><a href="/shopfront/commands" aria-current="page">Commands</a><ul class="toc" aria-label="On this page"><li><a href="#travel-and-plots">Travel and plots</a></li><li><a href="#running-a-shop">Running a shop</a></li><li><a href="#trading">Trading</a></li><li><a href="#shop-terminal">Shop Terminal</a></li><li><a href="#operators">Operators</a></li></ul></li><li><a href="/shopfront/configuration">Configuration</a></li><li><a href="/shopfront/data-packs">Data packs</a></li><li><a href="/shopfront/admin">Server admin</a></li><li><a href="/shopfront/faq">Questions and answers</a></li><li><a href="/shopfront/changelog">Changelog</a></li></ul>
+      <div class="side-list" id="side-list"><ul><li><a href="/shopfront">Overview</a></li><li><a href="/shopfront/getting-started">Getting started</a></li><li><a href="/shopfront/furniture">Shop furniture</a></li><li><a href="/shopfront/the-market">The Market</a></li><li><a href="/shopfront/running-a-shop">Running a shop</a></li><li><a href="/shopfront/advertising">Advertising</a></li><li><a href="/shopfront/trading">Trading between players</a></li><li><a href="/shopfront/village-commerce">Village commerce</a></li><li><a href="/shopfront/commands" aria-current="page">Commands</a><ul class="toc" aria-label="On this page"><li><a href="#travel-and-plots">Travel and plots</a></li><li><a href="#running-a-shop">Running a shop</a></li><li><a href="#trading">Trading</a></li><li><a href="#shop-terminal">Shop Terminal</a></li><li><a href="#operators">Operators</a></li></ul></li><li><a href="/shopfront/configuration">Configuration</a></li><li><a href="/shopfront/data-packs">Data packs</a></li><li><a href="/shopfront/admin">Server admin</a></li><li><a href="/shopfront/mod-support">Other mods</a></li><li><a href="/shopfront/faq">Questions and answers</a></li><li><a href="/shopfront/changelog">Changelog</a></li></ul>
       <p class="other">Also see the <a href="/townhall">Townhall guide</a>, or <a href="/commands">find a command</a>.</p></div></nav>
       <article class="paper" id="paper" data-route="shopfront/commands"><h1 id="commands">Commands</h1>
 <p><code>/market help</code> in game lists every command, grouped. Commands for operators need permission level 2.</p>
@@ -582,8 +582,8 @@
 <td>Re-read the config files after editing them by hand</td>
 </tr>
 <tr>
-<td><code>/shopfront place town</code></td>
-<td>Build a walled market town where you stand</td>
+<td><code>/shopfront place town [timber|stone|sandstone]</code></td>
+<td>Build a walled market town where you stand, in the style you name (timber if you name none)</td>
 </tr>
 <tr>
 <td><code>/shopfront version</code></td>
@@ -594,7 +594,7 @@
       <a class="prev" href="/shopfront/village-commerce"><small>Previous</small>Village commerce</a>
       <a class="next" href="/shopfront/configuration"><small>Next</small>Configuration</a>
     </nav>
-    <p class="page-meta">Updated <time datetime="2026-12-20">December 20, 2026</time>. Something wrong or missing? <a href="https://github.com/voidpulsaryt/Voidpulsar-Mod-Wiki/edit/main/shopfront/commands.md" target="_blank" rel="noopener">Edit this page on GitHub</a> or tell us on <a href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener">Discord</a>.</p></article>
+    <p class="page-meta">Updated <time datetime="2026-12-21">December 21, 2026</time>. Something wrong or missing? <a href="https://github.com/voidpulsaryt/Voidpulsar-Mod-Wiki/edit/main/shopfront/commands.md" target="_blank" rel="noopener">Edit this page on GitHub</a> or tell us on <a href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener">Discord</a>.</p></article>
     </div>
   </section>
 </main>

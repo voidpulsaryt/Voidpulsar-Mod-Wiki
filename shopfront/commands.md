@@ -76,7 +76,7 @@
 | `/shopfront editor [server\|commerce\|common]` | Open a config file in the website's editor with your server's settings |
 | `/shopfront applyedits <code>` | Apply changes made in the editor, no restart needed |
 | `/shopfront reload` | Re-read the config files after editing them by hand |
-| `/shopfront place town` | Build a walled market town where you stand |
+| `/shopfront place town [timber\|stone\|sandstone]` | Build a walled market town where you stand, in the style you name (timber if you name none) |
 | `/shopfront version` | Show the installed version |
 
 ---

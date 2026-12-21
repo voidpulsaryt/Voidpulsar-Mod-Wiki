@@ -31,6 +31,21 @@ Counters, display cases, shelves, racks, awnings, stalls, benches, planters and 
 
 Stand a **Stall Frame** on a counter and put a **Stall Canopy** on top. A row of them joins into one stall. Canopies, awnings and parasols come in all 16 colours, and you can dye them in place.
 
+## Stone furniture
+
+![Stone counters, stall frames, benches and planters in twelve stones](../images/shopfront/stone-furniture.webp)
+
+Since 1.19.0, these pieces also come in stone:
+
+- Shop Counters and Display Counters, and their trader versions;
+- Stall Frames;
+- Market Benches, which are seats too;
+- Flower Planters.
+
+There are twelve stones: stone, cobblestone, stone brick, deepslate, granite, diorite, andesite, sandstone, red sandstone, brick, blackstone and tuff. Craft them like the wooden ones, with that stone's block and slab in place of planks, and mine them with a pickaxe.
+
+With [Create](mod-support.md#create) installed there are seven more stones. With [Biomes O' Plenty](mod-support.md#biomes-o-plenty), the wooden pieces come in its 13 woods.
+
 ## Swapping colours and woods with Chipped or Rechiseled
 
 If [Chipped](https://www.curseforge.com/minecraft/mc-mods/chipped) or [Rechiseled](https://www.curseforge.com/minecraft/mc-mods/rechiseled) is installed, you can turn one Shopfront piece into another of the same kind without crafting it again.
@@ -42,11 +57,14 @@ If [Chipped](https://www.curseforge.com/minecraft/mc-mods/chipped) or [Rechisele
 |---|---|
 | Awnings | 16 colours |
 | Stall Canopies | 16 colours |
-| Produce crates | apple, carrot, potato, beetroot, melon, sweet berry, fish |
-| Stall Frames | 11 woods |
-| Chalkboards | 11 woods |
-| Shop Counters | 11 woods (decorative ones, not the trader versions) |
-| Display Counters | 11 woods (decorative ones, not the trader versions) |
+| Produce crates | apple, carrot, potato, beetroot, melon, sweet berry, fish, plus the Cobblemon crates |
+| Stall Frames | every wood |
+| Chalkboards | every wood |
+| Shop Counters | every wood (decorative ones, not the trader versions) |
+| Display Counters | every wood (decorative ones, not the trader versions) |
+| Stone Shop Counters, Display Counters, Stall Frames, Benches and Planters | every stone |
+
+Stone pieces only swap with stone, so wood never turns into stone.
 
 Traders, shelves, racks, safes and anything else that holds items or money can't be swapped, so nothing inside them can be lost. Neither mod is needed; without them nothing changes.
 
