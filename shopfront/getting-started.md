@@ -7,7 +7,8 @@
 | Minecraft | 1.21.1 |
 | NeoForge | 21.1.197 or newer |
 | Lightman's Currency | 2.3.x (1.21-2.3.0.6 or newer) |
-| Flan | optional |
+| Flan | optional, for claims |
+| Chipped or Rechiseled | optional, for swapping colours and woods |
 
 Install Shopfront on **the server and every client**, and keep the versions the same on both.
 

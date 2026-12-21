@@ -4,7 +4,7 @@ What changed in each version of Shopfront, newest first. Downloads are on [Curse
 
 ## Shopfront 1.19.0: Market Towns
 
-For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman's Currency 1.21-2.3.0.6 (2.3.x). Flan is optional.
+For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman's Currency 1.21-2.3.0.6 (2.3.x). Flan, Chipped and Rechiseled are optional.
 
 ### Market towns
 - **A new structure:** a walled market town that now and then generates in plains, meadows, forests, taiga and savanna. It keeps its distance from villages so the two never overlap.
@@ -34,6 +34,16 @@ For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman's Currency 1.21-2.3.0.6 (2.3.
   - A short path of trodden earth leads in from each gateway, with wildflowers along the inside of the walls.
   - Street corners without a lamp get a flower planter.
 - New Market chunks get the new look. Areas already generated stay as they are until the Market is reset.
+
+### Chipped and Rechiseled
+- **Swap between variants of the same piece.** With Chipped, put one in any Chipped workbench; with Rechiseled, use the chisel, or left-click a placed block with it.
+- Seven groups, 83 blocks:
+  - awnings (16 colours) and stall canopies (16 colours);
+  - produce crates (apple, carrot, potato, beetroot, melon, sweet berry, fish);
+  - stall frames, chalkboards, shop counters and display counters (11 woods each).
+- Only decorative pieces are included. Traders, shelves, racks, safes and anything else that holds items are left out, so nothing can be lost by swapping.
+- Nothing changes without these mods. Tested with Chipped 4.0.2 and Rechiseled 1.3.0.
+- Pack makers can add blocks to a group: for Chipped through the item tag `lcshopfront:variants/<group>`, for Rechiseled with a file of the same name in `chiseling_recipes`, which merges with ours.
 
 ### A more detailed village market hall
 - A two-tone roof with overhanging eaves, and a bell tower with a working bell on top.

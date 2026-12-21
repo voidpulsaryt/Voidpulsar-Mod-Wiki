@@ -42,6 +42,10 @@ Each item's value comes from its recipe: the value of its ingredients plus a mar
 
 Yes. Customers can shop inside claims, claim members can use your shop storage, and nobody can claim land in the Market. Each of these is a config option. See [Server admin](admin.md#protection).
 
+## Does it work with Chipped or Rechiseled?
+
+Yes, since 1.19.0. Awnings, stall canopies, produce crates, stall frames, chalkboards and decorative counters can be swapped between colours and woods in a Chipped workbench or with the Rechiseled chisel. See [Shop furniture](furniture.md#swapping-colours-and-woods-with-chipped-or-rechiseled).
+
 ## Does it work with Townhall?
 
 Yes. Both use Lightman's Currency bank accounts, and Townhall vote and crate rewards can give Shopfront free Market rent and shop promotions. See the [Townhall guide](../townhall/README.md).

@@ -333,7 +333,7 @@
     <div class="docs">
       <nav class="side" id="side" aria-label="Guide pages"><h2><a href="/shopfront">Shopfront</a></h2>
       <button class="side-toggle" type="button" aria-expanded="false" aria-controls="side-list"><span>Pages in this guide</span><b>Data packs</b></button>
-      <div class="side-list" id="side-list"><ul><li><a href="/shopfront">Overview</a></li><li><a href="/shopfront/getting-started">Getting started</a></li><li><a href="/shopfront/furniture">Shop furniture</a></li><li><a href="/shopfront/the-market">The Market</a></li><li><a href="/shopfront/running-a-shop">Running a shop</a></li><li><a href="/shopfront/advertising">Advertising</a></li><li><a href="/shopfront/trading">Trading between players</a></li><li><a href="/shopfront/village-commerce">Village commerce</a></li><li><a href="/shopfront/commands">Commands</a></li><li><a href="/shopfront/configuration">Configuration</a></li><li><a href="/shopfront/data-packs" aria-current="page">Data packs</a><ul class="toc" aria-label="On this page"><li><a href="#village-merchants">Village merchants</a></li><li><a href="#item-values">Item values</a></li><li><a href="#villager-requests">Villager requests</a></li></ul></li><li><a href="/shopfront/admin">Server admin</a></li><li><a href="/shopfront/faq">Questions and answers</a></li><li><a href="/shopfront/changelog">Changelog</a></li></ul>
+      <div class="side-list" id="side-list"><ul><li><a href="/shopfront">Overview</a></li><li><a href="/shopfront/getting-started">Getting started</a></li><li><a href="/shopfront/furniture">Shop furniture</a></li><li><a href="/shopfront/the-market">The Market</a></li><li><a href="/shopfront/running-a-shop">Running a shop</a></li><li><a href="/shopfront/advertising">Advertising</a></li><li><a href="/shopfront/trading">Trading between players</a></li><li><a href="/shopfront/village-commerce">Village commerce</a></li><li><a href="/shopfront/commands">Commands</a></li><li><a href="/shopfront/configuration">Configuration</a></li><li><a href="/shopfront/data-packs" aria-current="page">Data packs</a><ul class="toc" aria-label="On this page"><li><a href="#village-merchants">Village merchants</a></li><li><a href="#item-values">Item values</a></li><li><a href="#villager-requests">Villager requests</a></li><li><a href="#chipped-and-rechiseled-groups">Chipped and Rechiseled groups</a></li></ul></li><li><a href="/shopfront/admin">Server admin</a></li><li><a href="/shopfront/faq">Questions and answers</a></li><li><a href="/shopfront/changelog">Changelog</a></li></ul>
       <p class="other">Also see the <a href="/townhall">Townhall guide</a>, or <a href="/commands">find a command</a>.</p></div></nav>
       <article class="paper" id="paper" data-route="shopfront/data-packs"><h1 id="data-packs">Data packs</h1>
 <p>Shopfront reads three kinds of data-pack files, so you can change them without touching the mod.</p>
@@ -383,6 +383,22 @@
 <li><strong>Replacing:</strong> set <code>&quot;replace&quot;: true</code> to replace the list instead.</li>
 <li><strong>Modded professions:</strong> use their profession id.</li>
 <li><strong>Rewards:</strong> worked out from item values, so an item needs a value to be requested.</li>
+</ul>
+<h2 id="chipped-and-rechiseled-groups">Chipped and Rechiseled groups <a class="hlink" href="#chipped-and-rechiseled-groups" aria-label="Link to this section">#</a></h2>
+<p>Shopfront&#39;s variant groups are <code>awnings</code>, <code>stall_canopies</code>, <code>produce_crates</code>, <code>stall_frames</code>, <code>chalkboards</code>, <code>shop_counters</code> and <code>display_counters</code>.</p>
+<ul>
+<li><strong>Chipped:</strong> add items to the tag <code>data/lcshopfront/tags/item/variants/&lt;group&gt;.json</code>. The Chipped workbench offers everything in the tag.</li>
+<li><strong>Rechiseled:</strong> add a file at <code>data/lcshopfront/chiseling_recipes/&lt;group&gt;.json</code>. Files with the same name merge, so you only list the new blocks:</li>
+</ul>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;rechiseled:chiseling&quot;,
+  &quot;entries&quot;: [
+    {&quot;block&quot;: &quot;yourmod:teal_awning&quot;, &quot;optional&quot;: true}
+  ]
+}
+</code></pre>
+<ul>
+<li>Only add blocks without a block entity. Both mods swap a placed block for another, and anything stored in it would be lost.</li>
 </ul>
 <nav class="pager" aria-label="More pages in this guide">
       <a class="prev" href="/shopfront/configuration"><small>Previous</small>Configuration</a>

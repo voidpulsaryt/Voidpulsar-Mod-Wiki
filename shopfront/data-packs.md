@@ -61,6 +61,24 @@ After changing values, `/shop admin revalue` works them out again without a rest
 - **Modded professions:** use their profession id.
 - **Rewards:** worked out from item values, so an item needs a value to be requested.
 
+## Chipped and Rechiseled groups
+
+Shopfront's variant groups are `awnings`, `stall_canopies`, `produce_crates`, `stall_frames`, `chalkboards`, `shop_counters` and `display_counters`.
+
+- **Chipped:** add items to the tag `data/lcshopfront/tags/item/variants/<group>.json`. The Chipped workbench offers everything in the tag.
+- **Rechiseled:** add a file at `data/lcshopfront/chiseling_recipes/<group>.json`. Files with the same name merge, so you only list the new blocks:
+
+```json
+{
+  "type": "rechiseled:chiseling",
+  "entries": [
+    {"block": "yourmod:teal_awning", "optional": true}
+  ]
+}
+```
+
+- Only add blocks without a block entity. Both mods swap a placed block for another, and anything stored in it would be lost.
+
 ---
 
 **Need help or have an idea?** Join the [Discord](https://discord.com/invite/tg8KJkvxUn). **Like the mods?** You can support development on [PayPal](https://paypal.me/KameronBENNETT672).

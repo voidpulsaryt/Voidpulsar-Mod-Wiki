@@ -31,6 +31,25 @@ Counters, display cases, shelves, racks, awnings, stalls, benches, planters and 
 
 Stand a **Stall Frame** on a counter and put a **Stall Canopy** on top. A row of them joins into one stall. Canopies, awnings and parasols come in all 16 colours, and you can dye them in place.
 
+## Swapping colours and woods with Chipped or Rechiseled
+
+If [Chipped](https://www.curseforge.com/minecraft/mc-mods/chipped) or [Rechiseled](https://www.curseforge.com/minecraft/mc-mods/rechiseled) is installed, you can turn one Shopfront piece into another of the same kind without crafting it again.
+
+- **Chipped:** put the piece in any Chipped workbench and pick the variant you want.
+- **Rechiseled:** put it in the chisel, or left-click a placed block with the chisel in hand. Placed blocks keep the way they face.
+
+| Group | Variants |
+|---|---|
+| Awnings | 16 colours |
+| Stall Canopies | 16 colours |
+| Produce crates | apple, carrot, potato, beetroot, melon, sweet berry, fish |
+| Stall Frames | 11 woods |
+| Chalkboards | 11 woods |
+| Shop Counters | 11 woods (decorative ones, not the trader versions) |
+| Display Counters | 11 woods (decorative ones, not the trader versions) |
+
+Traders, shelves, racks, safes and anything else that holds items or money can't be swapped, so nothing inside them can be lost. Neither mod is needed; without them nothing changes.
+
 ## Other blocks
 
 - **Storage and money:** Safes (owner only), Coin Piles, Money Bags, Delivery Crates (see [Running a shop](running-a-shop.md)).
