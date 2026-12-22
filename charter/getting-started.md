@@ -1,19 +1,31 @@
 # Getting started
 
-1. **Install** Charter on the server and on every client, and start the server once. It writes its settings to `config/charter-common.toml`.
-2. **Money:** with Lightman's Currency installed, everything is paid from players' bank accounts. Without it, players pay in emeralds: one emerald for each gold coin's worth (see [Configuration](configuration.md)).
-3. **Found a town:** stand where you want it and run `/town new <name>`. It costs 10 gold by default and claims the chunk you stand in. Your spot becomes the town spawn.
-4. **Open the town screen** with `/town`. Everything there is also a command (see [Commands](commands.md)).
-5. **Pay into the town bank** with `/town deposit <amount>` (like `/town deposit 5g`), then claim more land on the **Land** tab: click wilderness next to your town.
-6. **Invite people** with `/town invite <player>`, or open the town to everyone with `/town toggle open`.
-7. **Place a post box** (crafted from three iron ingots, a chest and a fence) so mail comes to your door. See [Mail and couriers](mail.md).
+Put Charter on the server and every client and start the server once. It writes its settings to `config/charter-common.toml`.
 
-Players who don't want a town can protect their own land with `/claim here` (see [Your own land](claims.md)).
+Before anything else, decide how players will pay. With Lightman's Currency installed, everything comes out of players' bank accounts. Without it, players pay in emeralds, one emerald for each gold coin's worth. [Configuration](configuration.md) explains how to change that rate.
 
-**Coming from Flan?** Run `/charter importflan` once, while Flan is still installed. Every Flan claim becomes a Charter claim, then you can remove Flan.
+## Your first town
+
+Stand where you want the town and run `/town new <name>`. That costs 10 gold by default, claims the chunk you're standing in, and makes your spot the town spawn.
+
+`/town` opens the town screen. Everything on it is also a command, all listed in [Commands](commands.md). Pay something into the town bank with `/town deposit 5g`, then go to the **Land** tab and click the wilderness next to your town to claim more of it.
+
+To get people in, invite them with `/town invite <player>`, or open the town to anyone with `/town toggle open`.
+
+## Mail
+
+Craft a post box from three iron ingots, a chest and a fence, and place it by your door. Mail sent to you waits there, and the postman brings it when you're nearby. [Mail and couriers](mail.md) covers letters, parcels and courier contracts.
+
+## Players without a town
+
+Anyone can protect their own land with `/claim here`. See [Your own land](claims.md).
+
+## Moving from Flan
+
+While Flan is still installed, run `/charter importflan` once. Every Flan claim becomes a Charter claim, and then you can remove Flan.
 
 ---
 
-**Need help or have an idea?** Join the [Discord](https://discord.com/invite/tg8KJkvxUn). **Like the mods?** You can support development on [PayPal](https://paypal.me/KameronBENNETT672).
+**Need help?** Ask on the [Discord](https://discord.com/invite/tg8KJkvxUn). If the mods help your server, you can [chip in on PayPal](https://paypal.me/KameronBENNETT672).
 
-[Wiki home](../README.md) · [Shopfront](../shopfront/README.md) · [Townhall](../townhall/README.md) · [Charter](../charter/README.md)
+More guides: [Shopfront](../shopfront/README.md), [Townhall](../townhall/README.md) and [Charter](../charter/README.md), or go back to [the front page](../README.md).

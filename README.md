@@ -1,8 +1,6 @@
 # Voidpulsar Mod Wiki
 
-Guides for **Shopfront**, **Townhall** and **Charter**, three NeoForge 1.21.1 mods for running a Minecraft server with a real economy, towns and nations.
-
-This repo is also the website: `index.html` is the site (the guides, a command finder, a config editor and a screenshot gallery), styled in the voidpulse brand from the stream overlays, and it reads these Markdown pages. It's plain HTML, CSS and JavaScript with no build step, so Vercel can serve it as it is.
+The guides for my three NeoForge 1.21.1 mods, **Shopfront**, **Townhall** and **Charter**. You can read them here on GitHub, but they're nicer at **[voidpulsar-wiki.vercel.app](https://voidpulsar-wiki.vercel.app)**, which also has a command finder, a config editor and a screenshot gallery.
 
 [![Join the Discord](https://img.shields.io/badge/Discord-Join%20the%20server-5865F2?logo=discord&logoColor=white)](https://discord.com/invite/tg8KJkvxUn)
 [![Donate with PayPal](https://img.shields.io/badge/PayPal-Support%20development-00457C?logo=paypal&logoColor=white)](https://paypal.me/KameronBENNETT672)
@@ -10,54 +8,58 @@ This repo is also the website: `index.html` is the site (the guides, a command f
 ## The mods
 
 ### [Shopfront](shopfront/README.md)
-[Watch the trailer](https://youtu.be/WCR0-hhxZLk)
 
 ![Shopfront](https://raw.githubusercontent.com/voidpulsaryt/Shopfront-images/main/header.png)
 
-An add-on for Lightman's Currency that turns it into a whole shopping town: furniture that really trades, a rentable Market dimension, staff, loyalty, billboards, buy orders, village markets, a server Shop Terminal and villager supply requests.
+An add-on for Lightman's Currency where shops are things you build: counters, shelves and stalls that really trade. Players rent plots in a Market dimension, hire staff and advertise, and villages get market halls with merchants. [Watch the trailer](https://youtu.be/WCR0-hhxZLk).
 
 ### [Townhall](townhall/README.md)
-[Watch the trailer](https://youtu.be/6ERnXGMHoFU)
 
 ![Townhall](https://raw.githubusercontent.com/voidpulsaryt/Townhall-images/main/header.png)
 
-Server voting with a built-in Votifier listener, crates with a spinning reward screen, and 80+ everyday server commands (homes, warps, `/tpa`, kits, moderation), all with proper screens and LuckPerms support.
+Voting with a built-in Votifier listener, crates with a spinning reel, and over 80 everyday commands like homes, warps, `/tpa`, kits and moderation, all with proper screens and LuckPerms nodes. [Watch the trailer](https://youtu.be/6ERnXGMHoFU).
 
 ### [Charter](charter/README.md)
-[Watch the trailer](https://youtu.be/pphCfeWQfTs)
 
 ![Charter](https://voidpulsar-wiki.vercel.app/images/curseforge/charter/banner-hero.png)
 
-Towny-style towns and nations with plots, ranks, outposts and wars, personal claims for everyone else (it replaces Flan), and a postal service with a postman, letters, parcels and courier contracts. Shows on Xaero's maps and JourneyMap.
+Towny-style towns and nations, claims for players who don't want a town (so you can drop Flan), and a post office with a postman who brings your mail. Towns show on Xaero's maps and JourneyMap. [Watch the trailer](https://youtu.be/pphCfeWQfTs).
 
 ## Using them together
 
-Each mod works on its own. Together they connect:
+Each one works alone. With Lightman's Currency installed, all three share the same bank accounts, so money from votes, crates, shops and town taxes ends up in one place. Townhall's votes and crates can pay a Shopfront plot's rent or promote a shop. Charter keeps Shopfront's shops open to visitors inside towns, leaves the Market dimension alone, and stops Townhall homes being set on land you're not allowed into.
 
-- Townhall's votes and crates can give **Shopfront free Market rent** and **shop promotions**.
-- Both use **Lightman's Currency** bank accounts, so money from votes, crates, shops, the Shop Terminal and villager requests all ends up in one place.
-- All three use **Lightman's Currency**, and Charter's towns keep Shopfront's shops usable by visitors and stay out of the Market.
-- Charter keeps Townhall's nicknames and crates working in towns, and stops homes being set in land that keeps you out.
-- Shopfront and Townhall support **Flan** claims; Charter replaces Flan and can import its claims.
+Shopfront and Townhall support Flan. Charter replaces it, and can import your Flan claims.
 
-## Support
+## Help and support
 
-- **Discord:** questions, bug reports and ideas: [https://discord.com/invite/tg8KJkvxUn](https://discord.com/invite/tg8KJkvxUn)
-- **Donations:** if the mods help your server, you can support development at [paypal.me/KameronBENNETT672](https://paypal.me/KameronBENNETT672). Thank you!
+Questions, bug reports and ideas go on the [Discord](https://discord.com/invite/tg8KJkvxUn). If the mods help your server and you'd like to say thanks, there's [PayPal](https://paypal.me/KameronBENNETT672).
 
----
+## How the site is put together
 
-**Need help or have an idea?** Join the [Discord](https://discord.com/invite/tg8KJkvxUn). **Like the mods?** You can support development on [PayPal](https://paypal.me/KameronBENNETT672).
-
-[Wiki home](README.md) · [Shopfront](shopfront/README.md) · [Townhall](townhall/README.md)
-
-## Building the site
-
-Every address (like `/townhall/crates`) is a real HTML page, so search engines and Discord link previews can read it. After editing a guide, `scripts/template.html` or `assets/site-data.js`, rebuild the pages and commit the result:
+It's plain HTML, CSS and JavaScript, served by Vercel straight from this repo. There's no framework.
 
 ```
-node scripts/prerender.mjs
+charter/, shopfront/, townhall/   the guides, as Markdown, plus the HTML pages built from them
+assets/css/site.css               all the styling
+assets/js/data.js                 guide page lists, every command, the screenshots, links and versions
+assets/js/guide.js                turns a guide's Markdown into a page (shared by the browser and the build)
+assets/js/app.js                  page switching, search, the command finder and the gallery
+assets/js/config-editor.js        the /config page
+assets/data/                      configs.json for the editor, search.json (built)
+images/                           screenshots; images/curseforge/ is used by the CurseForge pages, so don't move it
+tools/page.html                   the page every address starts from
+tools/build.mjs                   builds the HTML pages, search index and sitemap
+tools/config-schema.py            makes configs.json from the mods' .toml files
+tools/og-images.py                draws the link-preview images and icons
 ```
 
-That also writes `sitemap.xml`, `robots.txt` and the search index. The site's address is set in `assets/site-data.js` (`SITE.url`); change it there if the Vercel project or domain changes, then rebuild.
+After changing a guide, `tools/page.html` or `assets/js/data.js`, rebuild and commit the result:
 
+```
+node tools/build.mjs
+```
+
+Every address, like `/townhall/crates`, gets a real HTML file, so search engines and Discord previews can read it without running any JavaScript. The site's address is `SITE.url` in `assets/js/data.js`.
+
+The Discord and PayPal icons come from [Simple Icons](https://simpleicons.org) (CC0). The logos belong to Discord and PayPal.

@@ -1,5 +1,5 @@
-/* Config editor: edit the mods' config files with forms, see the file change as you go, then copy or download it.
-   The settings, descriptions, defaults and ranges come from assets/data/configs.json, made from the files the mods write. */
+// The /config page. Settings, defaults and ranges come from assets/data/configs.json,
+// which tools/config-schema.py makes from the files the mods write on first start.
 (() => {
   "use strict";
   const $ = (s, el = document) => el.querySelector(s);
@@ -8,8 +8,8 @@
 
   const FILES = ["townhall-common", "lcshopfront-server", "lcshopfront-commerce", "lcshopfront-common", "charter-common"];
   const APPLY = { "townhall-common": "/townhall applyedits", "lcshopfront-server": "/shopfront applyedits", "lcshopfront-commerce": "/shopfront applyedits", "lcshopfront-common": "/shopfront applyedits", "charter-common": "/charter applyedits" };
-  const CHAT_LIMIT = 256;   // the longest command a player can type in chat
-  let live = null;          // the server's settings, when opened from /townhall editor or /shopfront editor: { file, mod, version, values }
+  const CHAT_LIMIT = 256; // Minecraft cuts chat off here
+  let live = null; // { file, mod, version, values } when opened from /<mod> editor in game
   const CHOICE_LABEL = { EVERYONE: "Everyone", OP: "Ops", DISABLED: "Off" };
   let DATA = null, file = "townhall-common", values = {}, query = "", changedOnly = false;
 
@@ -24,7 +24,6 @@
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const val = (s, k) => (id(s, k) in values ? values[id(s, k)] : k.default);
   const isChanged = (s, k) => !same(val(s, k), k.default);
-  /** What the server has now: its settings when opened live, otherwise the defaults. */
   const serverValue = (s, k) => (live && live.file === file && id(s, k) in live.values ? live.values[id(s, k)] : k.default);
   function fmtNum(k, v) {
     if (k.type === "float") { const t = String(+v); return t.includes(".") || t.includes("e") ? t : t + ".0"; }
@@ -38,7 +37,6 @@
   }
   const showDefault = (k) => (k.type === "bool" ? (k.default ? "On" : "Off") : k.type === "list" ? (k.default.length ? k.default.length + " entries" : "empty") : k.type === "choice" ? CHOICE_LABEL[k.default] || k.default : k.type === "string" && !k.default ? "empty" : fmt(k, k.default));
 
-  // ------------------------------------------------------------------ the file, as the mod writes it
   function toml(withMarks) {
     const out = [];
     for (const s of DATA[file].sections) {
@@ -68,7 +66,7 @@
     }).join("\n");
   }
 
-  // ------------------------------------------------------------------ codes, the same format the mods read: JSON, deflated, base64url
+  // Same format LiveConfig.java reads: JSON, raw deflate, base64url.
   async function encode(obj) {
     const stream = new Blob([JSON.stringify(obj)]).stream().pipeThrough(new CompressionStream("deflate-raw"));
     const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
@@ -83,14 +81,13 @@
     return JSON.parse(await new Response(stream).text());
   }
 
-  /** The settings that differ from what the server has now, ready to send. */
   function edits() {
     const out = {};
     for (const s of DATA[file].sections) for (const k of s.keys) if (!same(val(s, k), serverValue(s, k))) out[id(s, k)] = val(s, k);
     return out;
   }
 
-  /** One command if it fits in chat; otherwise several, each with some of the settings, plus one long one for the console. */
+  // Split across several commands if one won't fit in chat. The console has no limit.
   async function commands(e) {
     const keys = Object.keys(e), cmd = APPLY[file];
     const one = `${cmd} ${await encode({ f: file, c: e })}`;
@@ -122,7 +119,7 @@
     let out;
     try { out = await commands(e); }
     catch { box.innerHTML = `<p>This browser can't make apply commands. Download the file instead, then run <code>${APPLY[file].split(" ")[0]} reload</code>.</p>`; return; }
-    if (turn !== applyTurn) return;   // settings changed again while this was working
+    if (turn !== applyTurn) return; // a newer change already started
     const line = (cmd, i) => `<div class="apply-line"><code>${esc(cmd)}</code><button class="btn small" data-copy="${esc(cmd)}">${i == null ? "Copy" : `Copy ${i + 1}`}</button></div>`;
     box.innerHTML = `<p>${n} ${n === 1 ? "setting differs" : "settings differ"} from what ${where}. ${out.chat.length === 1 ? "Run this in game or in the server console:" : `Run these ${out.chat.length} commands in game, in order (chat only takes ${CHAT_LIMIT} characters):`}</p>`
       + out.chat.map((c2, i) => line(c2, out.chat.length > 1 ? i : null)).join("")
@@ -130,7 +127,7 @@
       + `<p class="apply-note">Most settings take effect at once. The command says if any need a restart.</p>`;
   }
 
-  // ------------------------------------------------------------------ opened from the game: /config?live=<the server's settings>
+  // /config?live=... comes from the in-game editor command.
   async function loadLive() {
     const raw = new URLSearchParams(location.search).get("live");
     if (raw) {
@@ -161,7 +158,7 @@
     });
   }
 
-  // ------------------------------------------------------------------ checks: settings that fight each other
+  // Combinations that won't work, shown above the file.
   function checks() {
     const v = (path) => { for (const s of DATA[file].sections) for (const k of s.keys) if (id(s, k) === path) return val(s, k); };
     const out = [];
@@ -182,7 +179,6 @@
     return out;
   }
 
-  // ------------------------------------------------------------------ controls
   function control(s, k) {
     const v = val(s, k), name = id(s, k), lab = `aria-labelledby="l-${esc(name)}"`;
     if (k.type === "bool") return `<button class="mc-toggle" role="switch" aria-checked="${v}" data-k="${esc(name)}" ${lab}><span>${v ? "On" : "Off"}</span></button>`;
@@ -252,7 +248,7 @@
     renderApply();
   }
   function refreshRow(name) {
-    // keep focus where it is: update only the bits of the row that show state
+    // Don't re-render the row, or whatever has focus loses it.
     const [s, k] = find(name);
     const ch = isChanged(s, k);
     $$(`[data-k="${CSS.escape(name)}"]`).forEach((el) => {
@@ -274,7 +270,6 @@
     if (same(v, k.default)) delete values[name]; else values[name] = v;
   }
 
-  // ------------------------------------------------------------------ reading a file someone already has
   function importToml(text) {
     let sec = "", n = 0;
     const unknown = [];
@@ -305,7 +300,6 @@
     $("#cfg-note").textContent = msg;
   }
 
-  // ------------------------------------------------------------------ events
   function bind() {
     $("#cfg-files").addEventListener("click", (e) => {
       const b = e.target.closest("button[data-f]");
@@ -414,12 +408,11 @@
     $("#cfg-paste-go").addEventListener("click", () => { importToml($("#cfg-pastebox textarea").value); $("#cfg-pastebox").hidden = true; $("#cfg-pastebox textarea").value = ""; });
   }
 
-  // shared with scripts/prerender.mjs, which builds the same tabs into the page so nothing moves when this loads
+  // tools/build.mjs puts these into the page too, so nothing jumps when the script loads.
   function fileTab(f, d) { return `<button role="tab" data-f="${f}" aria-selected="${f === "townhall-common"}"><img src="/assets/tex/${d.mod.toLowerCase()}/logo.png" alt="" width="22" height="22"><span>${d.file.split("/").pop()}</span></button>`; }
   function whereText(d) { return `<b>${esc(d.mod)}</b>: put this file at <code>${esc(d.file)}</code>. ${esc(d.about)}`; }
   window.vpConfigParts = { FILES, fileTab, whereText };
 
-  // a shared link: /config?share=<the changed settings>
   function loadShared() {
     const raw = new URLSearchParams(location.search).get("share");
     if (!raw) return;

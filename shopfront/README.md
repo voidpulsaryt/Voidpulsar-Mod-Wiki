@@ -4,28 +4,28 @@
 
 <a href="https://youtu.be/WCR0-hhxZLk" class="trailer" data-yt="WCR0-hhxZLk" aria-label="Play the Shopfront trailer"><img src="/images/trailers/shopfront.webp" alt="The Shopfront trailer" width="1280" height="720"></a>
 
-**Shopfront** is an add-on for [Lightman's Currency](https://www.curseforge.com/minecraft/mc-mods/lightmans-currency) (LC). It turns LC into a living marketplace: shop furniture that works as real LC traders, a rentable **Market** dimension, staff and salaries, loyalty discounts, billboards, buy orders, and village commerce.
+Shopfront is an add-on for [Lightman's Currency](https://www.curseforge.com/minecraft/mc-mods/lightmans-currency). In plain LC, a shop is a trader block with a menu. In Shopfront, it's a counter, a shelf or a market stall you build yourself, and each one is a real LC trader underneath. Players can rent a plot in the **Market**, a dimension made of shop streets, then hire staff to run it, reward loyal customers and put up billboards. Villages get market halls with merchants who trade for coins.
 
-It's built on LC's own traders, menus, wallets and bank accounts, so everything works the way LC players expect.
+It uses LC's own wallets, bank accounts and trader menus throughout, so nothing works differently from what LC players already know.
 
-## Pages
+**[Download Shopfront on CurseForge](https://www.curseforge.com/minecraft/mc-mods/shopfront)**
 
-- [Getting started](getting-started.md): requirements, installing, first steps
-- [Shop furniture](furniture.md): counters, shelves, stalls and turning them into traders
-- [The Market](the-market.md): renting plots, merging shops, districts, the Plot Office and Directory
-- [Running a shop](running-a-shop.md): the Dashboard, staff, salaries, loyalty, stock alerts, deliveries, reviews
-- [Advertising](advertising.md): billboards, sandwich boards and promoted shops
-- [Trading between players](trading.md): the Wanted board (buy orders) and price checks
-- [Village commerce](village-commerce.md): village markets, the Shop Terminal, item values and villager supply requests
-- [Commands](commands.md)
-- [Configuration](configuration.md)
-- [Data packs](data-packs.md): merchants, item values and villager requests
-- [Server admin](admin.md): events, resetting the Market, protection
-- [Questions and answers](faq.md)
-- [Changelog](changelog.md): what changed in each version
+## Where to start
+
+If you're setting up a server, read [Getting started](getting-started.md) first, then [Configuration](configuration.md). If you're a player who wants a shop, [Shop furniture](furniture.md) and [The Market](the-market.md) cover everything up to your first sale.
+
+The rest of the guide:
+
+- [Running a shop](running-a-shop.md), for the Dashboard, staff, salaries, loyalty and deliveries
+- [Advertising](advertising.md), for billboards, sandwich boards and promotions
+- [Trading between players](trading.md), for the Wanted board and price checks
+- [Village commerce](village-commerce.md), for village markets, the Shop Terminal and supply requests
+- [Data packs](data-packs.md), to change merchants, item values and villager requests
+- [Server admin](admin.md), for events, resetting the Market and protection
+- [Commands](commands.md), [Questions and answers](faq.md) and the [Changelog](changelog.md)
 
 ---
 
-**Need help or have an idea?** Join the [Discord](https://discord.com/invite/tg8KJkvxUn). **Like the mods?** You can support development on [PayPal](https://paypal.me/KameronBENNETT672).
+**Need help?** Ask on the [Discord](https://discord.com/invite/tg8KJkvxUn). If the mods help your server, you can [chip in on PayPal](https://paypal.me/KameronBENNETT672).
 
-[Wiki home](../README.md) · [Shopfront](../shopfront/README.md) · [Townhall](../townhall/README.md)
+More guides: [Shopfront](../shopfront/README.md), [Townhall](../townhall/README.md) and [Charter](../charter/README.md), or go back to [the front page](../README.md).

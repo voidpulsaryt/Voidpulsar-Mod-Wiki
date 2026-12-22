@@ -1,21 +1,21 @@
-# Draws the share images (assets/og/*.png), apple-touch-icon.png and favicon.png in the voidpulse style.
-# Usage: python3 scripts/make_og.py   (needs Playwright with Chromium)
+# python3 tools/og-images.py
+# Draws the link-preview images in assets/og/, plus apple-touch-icon.png and favicon.png. Needs Playwright.
 from playwright.sync_api import sync_playwright
 import os
 W=os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 cards={
- "home":("Shopfront and Townhall","Minecraft mods by voidpulse","images/shopfront/market-town.webp","#b56cff"),
+ "home":("Shopfront, Townhall and Charter","Minecraft server mods by voidpulse","images/shopfront/market-town.webp","#b56cff"),
  "shopfront":("Shopfront","Shops, a Market and market towns for Lightman's Currency","images/shopfront/market-town-stone.webp","#ffc21a"),
  "townhall":("Townhall","Votes, crates and server commands for NeoForge","images/townhall/00-six-crate-models.webp","#5fd6c5"),
+ "charter":("Charter","Towns, nations, claims and mail for NeoForge","images/charter/walking-into-a-town.webp","#ff8f7a"),
 }
 css=f"""@font-face{{font-family:U;src:url(file://{W}/assets/fonts/unbounded-latin-800-normal.woff2)}}
+@font-face{{font-family:A;src:url(file://{W}/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2)}}
 @font-face{{font-family:J;src:url(file://{W}/assets/fonts/jetbrains-mono-latin-600-normal.woff2)}}
 body{{margin:0;width:1200px;height:630px;background:#07060d;color:#f4f2ff;display:grid;grid-template-columns:520px 1fr;align-items:center;overflow:hidden}}
 .l{{padding:0 0 0 64px}} .by{{display:flex;align-items:center;gap:14px;font:600 22px J;color:#e2c2ff;margin-bottom:26px}} .by img{{width:52px}}
-h1{{font:800 64px/1.03 U;margin:0 0 22px;letter-spacing:-1px}} p{{font:600 22px/1.45 J;color:#c9c6da;margin:0;max-width:430px}}
+h1{{font:800 58px/1.03 U;margin:0 0 22px;letter-spacing:-1px}} p{{font:22px/1.45 A;color:#c9c6da;margin:0;max-width:430px}}
 .r{{position:relative;margin-right:56px}} .r img{{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}}
-.r:before,.r:after{{content:"";position:absolute;width:34px;height:34px;border:0 solid var(--a)}}
-.r:before{{left:-14px;top:-14px;border-left-width:3px;border-top-width:3px}} .r:after{{right:-14px;bottom:-14px;border-right-width:3px;border-bottom-width:3px}}
 .bar{{position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--a)}}"""
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page(viewport={"width":1200,"height":630})
