@@ -2,6 +2,8 @@
 
 ![Townhall](https://raw.githubusercontent.com/voidpulsaryt/Townhall-images/main/header.png)
 
+<a href="https://youtu.be/6ERnXGMHoFU" class="trailer" data-yt="6ERnXGMHoFU" aria-label="Play the Townhall trailer"><img src="/images/trailers/townhall.webp" alt="The Townhall trailer" width="1280" height="720"></a>
+
 **Townhall** brings everything a server needs to grow into one NeoForge mod:
 
 - **Voting** with a built-in Votifier listener, so there's no plugin or proxy;

@@ -10,16 +10,22 @@ This repo is also the website: `index.html` is the site (the guides, a command f
 ## The mods
 
 ### [Shopfront](shopfront/README.md)
+[Watch the trailer](https://youtu.be/WCR0-hhxZLk)
+
 ![Shopfront](https://raw.githubusercontent.com/voidpulsaryt/Shopfront-images/main/header.png)
 
 An add-on for Lightman's Currency that turns it into a whole shopping town: furniture that really trades, a rentable Market dimension, staff, loyalty, billboards, buy orders, village markets, a server Shop Terminal and villager supply requests.
 
 ### [Townhall](townhall/README.md)
+[Watch the trailer](https://youtu.be/6ERnXGMHoFU)
+
 ![Townhall](https://raw.githubusercontent.com/voidpulsaryt/Townhall-images/main/header.png)
 
 Server voting with a built-in Votifier listener, crates with a spinning reward screen, and 80+ everyday server commands (homes, warps, `/tpa`, kits, moderation), all with proper screens and LuckPerms support.
 
 ### [Charter](charter/README.md)
+[Watch the trailer](https://youtu.be/pphCfeWQfTs)
+
 ![Charter](https://voidpulsar-wiki.vercel.app/images/curseforge/charter/banner-hero.png)
 
 Towny-style towns and nations with plots, ranks, outposts and wars, personal claims for everyone else (it replaces Flan), and a postal service with a postman, letters, parcels and courier contracts. Shows on Xaero's maps and JourneyMap.

@@ -461,3 +461,9 @@ code { font-family: var(--ui); font-size: .88em; }
   .paper pre { background: #f4f4f4; color: #000; border: 1px solid #999; white-space: pre-wrap; }
   .paper img { max-height: 45vh; width: auto; }
 }
+
+/* trailers: a picture until clicked, then the YouTube player in its place */
+.paper .trailer { display: block; aspect-ratio: 16 / 9; width: 100%; margin: 20px 0; border: 1px solid var(--line); border-radius: 2px; background: var(--panel); }
+.paper a.trailer img { margin: 0; border: 0; width: 100%; max-height: none; }
+.paper a.trailer:hover { border-color: var(--pulse); }
+.paper a.trailer:focus-visible { outline: 2px solid var(--halo); outline-offset: 3px; }

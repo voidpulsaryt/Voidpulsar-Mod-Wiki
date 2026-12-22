@@ -142,6 +142,18 @@
     if (!replace) $("#main").focus({ preventScroll: true });
   }
   document.addEventListener("click", (e) => {
+    const t = e.target.closest("a.trailer[data-yt]");
+    if (t && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+      e.preventDefault();
+      const f = document.createElement("iframe");
+      f.className = "trailer";
+      f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(t.dataset.yt)}?autoplay=1&rel=0`;
+      f.title = t.getAttribute("aria-label").replace("Play the ", "");
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      t.replaceWith(f);
+      return;
+    }
     const a = e.target.closest("a[href]");
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute("download")) return;
     const url = new URL(a.href, location.href);

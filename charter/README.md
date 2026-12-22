@@ -4,7 +4,7 @@ Charter brings Towny-style towns and nations to modded Minecraft, gives every pl
 
 **[Download Charter on CurseForge](https://www.curseforge.com/minecraft/mc-mods/charter-towns-nations-claims-mail)**
 
-![The postman walking up a village path to a blue post box](/images/charter/postman-on-the-way.webp)
+<a href="https://youtu.be/pphCfeWQfTs" class="trailer" data-yt="pphCfeWQfTs" aria-label="Play the Charter trailer"><img src="/images/trailers/charter.webp" alt="The Charter trailer" width="1280" height="720"></a>
 
 - **[Getting started](getting-started.md):** install it and found your first town.
 - **[Towns](towns.md):** land, money, ranks, levels and outposts.

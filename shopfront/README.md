@@ -2,6 +2,8 @@
 
 ![Shopfront](https://raw.githubusercontent.com/voidpulsaryt/Shopfront-images/main/header.png)
 
+<a href="https://youtu.be/WCR0-hhxZLk" class="trailer" data-yt="WCR0-hhxZLk" aria-label="Play the Shopfront trailer"><img src="/images/trailers/shopfront.webp" alt="The Shopfront trailer" width="1280" height="720"></a>
+
 **Shopfront** is an add-on for [Lightman's Currency](https://www.curseforge.com/minecraft/mc-mods/lightmans-currency) (LC). It turns LC into a living marketplace: shop furniture that works as real LC traders, a rentable **Market** dimension, staff and salaries, loyalty discounts, billboards, buy orders, and village commerce.
 
 It's built on LC's own traders, menus, wallets and bank accounts, so everything works the way LC players expect.
