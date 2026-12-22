@@ -1,6 +1,8 @@
 # Changelog
 
-## 1.0.0
+## Charter 1.0.0
+
+Released 22 December 2026.
 
 The first release.
 

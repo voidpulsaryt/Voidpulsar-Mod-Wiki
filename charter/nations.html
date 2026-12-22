@@ -22,6 +22,7 @@
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="alternate" type="application/rss+xml" title="voidpulse mod updates" href="/updates.xml">
 <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
@@ -51,6 +52,7 @@
       <a href="/commands">Commands</a>
       <a href="/config">Config<span class="lg"> editor</span></a>
       <a href="/screens">Screenshots</a>
+      <a href="/updates">Updates</a>
     </nav>
     <div class="cta">
       <a class="btn discord" href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-discord"/></svg>Discord</a>
@@ -70,6 +72,12 @@
       </div>
       <svg class="pulse" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 H430 L452 50 L470 14 L494 72 L514 30 L530 50 H780 L792 50 L804 38 L816 60 L826 50 H1200" pathLength="1"/></svg>
     </div>
+
+    <section class="latest" aria-labelledby="latest-h">
+      <h2 id="latest-h">Latest releases</h2>
+      <ul class="news" id="news"><li data-mod="Shopfront"><a href="/shopfront/changelog#shopfront-1190-market-towns"><b>Shopfront 1.19.0</b> Market Towns</a><span><time datetime="2026-12-21">21 December 2026</time></span></li><li data-mod="Townhall"><a href="/townhall/changelog#townhall-130"><b>Townhall 1.3.0</b></a><span><time datetime="2026-12-21">21 December 2026</time></span></li><li data-mod="Charter"><a href="/charter/changelog#charter-100"><b>Charter 1.0.0</b></a><span><time datetime="2026-12-22">22 December 2026</time></span></li></ul>
+      <a class="all" href="/updates">Every update</a>
+    </section>
 
     <div class="mods">
       <article class="mod" style="--m: var(--shop)">
@@ -199,6 +207,22 @@
     <button class="btn" id="cfg-download2">Download</button>
   </div>
 
+  <section id="view-updates" class="view" hidden>
+    <div class="page-head">
+      <h1>Updates</h1>
+      <p>Every release of the three mods, newest first. Follow the <a href="/updates.xml">RSS feed</a> to hear about new ones, or point a Discord feed bot at it. Older releases from before I kept dates are at the bottom.</p>
+    </div>
+    <div class="rel-filter">
+      <div class="seg" role="radiogroup" aria-label="Mod">
+        <button role="radio" aria-checked="true" data-rel="all">All</button>
+        <button role="radio" aria-checked="false" data-rel="Shopfront">Shopfront</button>
+        <button role="radio" aria-checked="false" data-rel="Townhall">Townhall</button>
+        <button role="radio" aria-checked="false" data-rel="Charter">Charter</button>
+      </div>
+    </div>
+    <div class="releases" id="releases"></div>
+  </section>
+
   <section id="view-screens" class="view" hidden>
     <div class="page-head">
       <h1>Screenshots</h1>
@@ -251,7 +275,7 @@
     <div class="docs">
       <nav class="side" id="side" aria-label="Guide pages"><h2><a href="/charter">Charter</a></h2>
 <button class="side-toggle" type="button" aria-expanded="false" aria-controls="side-list"><span>Pages in this guide</span><b>Nations</b></button>
-<div class="side-list" id="side-list"><ul><li><a href="/charter">Overview</a></li><li><a href="/charter/getting-started">Getting started</a></li><li><a href="/charter/towns">Towns</a></li><li><a href="/charter/nations" aria-current="page">Nations</a></li><li><a href="/charter/plots">Plots</a></li><li><a href="/charter/rules">Rules and protection</a></li><li><a href="/charter/claims">Your own land</a></li><li><a href="/charter/mail">Mail and couriers</a></li><li><a href="/charter/mods">Maps and other mods</a></li><li><a href="/charter/commands">Commands</a></li><li><a href="/charter/configuration">Configuration</a></li><li><a href="/charter/faq">Questions and answers</a></li><li><a href="/charter/changelog">Changelog</a></li></ul><p class="other">The <a href="/shopfront">Shopfront</a> and <a href="/townhall">Townhall</a> guides are here too, and so is <a href="/commands">every command</a>.</p></div></nav>
+<div class="side-list" id="side-list"><ul><li><a href="/charter">Overview</a></li><li><a href="/charter/getting-started">Getting started</a></li><li><a href="/charter/towns">Towns</a></li><li><a href="/charter/nations" aria-current="page">Nations</a></li><li><a href="/charter/plots">Plots</a></li><li><a href="/charter/rules">Rules and protection</a></li><li><a href="/charter/claims">Your own land</a></li><li><a href="/charter/mail">Mail and couriers</a></li><li><a href="/charter/mods">Maps and other mods</a></li><li><a href="/charter/commands">Commands</a></li><li><a href="/charter/configuration">Configuration</a></li><li><a href="/charter/costs">Cost calculator</a></li><li><a href="/charter/faq">Questions and answers</a></li><li><a href="/charter/changelog">Changelog</a></li></ul><p class="other">The <a href="/shopfront">Shopfront</a> and <a href="/townhall">Townhall</a> guides are here too, and so is <a href="/commands">every command</a>.</p></div></nav>
       <article class="paper" id="paper" data-route="charter/nations"><h1 id="nations">Nations</h1>
 <p>A nation is a group of towns under a capital. Its leader is the mayor of the capital.</p>
 <ul>
@@ -313,7 +337,7 @@
 </tr>
 </tbody></table></div>
 <p><code>/nation list</code>, <code>/nation info [nation]</code> and <code>/nation top residents|towns|land</code> show the nations on the server.</p>
-<nav class="pager" aria-label="More pages in this guide"><a class="prev" href="/charter/towns"><small>Previous</small>Towns</a><a class="next" href="/charter/plots"><small>Next</small>Plots</a></nav><p class="page-meta">Updated <time datetime="2026-12-22">December 22, 2026</time>. Spotted a mistake? <a href="https://github.com/voidpulsaryt/Voidpulsar-Mod-Wiki/edit/main/charter/nations.md" target="_blank" rel="noopener">Edit this page on GitHub</a> or tell me on <a href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener">Discord</a>.</p></article>
+<nav class="pager" aria-label="More pages in this guide"><a class="prev" href="/charter/towns"><small>Previous</small>Towns</a><a class="next" href="/charter/plots"><small>Next</small>Plots</a></nav><p class="page-meta">Written for Charter 1.0.0. Updated <time datetime="2026-12-22">22 December 2026</time>. Spotted a mistake? <a href="https://github.com/voidpulsaryt/Voidpulsar-Mod-Wiki/edit/main/charter/nations.md" target="_blank" rel="noopener">Edit this page on GitHub</a> or tell me on <a href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener">Discord</a>.</p></article>
     </div>
   </section>
 </main>
@@ -330,6 +354,7 @@
     <a href="https://www.curseforge.com/minecraft/mc-mods/shopfront" target="_blank" rel="noopener">Shopfront on CurseForge</a>
     <a href="https://www.curseforge.com/minecraft/mc-mods/townhall" target="_blank" rel="noopener">Townhall on CurseForge</a>
     <a href="https://www.curseforge.com/minecraft/mc-mods/charter-towns-nations-claims-mail" target="_blank" rel="noopener">Charter on CurseForge</a>
+    <a href="/updates.xml">Updates as RSS</a>
     <a href="https://github.com/voidpulsaryt/Voidpulsar-Mod-Wiki" target="_blank" rel="noopener">This site on GitHub</a>
   </nav>
   <p class="fine">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
@@ -341,6 +366,7 @@
 <script src="/assets/js/data.js"></script>
 <script src="/assets/js/guide.js"></script>
 <script src="/assets/js/config-editor.js"></script>
+<script src="/assets/js/calculator.js"></script>
 <script src="/assets/js/app.js"></script>
 </body>
 </html>

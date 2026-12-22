@@ -22,6 +22,7 @@
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="alternate" type="application/rss+xml" title="voidpulse mod updates" href="/updates.xml">
 <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
@@ -51,6 +52,7 @@
       <a href="/commands">Commands</a>
       <a href="/config">Config<span class="lg"> editor</span></a>
       <a href="/screens">Screenshots</a>
+      <a href="/updates">Updates</a>
     </nav>
     <div class="cta">
       <a class="btn discord" href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-discord"/></svg>Discord</a>
@@ -70,6 +72,12 @@
       </div>
       <svg class="pulse" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 H430 L452 50 L470 14 L494 72 L514 30 L530 50 H780 L792 50 L804 38 L816 60 L826 50 H1200" pathLength="1"/></svg>
     </div>
+
+    <section class="latest" aria-labelledby="latest-h">
+      <h2 id="latest-h">Latest releases</h2>
+      <ul class="news" id="news"><li data-mod="Shopfront"><a href="/shopfront/changelog#shopfront-1190-market-towns"><b>Shopfront 1.19.0</b> Market Towns</a><span><time datetime="2026-12-21">21 December 2026</time></span></li><li data-mod="Townhall"><a href="/townhall/changelog#townhall-130"><b>Townhall 1.3.0</b></a><span><time datetime="2026-12-21">21 December 2026</time></span></li><li data-mod="Charter"><a href="/charter/changelog#charter-100"><b>Charter 1.0.0</b></a><span><time datetime="2026-12-22">22 December 2026</time></span></li></ul>
+      <a class="all" href="/updates">Every update</a>
+    </section>
 
     <div class="mods">
       <article class="mod" style="--m: var(--shop)">
@@ -199,6 +207,22 @@
     <button class="btn" id="cfg-download2">Download</button>
   </div>
 
+  <section id="view-updates" class="view" hidden>
+    <div class="page-head">
+      <h1>Updates</h1>
+      <p>Every release of the three mods, newest first. Follow the <a href="/updates.xml">RSS feed</a> to hear about new ones, or point a Discord feed bot at it. Older releases from before I kept dates are at the bottom.</p>
+    </div>
+    <div class="rel-filter">
+      <div class="seg" role="radiogroup" aria-label="Mod">
+        <button role="radio" aria-checked="true" data-rel="all">All</button>
+        <button role="radio" aria-checked="false" data-rel="Shopfront">Shopfront</button>
+        <button role="radio" aria-checked="false" data-rel="Townhall">Townhall</button>
+        <button role="radio" aria-checked="false" data-rel="Charter">Charter</button>
+      </div>
+    </div>
+    <div class="releases" id="releases"></div>
+  </section>
+
   <section id="view-screens" class="view" hidden>
     <div class="page-head">
       <h1>Screenshots</h1>
@@ -286,7 +310,7 @@
 <p>Yes. Run <code>/shopfront editor</code>, change settings in the <a href="/config">config editor</a> that opens, then run the <code>/shopfront applyedits</code> command it gives you. If you edited the config file by hand instead, run <code>/shopfront reload</code>. See <a href="/shopfront/configuration#changing-settings-without-a-restart">Configuration</a>.</p>
 <h2 id="can-players-sit-on-benches">Can players sit on benches? <a class="hlink" href="#can-players-sit-on-benches" aria-label="Link to this section">#</a></h2>
 <p>Yes, since 1.19.0. Right-click a Market Bench with an empty hand to sit, and sneak to stand up.</p>
-<nav class="pager" aria-label="More pages in this guide"><a class="prev" href="/shopfront/mod-support"><small>Previous</small>Other mods</a><a class="next" href="/shopfront/changelog"><small>Next</small>Changelog</a></nav><p class="page-meta">Updated <time datetime="2026-12-21">December 21, 2026</time>. Spotted a mistake? <a href="https://github.com/voidpulsaryt/Voidpulsar-Mod-Wiki/edit/main/shopfront/faq.md" target="_blank" rel="noopener">Edit this page on GitHub</a> or tell me on <a href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener">Discord</a>.</p></article>
+<nav class="pager" aria-label="More pages in this guide"><a class="prev" href="/shopfront/mod-support"><small>Previous</small>Other mods</a><a class="next" href="/shopfront/changelog"><small>Next</small>Changelog</a></nav><p class="page-meta">Written for Shopfront 1.19.0. Updated <time datetime="2026-12-22">22 December 2026</time>. Spotted a mistake? <a href="https://github.com/voidpulsaryt/Voidpulsar-Mod-Wiki/edit/main/shopfront/faq.md" target="_blank" rel="noopener">Edit this page on GitHub</a> or tell me on <a href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener">Discord</a>.</p></article>
     </div>
   </section>
 </main>
@@ -303,6 +327,7 @@
     <a href="https://www.curseforge.com/minecraft/mc-mods/shopfront" target="_blank" rel="noopener">Shopfront on CurseForge</a>
     <a href="https://www.curseforge.com/minecraft/mc-mods/townhall" target="_blank" rel="noopener">Townhall on CurseForge</a>
     <a href="https://www.curseforge.com/minecraft/mc-mods/charter-towns-nations-claims-mail" target="_blank" rel="noopener">Charter on CurseForge</a>
+    <a href="/updates.xml">Updates as RSS</a>
     <a href="https://github.com/voidpulsaryt/Voidpulsar-Mod-Wiki" target="_blank" rel="noopener">This site on GitHub</a>
   </nav>
   <p class="fine">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
@@ -314,6 +339,7 @@
 <script src="/assets/js/data.js"></script>
 <script src="/assets/js/guide.js"></script>
 <script src="/assets/js/config-editor.js"></script>
+<script src="/assets/js/calculator.js"></script>
 <script src="/assets/js/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,21 @@
+{
+  "homepage": "https://www.curseforge.com/minecraft/mc-mods/shopfront",
+  "promos": {
+    "1.21.1-latest": "1.19.0",
+    "1.21.1-recommended": "1.19.0"
+  },
+  "1.21.1": {
+    "1.19.0": "Market Towns.",
+    "1.18.0": "Village Commerce.",
+    "1.17.0": "Shopfront 1.17.0",
+    "1.16.0": "Shopfront 1.16.0",
+    "1.15.0": "Shopfront 1.15.0",
+    "1.14.0": "Shopfront 1.14.0",
+    "1.13.0": "Shopfront 1.13.0",
+    "1.12.0": "Shopfront 1.12.0",
+    "1.11.0": "Shopfront 1.11.0",
+    "1.10.0": "Chunks that were already generated keep their old look. To get the new layout on an existing server, delete the Market dimension's region folder (world/dimensions/lcshopfront/market/region) while the server is stopped. Plot rentals are kept, but anything built in the Market is lost.",
+    "1.9.0": "Shopfront 1.9.0",
+    "1.8.0": "Worlds load as before. New data is stored in lcshopfront_loyalty, lcshopfront_deliveries and lcshopfront_events saved data; plot records gain staff names, salaries, stock threshold and festival sale. Existing employees keep their roles but have no names on record until re-hired (they show as an id). Placed stall frames and canopies pick up connections the next time a neighbour changes. Old ledger \"loyalty\" counts are not migrated; loyalty counting starts with 1.8 purchases. The old recipes that converted Shopfront furniture into LC's own shelf/display case now make Shopfront's native traders (the storage rack one still makes an LC shelf)."
+  }
+}

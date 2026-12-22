@@ -116,6 +116,58 @@ const pages = [];
 const search = [];
 const home = "/assets/og/home.png";
 
+/* Releases, read from the changelogs */
+
+const MOD_IDS = { shopfront: "lcshopfront", townhall: "townhall", charter: "charter" };
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+function readReleases(mod) {
+  const name = GUIDES[mod][0];
+  const sections = read(`${mod}/changelog.md`).split(/^## /m).slice(1);
+  return sections.map((sec) => {
+    const [head, ...rest] = sec.split("\n");
+    const body = rest.join("\n").replace(/\n---\n\n\*\*Need help[\s\S]*$/, "");
+    const m = head.match(/^(?:\w+ )?(\d+\.\d+\.\d+)(?::\s*(.+))?$/);
+    if (!m) throw new Error(`${mod}/changelog.md: can't read the heading "## ${head}"`);
+    const when = body.match(/^Released (\d{1,2}) (\w+) (\d{4})\.$/m);
+    let date = null;
+    if (when) {
+      const month = MONTHS.indexOf(when[2]);
+      if (month < 0) throw new Error(`${mod}/changelog.md: unknown month in "${when[0]}"`);
+      date = `${when[3]}-${String(month + 1).padStart(2, "0")}-${when[1].padStart(2, "0")}`;
+    }
+    const intro = body.split(/\n\s*\n/).map((b) => b.trim())
+      .find((b) => b && !/^(#|-|\*|\||Released |For Minecraft)/.test(b)) || "";
+    return {
+      mod, name, version: m[1], title: m[2] || "", date,
+      anchor: VP.slug(stripTags(marked.parseInline(head))),
+      intro: marked.parseInline(intro),
+      parts: [...body.matchAll(/^### (.+)$/gm)].map((h) => stripTags(marked.parseInline(h[1]))),
+    };
+  });
+}
+
+const releasesByMod = Object.fromEntries(Object.keys(GUIDES).map((mod) => [mod, readReleases(mod)]));
+const releases = Object.values(releasesByMod).flat().sort((a, b) =>
+  (b.date || "").localeCompare(a.date || "") || b.version.localeCompare(a.version, undefined, { numeric: true }));
+
+// The newest changelog entry is the current version, everywhere on the site.
+for (const [mod, list] of Object.entries(releasesByMod)) {
+  if (SITE.versions[mod] !== list[0].version) {
+    console.log(`${GUIDES[mod][0]}: version ${SITE.versions[mod]} -> ${list[0].version} (from the changelog)`);
+    SITE.versions[mod] = list[0].version;
+  }
+}
+const dataFile = read("assets/js/data.js");
+const versionsLine = `versions: ${JSON.stringify(SITE.versions).replace(/,/g, ", ").replace(/:/g, ": ")},`;
+writeFileSync(join(ROOT, "assets/js/data.js"), dataFile.replace(/versions: \{[^}]*\},/, versionsLine));
+
+pages.push({
+  path: "/updates", file: "updates.html", view: "updates", image: home, title: "Updates: voidpulse",
+  description: `Every release of Shopfront, Townhall and Charter, newest first. The latest are Shopfront ${SITE.versions.shopfront}, Townhall ${SITE.versions.townhall} and Charter ${SITE.versions.charter}.`,
+});
+
+
 pages.push(
   {
     path: "/", file: "index.html", view: "home", image: home,
@@ -232,6 +284,10 @@ function render(p) {
       `<div class="cfg-files" id="cfg-files" role="tablist" aria-label="Config file">${FILES.map((f) => fileTab(f, cfg[f])).join("")}</div>`);
     h = h.replace('<p class="cfg-where" id="cfg-where"></p>', `<p class="cfg-where" id="cfg-where">${whereText(cfg["townhall-common"])}</p>`);
   }
+  h = h.replace('<ul class="news" id="news"></ul>', `<ul class="news" id="news">${Object.values(releasesByMod).map((l) => VP.newsHTML(l[0])).join("")}</ul>`);
+  if (p.view === "updates") {
+    h = h.replace('<div class="releases" id="releases"></div>', `<div class="releases" id="releases">${releases.map(VP.releaseHTML).join("")}</div>`);
+  }
   if (p.view === "screens") {
     h = h.replace('<div class="shots" id="shots"></div>', `<div class="shots" id="shots">${SHOTS.map(VP.shotHTML).join("")}</div>`);
   }
@@ -245,10 +301,53 @@ for (const p of pages) {
 }
 
 writeFileSync(join(ROOT, "assets/data/search.json"), JSON.stringify(search));
+writeFileSync(join(ROOT, "assets/data/releases.json"), JSON.stringify(releases));
+
+// RSS, for anyone who wants to hear about new versions in a feed reader or a Discord bot.
+const xml = (t) => String(t).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const dated = releases.filter((r) => r.date);
+const items = dated.slice(0, 30).map((r) => {
+  const link = `${SITE.url}/${r.mod}/changelog#${r.anchor}`;
+  const parts = r.parts.length ? `<p>In this release: ${r.parts.map(xml).join(", ")}.</p>` : "";
+  return `  <item>
+    <title>${xml(`${r.name} ${r.version}${r.title ? ": " + r.title : ""}`)}</title>
+    <link>${link}</link>
+    <guid isPermaLink="true">${link}</guid>
+    <pubDate>${new Date(r.date + "T12:00:00Z").toUTCString()}</pubDate>
+    <category>${r.name}</category>
+    <description>${xml(`<p>${r.intro}</p>${parts}`)}</description>
+  </item>`;
+});
+writeFileSync(join(ROOT, "updates.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>voidpulse mod updates</title>
+  <link>${SITE.url}/updates</link>
+  <atom:link href="${SITE.url}/updates.xml" rel="self" type="application/rss+xml"/>
+  <description>New versions of Shopfront, Townhall and Charter.</description>
+  <language>en</language>
+${items.join("\n")}
+</channel>
+</rss>
+`);
+
+// NeoForge's update checker reads these when a mod's neoforge.mods.toml sets updateJSONURL to one of them,
+// and shows an "update available" mark in the game's Mods list.
+mkdirSync(join(ROOT, "update"), { recursive: true });
+for (const [mod, list] of Object.entries(releasesByMod)) {
+  const notes = {};
+  for (const r of list) notes[r.version] = `${r.title ? r.title + ". " : ""}${stripTags(r.intro)}`.trim() || `${r.name} ${r.version}`;
+  const json = {
+    homepage: SITE.curseforge[mod],
+    promos: { "1.21.1-latest": list[0].version, "1.21.1-recommended": list[0].version },
+    "1.21.1": notes,
+  };
+  writeFileSync(join(ROOT, `update/${MOD_IDS[mod]}.json`), JSON.stringify(json, null, 2) + "\n");
+}
 
 const listed = pages.filter((p) => !p.noindex);
 const urls = listed.map((p) => `  <url><loc>${SITE.url}${p.path}</loc><lastmod>${p.modified || today}</lastmod></url>`);
 writeFileSync(join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
 writeFileSync(join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
 
-console.log(`${pages.length} pages, ${search.length} search entries, ${listed.length} in the sitemap`);
+console.log(`${pages.length} pages, ${search.length} search entries, ${releases.length} releases, ${listed.length} in the sitemap`);

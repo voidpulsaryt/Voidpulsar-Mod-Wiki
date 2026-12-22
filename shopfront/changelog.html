@@ -15,13 +15,14 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Changelog","description":"What changed in each version of Shopfront, newest first. Downloads are on CurseForge.","url":"https://voidpulsar-wiki.vercel.app/shopfront/changelog","dateModified":"2026-12-21","inLanguage":"en","about":{"@id":"https://voidpulsar-wiki.vercel.app/shopfront#mod"},"isPartOf":{"@type":"WebSite","name":"voidpulse","url":"https://voidpulsar-wiki.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://voidpulsar-wiki.vercel.app/"},{"@type":"ListItem","position":2,"name":"Shopfront guide","item":"https://voidpulsar-wiki.vercel.app/shopfront"},{"@type":"ListItem","position":3,"name":"Changelog","item":"https://voidpulsar-wiki.vercel.app/shopfront/changelog"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Changelog","description":"What changed in each version of Shopfront, newest first. Downloads are on CurseForge.","url":"https://voidpulsar-wiki.vercel.app/shopfront/changelog","dateModified":"2026-12-22","inLanguage":"en","about":{"@id":"https://voidpulsar-wiki.vercel.app/shopfront#mod"},"isPartOf":{"@type":"WebSite","name":"voidpulse","url":"https://voidpulsar-wiki.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://voidpulsar-wiki.vercel.app/"},{"@type":"ListItem","position":2,"name":"Shopfront guide","item":"https://voidpulsar-wiki.vercel.app/shopfront"},{"@type":"ListItem","position":3,"name":"Changelog","item":"https://voidpulsar-wiki.vercel.app/shopfront/changelog"}]}]}</script>
 <meta name="theme-color" content="#07060d">
 <meta name="google-site-verification" content="b6Em_u7gFS0TMg9tjtdWQ2M8hc-BjFnhsKqOLu7CHzI">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="alternate" type="application/rss+xml" title="voidpulse mod updates" href="/updates.xml">
 <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
@@ -51,6 +52,7 @@
       <a href="/commands">Commands</a>
       <a href="/config">Config<span class="lg"> editor</span></a>
       <a href="/screens">Screenshots</a>
+      <a href="/updates">Updates</a>
     </nav>
     <div class="cta">
       <a class="btn discord" href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-discord"/></svg>Discord</a>
@@ -70,6 +72,12 @@
       </div>
       <svg class="pulse" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 H430 L452 50 L470 14 L494 72 L514 30 L530 50 H780 L792 50 L804 38 L816 60 L826 50 H1200" pathLength="1"/></svg>
     </div>
+
+    <section class="latest" aria-labelledby="latest-h">
+      <h2 id="latest-h">Latest releases</h2>
+      <ul class="news" id="news"><li data-mod="Shopfront"><a href="/shopfront/changelog#shopfront-1190-market-towns"><b>Shopfront 1.19.0</b> Market Towns</a><span><time datetime="2026-12-21">21 December 2026</time></span></li><li data-mod="Townhall"><a href="/townhall/changelog#townhall-130"><b>Townhall 1.3.0</b></a><span><time datetime="2026-12-21">21 December 2026</time></span></li><li data-mod="Charter"><a href="/charter/changelog#charter-100"><b>Charter 1.0.0</b></a><span><time datetime="2026-12-22">22 December 2026</time></span></li></ul>
+      <a class="all" href="/updates">Every update</a>
+    </section>
 
     <div class="mods">
       <article class="mod" style="--m: var(--shop)">
@@ -199,6 +207,22 @@
     <button class="btn" id="cfg-download2">Download</button>
   </div>
 
+  <section id="view-updates" class="view" hidden>
+    <div class="page-head">
+      <h1>Updates</h1>
+      <p>Every release of the three mods, newest first. Follow the <a href="/updates.xml">RSS feed</a> to hear about new ones, or point a Discord feed bot at it. Older releases from before I kept dates are at the bottom.</p>
+    </div>
+    <div class="rel-filter">
+      <div class="seg" role="radiogroup" aria-label="Mod">
+        <button role="radio" aria-checked="true" data-rel="all">All</button>
+        <button role="radio" aria-checked="false" data-rel="Shopfront">Shopfront</button>
+        <button role="radio" aria-checked="false" data-rel="Townhall">Townhall</button>
+        <button role="radio" aria-checked="false" data-rel="Charter">Charter</button>
+      </div>
+    </div>
+    <div class="releases" id="releases"></div>
+  </section>
+
   <section id="view-screens" class="view" hidden>
     <div class="page-head">
       <h1>Screenshots</h1>
@@ -255,6 +279,7 @@
       <article class="paper" id="paper" data-route="shopfront/changelog"><h1 id="changelog">Changelog</h1>
 <p>What changed in each version of Shopfront, newest first. Downloads are on <a href="https://www.curseforge.com/minecraft/mc-mods/shopfront/files" target="_blank" rel="noopener">CurseForge</a>.</p>
 <h2 id="shopfront-1190-market-towns">Shopfront 1.19.0: Market Towns <a class="hlink" href="#shopfront-1190-market-towns" aria-label="Link to this section">#</a></h2>
+<p>Released 21 December 2026.</p>
 <p>For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman&#39;s Currency 1.21-2.3.0.6 (2.3.x). Optional: Flan, Chipped, Rechiseled, Biomes O&#39; Plenty, Terralith, Structory, Cobblemon and Create.</p>
 <h3 id="market-towns">Market towns <a class="hlink" href="#market-towns" aria-label="Link to this section">#</a></h3>
 <ul>
@@ -388,6 +413,7 @@
 <li>A new setting, <code>editorUrl</code> in the editor section of <code>lcshopfront-server.toml</code>, in case you host your own copy of the editor.</li>
 </ul>
 <h2 id="shopfront-1180-village-commerce">Shopfront 1.18.0: Village Commerce <a class="hlink" href="#shopfront-1180-village-commerce" aria-label="Link to this section">#</a></h2>
+<p>Released 20 December 2026.</p>
 <p>For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman&#39;s Currency 1.21-2.3.0.6 (2.3.x). Flan is optional.</p>
 <h3 id="item-values">Item values <a class="hlink" href="#item-values" aria-label="Link to this section">#</a></h3>
 <ul>
@@ -467,6 +493,7 @@
 <li>Village market stock settings are in <code>config/lcshopfront-common.toml</code>.</li>
 </ul>
 <h2 id="shopfront-1170">Shopfront 1.17.0 <a class="hlink" href="#shopfront-1170" aria-label="Link to this section">#</a></h2>
+<p>Released 15 December 2026.</p>
 <p>For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman&#39;s Currency 1.21-2.3.0.6 (2.3.x). Flan is optional.</p>
 <h3 id="village-markets-1">Village markets <a class="hlink" href="#village-markets-1" aria-label="Link to this section">#</a></h3>
 <ul>
@@ -491,6 +518,7 @@
 <li>Only new chunks get markets; villages that already exist are unchanged.</li>
 </ul>
 <h2 id="shopfront-1160">Shopfront 1.16.0 <a class="hlink" href="#shopfront-1160" aria-label="Link to this section">#</a></h2>
+<p>Released 13 December 2026.</p>
 <p>For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman&#39;s Currency 1.21-2.3.0.6 (2.3.x). Flan is optional.</p>
 <h3 id="wanted-board-screen">Wanted board screen <a class="hlink" href="#wanted-board-screen" aria-label="Link to this section">#</a></h3>
 <ul>
@@ -511,6 +539,7 @@
 <li>If a server has turned LC&#39;s safe ejection off, LC drops the contents in the world as usual; the rebuild then leaves those items alone.</li>
 </ul>
 <h2 id="shopfront-1150">Shopfront 1.15.0 <a class="hlink" href="#shopfront-1150" aria-label="Link to this section">#</a></h2>
+<p>Released 13 December 2026.</p>
 <p>For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman&#39;s Currency 1.21-2.3.0.6 (2.3.x). Flan is optional.</p>
 <h3 id="wanted-board-buy-orders">Wanted board (buy orders) <a class="hlink" href="#wanted-board-buy-orders" aria-label="Link to this section">#</a></h3>
 <ul>
@@ -562,6 +591,7 @@
 <li><code>/market admin reset</code> (and expired plots, when reset is on) now rebuild the plot&#39;s border and gateways, and fill in holes dug under it.</li>
 </ul>
 <h2 id="shopfront-1140">Shopfront 1.14.0 <a class="hlink" href="#shopfront-1140" aria-label="Link to this section">#</a></h2>
+<p>Released 12 December 2026.</p>
 <p>For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman&#39;s Currency 1.21-2.3.0.6 (2.3.x). Flan is optional.</p>
 <h3 id="four-ways-into-every-plot">Four ways into every plot <a class="hlink" href="#four-ways-into-every-plot" aria-label="Link to this section">#</a></h3>
 <ul>
@@ -586,6 +616,7 @@
 <li>Like the districts in 1.13, the new borders appear in parts of the Market generated from now on. Plots in existing chunks keep the 1.13 border until the Market dimension is reset.</li>
 </ul>
 <h2 id="shopfront-1130">Shopfront 1.13.0 <a class="hlink" href="#shopfront-1130" aria-label="Link to this section">#</a></h2>
+<p>Released 12 December 2026.</p>
 <p>For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman&#39;s Currency 1.21-2.3.0.6 (2.3.x). Flan is optional.</p>
 <h3 id="merged-plots">Merged plots <a class="hlink" href="#merged-plots" aria-label="Link to this section">#</a></h3>
 <ul>
@@ -615,6 +646,7 @@
 <li>The Plot Office legend no longer runs labels into the next colour swatch.</li>
 </ul>
 <h2 id="shopfront-1120">Shopfront 1.12.0 <a class="hlink" href="#shopfront-1120" aria-label="Link to this section">#</a></h2>
+<p>Released 12 December 2026.</p>
 <p>For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman&#39;s Currency 1.21-2.3.0.6 (2.3.x). Flan is optional.</p>
 <h3 id="shop-reviews">Shop reviews <a class="hlink" href="#shop-reviews" aria-label="Link to this section">#</a></h3>
 <ul>
@@ -832,7 +864,7 @@
 </ul>
 <h3 id="upgrading-from-17">Upgrading from 1.7 <a class="hlink" href="#upgrading-from-17" aria-label="Link to this section">#</a></h3>
 <p>Worlds load as before. New data is stored in <code>lcshopfront_loyalty</code>, <code>lcshopfront_deliveries</code> and <code>lcshopfront_events</code> saved data; plot records gain staff names, salaries, stock threshold and festival sale. Existing employees keep their roles but have no names on record until re-hired (they show as an id). Placed stall frames and canopies pick up connections the next time a neighbour changes. Old ledger &quot;loyalty&quot; counts are not migrated; loyalty counting starts with 1.8 purchases. The old recipes that converted Shopfront furniture into LC&#39;s own shelf/display case now make Shopfront&#39;s native traders (the storage rack one still makes an LC shelf).</p>
-<nav class="pager" aria-label="More pages in this guide"><a class="prev" href="/shopfront/faq"><small>Previous</small>Questions and answers</a><span></span></nav><p class="page-meta">Updated <time datetime="2026-12-21">December 21, 2026</time>. Spotted a mistake? <a href="https://github.com/voidpulsaryt/Voidpulsar-Mod-Wiki/edit/main/shopfront/changelog.md" target="_blank" rel="noopener">Edit this page on GitHub</a> or tell me on <a href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener">Discord</a>.</p></article>
+<nav class="pager" aria-label="More pages in this guide"><a class="prev" href="/shopfront/faq"><small>Previous</small>Questions and answers</a><span></span></nav><p class="page-meta">Written for Shopfront 1.19.0. Updated <time datetime="2026-12-22">22 December 2026</time>. Spotted a mistake? <a href="https://github.com/voidpulsaryt/Voidpulsar-Mod-Wiki/edit/main/shopfront/changelog.md" target="_blank" rel="noopener">Edit this page on GitHub</a> or tell me on <a href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener">Discord</a>.</p></article>
     </div>
   </section>
 </main>
@@ -849,6 +881,7 @@
     <a href="https://www.curseforge.com/minecraft/mc-mods/shopfront" target="_blank" rel="noopener">Shopfront on CurseForge</a>
     <a href="https://www.curseforge.com/minecraft/mc-mods/townhall" target="_blank" rel="noopener">Townhall on CurseForge</a>
     <a href="https://www.curseforge.com/minecraft/mc-mods/charter-towns-nations-claims-mail" target="_blank" rel="noopener">Charter on CurseForge</a>
+    <a href="/updates.xml">Updates as RSS</a>
     <a href="https://github.com/voidpulsaryt/Voidpulsar-Mod-Wiki" target="_blank" rel="noopener">This site on GitHub</a>
   </nav>
   <p class="fine">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
@@ -860,6 +893,7 @@
 <script src="/assets/js/data.js"></script>
 <script src="/assets/js/guide.js"></script>
 <script src="/assets/js/config-editor.js"></script>
+<script src="/assets/js/calculator.js"></script>
 <script src="/assets/js/app.js"></script>
 </body>
 </html>

@@ -4,6 +4,8 @@ What changed in each version of Shopfront, newest first. Downloads are on [Curse
 
 ## Shopfront 1.19.0: Market Towns
 
+Released 21 December 2026.
+
 For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman's Currency 1.21-2.3.0.6 (2.3.x). Optional: Flan, Chipped, Rechiseled, Biomes O' Plenty, Terralith, Structory, Cobblemon and Create.
 
 ### Market towns
@@ -110,6 +112,8 @@ For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman's Currency 1.21-2.3.0.6 (2.3.
 
 ## Shopfront 1.18.0: Village Commerce
 
+Released 20 December 2026.
+
 For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman's Currency 1.21-2.3.0.6 (2.3.x). Flan is optional.
 
 ### Item values
@@ -174,6 +178,8 @@ For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman's Currency 1.21-2.3.0.6 (2.3.
 
 ## Shopfront 1.17.0
 
+Released 15 December 2026.
+
 For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman's Currency 1.21-2.3.0.6 (2.3.x). Flan is optional.
 
 ### Village markets
@@ -195,6 +201,8 @@ For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman's Currency 1.21-2.3.0.6 (2.3.
 
 ## Shopfront 1.16.0
 
+Released 13 December 2026.
+
 For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman's Currency 1.21-2.3.0.6 (2.3.x). Flan is optional.
 
 ### Wanted board screen
@@ -212,6 +220,8 @@ For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman's Currency 1.21-2.3.0.6 (2.3.
 - If a server has turned LC's safe ejection off, LC drops the contents in the world as usual; the rebuild then leaves those items alone.
 
 ## Shopfront 1.15.0
+
+Released 13 December 2026.
 
 For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman's Currency 1.21-2.3.0.6 (2.3.x). Flan is optional.
 
@@ -252,6 +262,8 @@ For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman's Currency 1.21-2.3.0.6 (2.3.
 
 ## Shopfront 1.14.0
 
+Released 12 December 2026.
+
 For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman's Currency 1.21-2.3.0.6 (2.3.x). Flan is optional.
 
 ### Four ways into every plot
@@ -273,6 +285,8 @@ For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman's Currency 1.21-2.3.0.6 (2.3.
 - Like the districts in 1.13, the new borders appear in parts of the Market generated from now on. Plots in existing chunks keep the 1.13 border until the Market dimension is reset.
 
 ## Shopfront 1.13.0
+
+Released 12 December 2026.
 
 For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman's Currency 1.21-2.3.0.6 (2.3.x). Flan is optional.
 
@@ -299,6 +313,8 @@ For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman's Currency 1.21-2.3.0.6 (2.3.
 - The Plot Office legend no longer runs labels into the next colour swatch.
 
 ## Shopfront 1.12.0
+
+Released 12 December 2026.
 
 For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman's Currency 1.21-2.3.0.6 (2.3.x). Flan is optional.
 

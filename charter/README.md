@@ -24,7 +24,9 @@ The rest of the guide:
 - [Your own land](claims.md), for personal claims, server land and moving from Flan
 - [Mail and couriers](mail.md)
 - [Maps and other mods](mods.md)
-- [Commands](commands.md), [Configuration](configuration.md), [Questions and answers](faq.md) and the [Changelog](changelog.md)
+- [Commands](commands.md) and [Configuration](configuration.md)
+- The [cost calculator](costs.md), to see what a town costs to run on your server
+- [Questions and answers](faq.md) and the [Changelog](changelog.md)
 
 ---
 

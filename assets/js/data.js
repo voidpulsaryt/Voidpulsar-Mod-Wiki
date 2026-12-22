@@ -44,6 +44,7 @@
       ["mods","Maps and other mods"],
       ["commands","Commands"],
       ["configuration","Configuration"],
+      ["costs","Cost calculator"],
       ["faq","Questions and answers"],
       ["changelog","Changelog"],
     ]],

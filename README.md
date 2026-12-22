@@ -46,12 +46,15 @@ assets/js/data.js                 guide page lists, every command, the screensho
 assets/js/guide.js                turns a guide's Markdown into a page (shared by the browser and the build)
 assets/js/app.js                  page switching, search, the command finder and the gallery
 assets/js/config-editor.js        the /config page
+assets/js/calculator.js           the Charter cost calculator on /charter/costs
 assets/data/                      configs.json for the editor, search.json (built)
 images/                           screenshots; images/curseforge/ is used by the CurseForge pages, so don't move it
 tools/page.html                   the page every address starts from
 tools/build.mjs                   builds the HTML pages, search index and sitemap
 tools/config-schema.py            makes configs.json from the mods' .toml files
 tools/og-images.py                draws the link-preview images and icons
+updates.xml                       RSS feed of every release (built)
+update/<modid>.json               NeoForge update-checker files (built)
 ```
 
 After changing a guide, `tools/page.html` or `assets/js/data.js`, rebuild and commit the result:
@@ -61,5 +64,22 @@ node tools/build.mjs
 ```
 
 Every address, like `/townhall/crates`, gets a real HTML file, so search engines and Discord previews can read it without running any JavaScript. The site's address is `SITE.url` in `assets/js/data.js`.
+
+## Releasing a new version
+
+The changelogs drive everything version-related. Add the new version at the top of the mod's `changelog.md`:
+
+```
+## Charter 1.0.1: Optional title
+
+Released 3 January 2027.
+
+A sentence or two about the release. This shows on the Updates page and in the feed.
+
+### Things that changed
+- ...
+```
+
+Then run `node tools/build.mjs`. That updates the version shown across the site, the home page's latest releases, the Updates page, the RSS feed, and `update/<modid>.json`. Each mod's `neoforge.mods.toml` points its `updateJSONURL` at that file, so players see an update mark in the game's Mods list once you push. Leave out the `Released` line and the release still shows, just without a date.
 
 The Discord and PayPal icons come from [Simple Icons](https://simpleicons.org) (CC0). The logos belong to Discord and PayPal.

@@ -110,6 +110,18 @@ code { font-size: .88em; }
 }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 
+.latest {
+  max-width: var(--wide); margin: 0 auto; padding: 28px var(--gutter) 0;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px 32px; align-items: baseline;
+}
+.latest h2 { margin: 0; color: var(--muted); font: 700 15px var(--text); }
+.news { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 0; padding: 0; list-style: none; }
+.news a { color: var(--ink); text-decoration: none; }
+.news a:hover b { text-decoration: underline; }
+.news b { color: var(--m); }
+.news span { display: block; color: var(--muted); font-size: 14px; }
+.latest .all { font-weight: 700; white-space: nowrap; }
+
 .mods { max-width: var(--wide); margin: 0 auto; padding: 0 var(--gutter); }
 .mod { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 72px); align-items: center; padding: clamp(48px, 7vw, 88px) 0; }
 .mod + .mod { border-top: 1px solid var(--line); }
@@ -246,6 +258,38 @@ code { font-size: .88em; }
 .page-meta { margin: 16px 0 0; color: var(--muted); font-size: 14.5px; }
 
 
+/* Charter cost calculator (inside a guide page) */
+
+.paper > .calc { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; margin: 28px 0 8px; }
+.calc fieldset { margin: 0 0 18px; padding: 0 0 6px; border: 0; border-bottom: 1px solid var(--line); }
+.calc legend { padding: 0; margin-bottom: 10px; color: var(--ink); font: 600 18px var(--head); }
+.calc-f { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin: 0 0 10px; font-size: 15.5px; }
+.calc-f input { width: 110px; flex: none; padding: 7px 9px; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--void); color: var(--ink); font: 15px var(--code); }
+.calc-f input:focus { outline: none; border-color: var(--pulse); box-shadow: 0 0 0 3px #b56cff33; }
+.calc-f input.bad { border-color: var(--bad); background: #ff7a8a14; }
+.calc-u { display: inline-flex; align-items: center; gap: 6px; }
+.calc-u i { width: 52px; color: var(--muted); font-style: normal; font-size: 14px; }
+.calc-c { display: flex; margin: 4px 0 12px; }
+.calc-hint { margin: -2px 0 12px; color: var(--muted); font-size: 14px; }
+.calc-prices summary { cursor: pointer; color: var(--ink); font-weight: 700; padding: 6px 0; }
+.calc-prices .calc-grid { margin-top: 10px; }
+.calc-out { position: sticky; top: 76px; padding: 20px 22px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); }
+.calc-out h3 { margin: 22px 0 4px; color: var(--ink); font: 600 18px var(--head); }
+.calc-out h3:first-child, .calc-warn + h3 { margin-top: 0; }
+.calc-sub { margin: 0 0 10px; color: var(--muted); font-size: 14.5px; }
+.paper .calc-t { width: 100%; margin: 0 0 12px; font-size: 15px; }
+.paper .calc-t th { color: var(--soft); font: 400 15px var(--text); }
+.calc-t td { text-align: right; white-space: nowrap; }
+.calc-t td b { color: var(--ink); font-family: var(--code); font-weight: 400; }
+.calc-t small { display: block; color: var(--muted); font-size: 12.5px; }
+.calc-t .total th, .calc-t .total td b { color: var(--ink); font-weight: 700; }
+.calc-big { margin: 6px 0 0; padding: 12px 14px; border-left: 2px solid var(--line-2); background: #ffffff08; }
+.calc-big.good { border-left-color: var(--hall); }
+.calc-big.bad { border-left-color: var(--bad); }
+.calc-big small { color: var(--muted); }
+.calc-warn { margin: 0 0 12px; padding: 10px 12px; border: 1px solid #ff7a8a40; border-radius: var(--r); background: #ff7a8a14; color: #ffc6cd; font-size: 14.5px; }
+
+
 /* Config editor */
 
 #view-config .page-head { max-width: 1400px; padding-inline: clamp(12px, 3vw, 32px); }
@@ -339,6 +383,22 @@ code { font-size: .88em; }
 .cfg-phonebar { display: none; }
 
 
+/* Updates */
+
+.rel-filter { max-width: 1100px; margin: 0 auto 8px; padding: 0 var(--gutter); }
+.releases { max-width: 1100px; margin: 0 auto 72px; padding: 0 var(--gutter); }
+.releases .empty { padding: 24px 0; }
+.release { padding: 26px 0; border-top: 1px solid var(--line); }
+.release h2 { margin: 0; color: var(--ink); font: 800 24px/1.2 var(--head); }
+.release h2 a { color: var(--ink); text-decoration-color: var(--m); text-decoration-thickness: 2px; }
+.release h2 a:hover { color: var(--m); }
+.release h2 span { color: var(--soft); font: 400 20px var(--text); }
+.release .when { margin: 4px 0 10px; color: var(--m); font-weight: 700; font-size: 15px; }
+.release p { max-width: 68ch; margin: 0 0 8px; }
+.release .parts { color: var(--muted); font-size: 15.5px; }
+.release code { color: var(--ink); overflow-wrap: anywhere; }
+
+
 /* Screenshots */
 
 .shots-filter { max-width: var(--wide); margin: 0 auto 18px; padding: 0 var(--gutter); }
@@ -429,7 +489,8 @@ code { font-size: .88em; }
   .menu .cta .btn { flex: 1; padding: 12px; }
 
   .hero { min-height: 560px; }
-  .mod, .mod.flip, .home-foot { grid-template-columns: 1fr; }
+  .mod, .mod.flip, .home-foot, .latest, .paper > .calc { grid-template-columns: 1fr; }
+  .calc-out { position: static; }
   .mod.flip .mod-text { order: 0; }
   .mod-pic { order: -1; }
 

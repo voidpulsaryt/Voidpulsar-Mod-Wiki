@@ -4,6 +4,8 @@ What changed in each version of Townhall, newest first. Downloads are on [CurseF
 
 ## Townhall 1.3.0
 
+Released 21 December 2026.
+
 For Minecraft 1.21.1, NeoForge 21.1.197+. Lightman's Currency, Shopfront and Flan stay optional.
 
 ### Live config editor
@@ -20,6 +22,8 @@ For Minecraft 1.21.1, NeoForge 21.1.197+. Lightman's Currency, Shopfront and Fla
 - A new setting, `editorUrl` in the editor section, in case you host your own copy of the editor.
 
 ## Townhall 1.2.1
+
+Released 20 December 2026.
 
 For Minecraft 1.21.1, NeoForge 21.1.197+. Lightman's Currency, Shopfront and Flan stay optional.
 
@@ -40,6 +44,8 @@ For Minecraft 1.21.1, NeoForge 21.1.197+. Lightman's Currency, Shopfront and Fla
 - **Claims overview:** the "Your claims" heading no longer overlaps the claim-block bar.
 
 ## Townhall 1.2.0
+
+Released 16 December 2026.
 
 ### Configurable crate menus
 - Reusable JSON button definitions, fixed slots, icons, lore, click commands/messages, and native open/refresh/catalog/close actions.

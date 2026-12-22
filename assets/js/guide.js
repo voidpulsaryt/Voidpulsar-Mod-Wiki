@@ -65,13 +65,12 @@
     return `<nav class="pager" aria-label="More pages in this guide">${link(pages[i - 1], "prev", "Previous")}${link(pages[i + 1], "next", "Next")}</nav>`;
   }
 
+  const niceDate = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+
   function pageMeta(mod, page, updated) {
-    let date = "";
-    if (updated) {
-      const nice = new Date(updated + "T12:00:00Z").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
-      date = `Updated <time datetime="${updated}">${nice}</time>. `;
-    }
-    return `<p class="page-meta">${date}Spotted a mistake? <a href="${SITE.repo}/edit/main/${guideFile(mod, page)}" target="_blank" rel="noopener">Edit this page on GitHub</a> or tell me on <a href="${SITE.discord}" target="_blank" rel="noopener">Discord</a>.</p>`;
+    const version = SITE.versions[mod] ? `Written for ${GUIDES[mod][0]} ${SITE.versions[mod]}. ` : "";
+    const date = updated ? `Updated <time datetime="${updated}">${niceDate(updated)}</time>. ` : "";
+    return `<p class="page-meta">${version}${date}Spotted a mistake? <a href="${SITE.repo}/edit/main/${guideFile(mod, page)}" target="_blank" rel="noopener">Edit this page on GitHub</a> or tell me on <a href="${SITE.discord}" target="_blank" rel="noopener">Discord</a>.</p>`;
   }
 
   const sectionsOf = (html) => [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?) <a class="hlink"/g)].map((m) => [m[1], stripTags(m[2])]);
@@ -97,5 +96,18 @@
   const shotHTML = ([mod, file, name, about], i) =>
     `<figure class="shot" data-mod="${mod}"><button data-i="${i}" aria-label="Open ${esc(name)} full size"><img src="/images/${file}" alt="${esc(name)}: ${esc(about)}" loading="lazy" width="400" height="250"></button><figcaption><b>${esc(name)}</b> ${esc(about)}</figcaption></figure>`;
 
-  Object.assign(VP, { esc, stripTags, slug, guidePath, guideFile, pageTitle, docTitle, cleanMarkdown, finishGuideHTML, sectionsOf, sideHTML, cmdHTML, shotHTML });
+  const releaseLink = (r) => `/${r.mod}/changelog#${r.anchor}`;
+  const releaseDate = (r) => (r.date ? `<time datetime="${r.date}">${niceDate(r.date)}</time>` : "Before release dates were kept");
+
+  const newsHTML = (r) =>
+    `<li data-mod="${r.name}"><a href="${releaseLink(r)}"><b>${r.name} ${r.version}</b>${r.title ? ` ${esc(r.title)}` : ""}</a><span>${releaseDate(r)}</span></li>`;
+
+  const releaseHTML = (r) => `<article class="release" data-mod="${r.name}">
+<h2><a href="${releaseLink(r)}">${r.name} ${r.version}</a>${r.title ? ` <span>${esc(r.title)}</span>` : ""}</h2>
+<p class="when">${releaseDate(r)}</p>
+${r.intro ? `<p>${r.intro}</p>` : ""}
+${r.parts.length ? `<p class="parts">In this release: ${r.parts.map(esc).join(", ")}.</p>` : ""}
+</article>`;
+
+  Object.assign(VP, { newsHTML, releaseHTML, esc, stripTags, slug, guidePath, guideFile, pageTitle, docTitle, cleanMarkdown, finishGuideHTML, sectionsOf, sideHTML, cmdHTML, shotHTML });
 })(typeof window !== "undefined" ? window : globalThis);

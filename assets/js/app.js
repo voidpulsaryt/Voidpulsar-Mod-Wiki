@@ -103,6 +103,8 @@
 
     $("#side").innerHTML = VP.sideHTML(mod, page, VP.sectionsOf(paper.innerHTML));
     addCopyButtons(paper);
+    const calc = $("#charter-calc", paper);
+    if (calc) window.vpCalculator(calc);
     document.title = VP.docTitle(mod, page, $("h1", paper)?.textContent || GUIDES[mod][0]);
     scrollToAnchor(anchor);
   }
@@ -141,8 +143,8 @@
 
   /* Pages and addresses. Every view lives in this one document; the address decides which one shows. */
 
-  const PAGES = { commands: "Find a command", screens: "Screenshots", config: "Config editor" };
-  const VIEWS = ["home", "commands", "config", "screens", "docs", "missing"];
+  const PAGES = { commands: "Find a command", screens: "Screenshots", config: "Config editor", updates: "Updates" };
+  const VIEWS = ["home", "commands", "config", "screens", "updates", "docs", "missing"];
   let shownPath = null;
 
   const partsOf = (pathname) => pathname.replace(/\.html$/, "").replace(/\/index$/, "").split("/").filter(Boolean);
@@ -276,6 +278,27 @@
       if (e.key === "ArrowLeft") openShot(shotAt - 1);
       if (e.key === "ArrowRight") openShot(shotAt + 1);
     });
+  }
+
+  /* Updates */
+
+  async function setUpUpdates() {
+    const box = $("#releases");
+    if (!box.children.length) {
+      try {
+        const list = await (await fetch("/assets/data/releases.json")).json();
+        box.innerHTML = list.map(VP.releaseHTML).join("");
+      } catch {
+        box.innerHTML = '<p class="empty">The list of updates didn\'t load. Try again in a moment.</p>';
+      }
+    }
+    const filters = $$("[data-rel]");
+    for (const b of filters) {
+      b.addEventListener("click", () => {
+        filters.forEach((x) => x.setAttribute("aria-checked", x === b));
+        for (const r of $$(".release", box)) r.hidden = b.dataset.rel !== "all" && r.dataset.mod !== b.dataset.rel;
+      });
+    }
   }
 
   /* Search: every section of every guide, plus the commands */
@@ -420,6 +443,7 @@
     ready.add(view);
     if (view === "commands") setUpCommands();
     if (view === "screens") setUpScreens();
+    if (view === "updates") setUpUpdates();
   }
 
   setUpSearch();
