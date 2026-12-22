@@ -35,7 +35,17 @@ Tested with Biomes O' Plenty 21.1.0.14, Terralith 2.6.2, Structory 1.3.17, Cobbl
 - **Wild Pokemon** are about when a market town is first visited, matching the town's style:
   - Eevee, Pidgey and Growlithe in timber towns;
   - Geodude and Machop in stone towns;
-  - Sandshrew and Trapinch in sandstone towns.
+  - Sandshrew and Trapinch in sandstone towns;
+  - and Shopfront's own creatures in all of them (see below).
+- **Three creatures of Shopfront's own,** designed for it and spawned by Cobblemon like any other species:
+  - **Pennypig** (Steel/Normal): a coin-bank piglet with a coin on its back, which drops Lightman's Currency coins;
+  - **Awnmit** (Bug/Normal): a little crab wearing a scrap of striped market awning as its shell, found on beaches;
+  - **Cratling** (Grass): a sprout living in a produce crate, with fruit in its leaves, found in plains and forests.
+
+  All three are common around market towns and are among a town's first visitors. They have Pokedex entries, shiny colours, moves, abilities and drops. To spawn one, use `/pokespawnat <pos> lcshopfront:pennypig`.
+
+![Pennypig, Awnmit and Cratling](../images/shopfront/cobblemon-creatures.webp)
+
 - **13 crates:**
   - one for each of the seven apricorns;
   - one each for Oran, Pecha, Cheri, Chesto, Rawst and Sitrus Berries.

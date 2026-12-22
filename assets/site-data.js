@@ -84,6 +84,7 @@
     ["Shopfront", "shopfront/market-town-stone.webp", "Stone market town", "The stone style, for hills, plateaus and snowy lands: deepslate roofs and stone counters."],
     ["Shopfront", "shopfront/market-town-sandstone.webp", "Sandstone market town", "The desert style: sandstone walls, red sandstone roofs and acacia trees."],
     ["Shopfront", "shopfront/stone-furniture.webp", "Stone furniture", "Counters, stall frames, benches and planters in twelve stones."],
+    ["Shopfront", "shopfront/cobblemon-creatures.webp", "Pennypig, Awnmit and Cratling", "With Cobblemon, three creatures of Shopfront's own live around market towns."],
     ["Shopfront", "shopfront/merchant-camp.webp", "Outcast merchant camps", "With Structory, a merchant's camp can be one of its settlements."],
     ["Shopfront", "shopfront/square-fountain.webp", "The Market Square fountain", "A raised basin, a carved column and benches round it."],
     ["Shopfront", "shopfront/bench-sitting.webp", "Sitting on a bench", "Right-click a Market Bench to sit; sneak to stand."],

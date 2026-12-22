@@ -48,7 +48,7 @@ Yes, since 1.19.0. Awnings, stall canopies, produce crates, stall frames, chalkb
 
 ## Does it work with Biomes O' Plenty, Terralith, Structory, Cobblemon or Create?
 
-Yes, since 1.19.0. BOP and Create get furniture in their woods and stones. Market towns generate in BOP and Terralith biomes and keep clear of Structory's structures. Cobblemon gets a Poke Mart, Pokemon in market towns and apricorn crates. See [Other mods](mod-support.md).
+Yes, since 1.19.0. BOP and Create get furniture in their woods and stones. Market towns generate in BOP and Terralith biomes and keep clear of Structory's structures. Cobblemon gets three creatures of Shopfront's own (Pennypig, Awnmit and Cratling), a Poke Mart, Pokemon in market towns and apricorn crates. See [Other mods](mod-support.md).
 
 ## Is there stone furniture?
 

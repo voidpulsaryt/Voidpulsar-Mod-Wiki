@@ -73,6 +73,11 @@ For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman's Currency 1.21-2.3.0.6 (2.3.
 ### Cobblemon
 - **Poke Mart:** the supplies merchant in village halls, market towns and Structory camps sells Poke Balls, Great Balls, Ultra Balls, Potions, Super Potions and Revives instead.
 - **Wild Pokemon** turn up in a market town when it is first visited, picked to suit the style: Eevee, Pidgey and Growlithe in timber towns, Geodude and Machop in stone ones, Sandshrew and Trapinch in sandstone ones.
+- **Three creatures of Shopfront's own,** designed and modelled for it, that Cobblemon spawns like any other species:
+  - **Pennypig** (Steel/Normal): a coin-bank piglet with a coin on its back. It drops Lightman's Currency coins.
+  - **Awnmit** (Bug/Normal): a little crab that wears a scrap of striped market awning as its shell. Found on beaches.
+  - **Cratling** (Grass): a sprout living in a produce crate, with fruit in its leaves. Found in plains and forests.
+  - All three are common around market towns, and turn up among a town's first visitors. They have a Pokedex entry, shiny colours, moves, abilities and drops. Spawn one with `/pokespawnat <pos> lcshopfront:pennypig`.
 - **13 new crates:** the seven apricorns, and Oran, Pecha, Cheri, Chesto, Rawst and Sitrus Berries.
 - **Prices** for about 60 Cobblemon items (balls, medicine, vitamins, candies, berries, apricorns, evolution stones), so the Shop Terminal and supply requests know them.
 - Two new settings in `lcshopfront-common.toml`, under `cobblemon`: `pokeMart` and `wildPokemon`.
