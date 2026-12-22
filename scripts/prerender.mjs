@@ -149,6 +149,8 @@ function build(p) {
     p.ld ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": p.ld }).replace(/</g, "\\u003c")}</script>` : "",
   ].filter(Boolean).join("\n");
   h = h.replace(/<title>[\s\S]*?<\/title>\n<meta name="description"[^>]*>/, head);
+  // version labels come from SITE.versions, so a release only needs site-data.js changed
+  h = h.replace(/<b data-ver="(\w+)">[^<]*<\/b>/g, (m, mod) => `<b data-ver="${mod}">${SITE.versions[mod] || ""}</b>`);
   // show this page's view
   h = h.replace('<section id="view-home" class="view">', '<section id="view-home" class="view" hidden>');
   h = h.replace(`<section id="view-${p.view}" class="view" hidden>`, `<section id="view-${p.view}" class="view">`);
