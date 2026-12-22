@@ -7,7 +7,7 @@
 <meta name="description" content="Short answers to what server owners and players ask most. Each one links to the page with the details.">
 <link rel="canonical" href="https://voidpulsar-wiki.vercel.app/shopfront/faq">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Voidpulsar Mods">
+<meta property="og:site_name" content="voidpulse">
 <meta property="og:title" content="Questions and answers: Shopfront guide">
 <meta property="og:description" content="Short answers to what server owners and players ask most. Each one links to the page with the details.">
 <meta property="og:url" content="https://voidpulsar-wiki.vercel.app/shopfront/faq">
@@ -16,23 +16,24 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Shopfront work without Lightman's Currency?","acceptedAnswer":{"@type":"Answer","text":"No. Shopfront is an add-on: its shops are Lightman's Currency traders, and rent, salaries, buy orders and the Shop Terminal all use LC money. Install Lightman's Currency 2.3 for 1.21.1 first. See Getting started."}},{"@type":"Question","name":"Do players need it installed, or just the server?","acceptedAnswer":{"@type":"Answer","text":"Both. Install Shopfront on the server and on every client, and keep the versions the same. Players without it can't join."}},{"@type":"Question","name":"How do I turn a piece of furniture into a shop?","acceptedAnswer":{"@type":"Answer","text":"Use a Lightman's Currency Trading Core on a placed counter, shelf or basket, or craft them together. It becomes a trader where it stands, owned by you. See Shop furniture."}},{"@type":"Question","name":"How do players get to the Market?","acceptedAnswer":{"@type":"Answer","text":"/market takes you to the Market Square and /market leave brings you back. Rent a plot at the Plot Office or by clicking the For Rent sign in front of a plot. See The Market."}},{"@type":"Question","name":"What happens when a plot's rent runs out?","acceptedAnswer":{"@type":"Answer","text":"There's a grace period first. After that the plot is freed, and it can be reset if the server owner turned that on. /market autorenew on renews rent automatically, and /market extend pays ahead. See The Market."}},{"@type":"Question","name":"Why don't I see village markets?","acceptedAnswer":{"@type":"Answer","text":"Market halls only generate in newly generated chunks, so explore new land or start a new world. They appear in plains, desert, savanna, taiga and snowy villages. You can change how often they appear, or turn them off, in lcshopfront-common.toml. See Village commerce."}},{"@type":"Question","name":"How do players get a Shop Terminal?","acceptedAnswer":{"@type":"Answer","text":"Operators place them from the creative menu; there's no crafting recipe, because the terminal sells everything. To let players open it anywhere, turn on shopCommand and they can use /shop. See Village commerce."}},{"@type":"Question","name":"Can players make money by buying from the terminal and selling it back?","acceptedAnswer":{"@type":"Answer","text":"Not with the default settings. The terminal sells at an item's value × 1.5 and buys back at value × 0.4, so buying and selling back always loses money. If you change those numbers, keep the sell rate below the buy markup. The config editor warns you if it isn't."}},{"@type":"Question","name":"How are Shop Terminal prices worked out?","acceptedAnswer":{"@type":"Answer","text":"Each item's value comes from its recipe: the value of its ingredients plus a markup for the work, starting from base values for raw materials. You can change any base value with a data pack, or set a price by hand with /shop admin price. See Data packs."}},{"@type":"Question","name":"Does it work with Flan claims?","acceptedAnswer":{"@type":"Answer","text":"Yes. Customers can shop inside claims, claim members can use your shop storage, and nobody can claim land in the Market. Each of these is a config option. See Server admin."}},{"@type":"Question","name":"Does it work with Chipped or Rechiseled?","acceptedAnswer":{"@type":"Answer","text":"Yes, since 1.19.0. Awnings, stall canopies, produce crates, stall frames, chalkboards and decorative counters can be swapped between colours and woods in a Chipped workbench or with the Rechiseled chisel. See Shop furniture."}},{"@type":"Question","name":"Does it work with Biomes O' Plenty, Terralith, Structory, Cobblemon or Create?","acceptedAnswer":{"@type":"Answer","text":"Yes, since 1.19.0. BOP and Create get furniture in their woods and stones. Market towns generate in BOP and Terralith biomes and keep clear of Structory's structures. Cobblemon gets three creatures of Shopfront's own (Pennypig, Awnmit and Cratling), a Poke Mart, Pokemon in market towns and apricorn crates. See Other mods."}},{"@type":"Question","name":"Is there stone furniture?","acceptedAnswer":{"@type":"Answer","text":"Yes, since 1.19.0. Counters, stall frames, benches and planters come in twelve stones. See Shop furniture."}},{"@type":"Question","name":"Does it work with Townhall?","acceptedAnswer":{"@type":"Answer","text":"Yes. Both use Lightman's Currency bank accounts, and Townhall vote and crate rewards can give Shopfront free Market rent and shop promotions. See the Townhall guide."}},{"@type":"Question","name":"Can I change settings without restarting the server?","acceptedAnswer":{"@type":"Answer","text":"Yes. Run /shopfront editor, change settings in the config editor that opens, then run the /shopfront applyedits command it gives you. If you edited the config file by hand instead, run /shopfront reload. See Configuration."}},{"@type":"Question","name":"Can players sit on benches?","acceptedAnswer":{"@type":"Answer","text":"Yes, since 1.19.0. Right-click a Market Bench with an empty hand to sit, and sneak to stand up."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://voidpulsar-wiki.vercel.app/"},{"@type":"ListItem","position":2,"name":"Shopfront guide","item":"https://voidpulsar-wiki.vercel.app/shopfront"},{"@type":"ListItem","position":3,"name":"Questions and answers","item":"https://voidpulsar-wiki.vercel.app/shopfront/faq"}]}]}</script>
-<meta name="theme-color" content="#0f1424">
+<meta name="theme-color" content="#07060d">
 <meta name="google-site-verification" content="b6Em_u7gFS0TMg9tjtdWQ2M8hc-BjFnhsKqOLu7CHzI">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/pixelify-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="bar">
-  <a class="brand" href="/" aria-label="Voidpulsar Mods home">
-    <svg viewBox="0 0 16 16" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true"><rect width="16" height="16" fill="#1d2742"/><rect x="3" y="6" width="10" height="8" fill="#f3e8cf"/><rect x="2" y="4" width="12" height="2" fill="#b8402f"/><rect x="7" y="9" width="2" height="5" fill="#1d2742"/><rect x="7" y="1" width="2" height="3" fill="#f0be3a"/></svg>
-    <span>Voidpulsar Mods</span>
+  <a class="brand" href="/" aria-label="voidpulse home">
+    <img class="mark" src="/assets/brand/voidpulse-96.png" width="26" height="30" alt="">
+    <span>voidpulse</span>
   </a>
   <button class="search-btn" id="search-open" aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M6 1h4v1h1v1h1v4h-1v1h-1v1H6V8H5V7H4V3h1V2h1zm0 2v1H5v2h1v1h4V6h1V4h-1V3zM4 9h2v1H5v1H4v1H3v1H2v-1H1v-1h1v-1h1V9z"/></svg><span>Search</span><kbd>/</kbd></button>
   <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-menu"><span class="bars" aria-hidden="true"></span>Menu</button>
@@ -40,7 +41,6 @@
   <nav class="links" aria-label="Main">
     <a href="/shopfront" aria-current="page">Shopfront</a>
     <a href="/townhall">Townhall</a>
-    <a href="/play">Play</a>
     <a href="/commands">Commands</a>
     <a href="/config">Config<span class="lg"> editor</span></a>
     <a href="/screens">Screenshots</a>
@@ -56,29 +56,37 @@
 
   <!-- ============================================================ home -->
   <section id="view-home" class="view" hidden>
-    <div class="street-wrap">
-      <div id="street" class="street"></div>
-      <div class="street-copy">
-        <h1>Two mods for a server with a real economy.</h1>
-        <p>Walk into a building to read its guide. <b>Shopfront</b> turns Lightman's Currency into a shopping town. <b>Townhall</b> runs your votes, crates and everyday commands.</p>
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="hero-by"><img src="/assets/brand/voidpulse-96.png" width="36" height="42" alt="">Minecraft mods by voidpulse</p>
+        <h1>Shopfront and Townhall</h1>
+        <p class="hero-sub">Two NeoForge 1.21.1 mods for servers with a real economy. Shops, a Market to rent plots in and walled market towns, plus voting, crates and the commands every server needs.</p>
+        <p class="hero-actions"><a class="btn primary" href="/shopfront">Shopfront guide</a> <a class="btn" href="/townhall">Townhall guide</a></p>
       </div>
-      <div id="bubble" class="bubble" hidden></div>
+      <figure class="hero-shot">
+        <img src="/images/shopfront/market-town.webp" alt="A Shopfront market town: striped stalls round a stone well inside timber walls" width="1600" height="900" fetchpriority="high">
+      </figure>
+      <svg class="pulse" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 H430 L452 50 L470 14 L494 72 L514 30 L530 50 H780 L792 50 L804 38 L816 60 L826 50 H1200" pathLength="1"/></svg>
     </div>
 
     <div class="doors">
       <section class="door door-shop" aria-labelledby="door-shop">
-        <img class="door-logo" src="/assets/tex/shopfront/logo.png" alt="" width="64" height="64">
-        <h2 class="door-name" id="door-shop">Shopfront</h2>
-        <p class="door-text">An add-on for Lightman's Currency. Shop furniture that works as real traders, a Market dimension where players rent plots, staff with salaries, billboards, village markets and a server Shop Terminal.</p>
-        <p class="door-ver">Version <b data-ver="shopfront">1.19.0</b> for Minecraft 1.21.1. Needs Lightman's Currency 2.3.</p>
-        <p class="door-links"><a class="door-go" href="/shopfront">Read the guide</a> <a class="door-dl" href="https://www.curseforge.com/minecraft/mc-mods/shopfront" target="_blank" rel="noopener">Download on CurseForge</a></p>
+        <div class="door-top">
+          <img src="/assets/tex/shopfront/logo.png" alt="" width="56" height="56">
+          <div><h2 class="door-name" id="door-shop">Shopfront</h2>
+          <p class="door-ver">Version <b data-ver="shopfront">1.19.0</b> for Minecraft 1.21.1. Needs Lightman's Currency 2.3.</p></div>
+        </div>
+        <p class="door-text">An add-on for Lightman's Currency. Shop furniture that works as real traders, a Market dimension where players rent plots, walled market towns, staff with salaries, billboards, village markets and a server Shop Terminal.</p>
+        <p class="door-links"><a href="/shopfront">Read the guide</a> <a href="https://www.curseforge.com/minecraft/mc-mods/shopfront" target="_blank" rel="noopener">Download on CurseForge</a></p>
       </section>
       <section class="door door-hall" aria-labelledby="door-hall">
-        <img class="door-logo" src="/assets/tex/townhall/logo.png" alt="" width="64" height="64">
-        <h2 class="door-name" id="door-hall">Townhall</h2>
-        <p class="door-text">Voting with its own built-in Votifier listener, crates with a spinning reel, homes, warps, <code>/tpa</code>, kits and moderation. Every command has a LuckPerms node.</p>
-        <p class="door-ver">Version <b data-ver="townhall">1.3.0</b> for Minecraft 1.21.1. Lightman's Currency and Flan are optional.</p>
-        <p class="door-links"><a class="door-go" href="/townhall">Read the guide</a> <a class="door-dl" href="https://www.curseforge.com/minecraft/mc-mods/townhall" target="_blank" rel="noopener">Download on CurseForge</a></p>
+        <div class="door-top">
+          <img src="/assets/tex/townhall/logo.png" alt="" width="56" height="56">
+          <div><h2 class="door-name" id="door-hall">Townhall</h2>
+          <p class="door-ver">Version <b data-ver="townhall">1.3.0</b> for Minecraft 1.21.1. Lightman's Currency and Flan are optional.</p></div>
+        </div>
+        <p class="door-text">Voting with its own built-in Votifier listener, crates with a spinning reel, homes, warps, <code>/tpa</code>, kits and moderation. Every command has a LuckPerms node, and settings change live from this site.</p>
+        <p class="door-links"><a href="/townhall">Read the guide</a> <a href="https://www.curseforge.com/minecraft/mc-mods/townhall" target="_blank" rel="noopener">Download on CurseForge</a></p>
       </section>
     </div>
 
@@ -116,101 +124,10 @@
         <dl class="tools">
           <dt><a href="/config">Config editor</a></dt><dd>Change either mod's settings with switches and sliders, then download the finished file.</dd>
           <dt><a href="/commands">Command finder</a></dt><dd>All 102 commands from both mods. Search, then click one to copy it.</dd>
-          <dt><a href="/play">Try the mods</a></dt><dd>Open a Townhall crate, price an item the way the Shop Terminal does, and fill villager requests.</dd>
           <dt><a href="/screens">Screenshots</a></dt><dd>Every screen and building, taken in game.</dd>
         </dl>
       </section>
     </div>
-  </section>
-
-  <!-- ============================================================ play -->
-  <section id="view-play" class="view" hidden>
-    <div class="page-head">
-      <h1>Try the mods in your browser</h1>
-      <p>Three small toys built from real features. The numbers are the mods' defaults.</p>
-    </div>
-
-    <article class="toy crate-toy" aria-labelledby="crate-title">
-      <div class="toy-copy">
-        <h2 id="crate-title">Open a crate</h2>
-        <p>Townhall's crates spin a reel that slows down and lands on your prize. The server picks the prize the moment the key is used, so closing the screen early never loses it. Drag the crate to turn it.</p>
-        <div class="seg" role="radiogroup" aria-label="Crate">
-          <button role="radio" aria-checked="true" data-crate="vote">Vote Crate</button>
-          <button role="radio" aria-checked="false" data-crate="legendary">Legendary Crate</button>
-        </div>
-        <p class="sub" id="style-label">Crate model</p>
-        <div class="styles" id="styles" role="radiogroup" aria-labelledby="style-label"></div>
-        <p class="tally" id="tally" aria-live="polite">No crates opened yet.</p>
-      </div>
-      <div class="crate-stage">
-        <div class="crate-scene" id="crate-scene">
-          <div class="crate-name" id="crate-name">Vote Crate</div>
-          <div class="beam" id="beam" aria-hidden="true"></div>
-          <div class="crate3d" id="crate3d" role="img" aria-label="A Townhall crate"></div>
-          <div class="crate-shadow" aria-hidden="true"></div>
-        </div>
-        <div class="th-gui">
-          <div class="th-title" id="gui-title">Vote Crate</div>
-          <div class="reel-window">
-            <div class="marker" aria-hidden="true"></div>
-            <div class="reel" id="reel"></div>
-          </div>
-          <div class="won" id="won" aria-live="polite">Use a key to open the crate.</div>
-          <div class="th-bar" aria-hidden="true"><i id="th-bar"></i></div>
-        </div>
-        <button class="btn big keybtn" id="open-crate"><img src="/assets/tex/townhall/crate_key.png" alt="" width="32" height="32">Open with a key</button>
-      </div>
-    </article>
-
-    <article class="toy worth-toy" aria-labelledby="worth-title">
-      <div class="toy-copy">
-        <h2 id="worth-title">What's it worth?</h2>
-        <p>Shopfront gives every item a value from its recipe: the ingredients, plus a markup for the work. The Shop Terminal sells at value × 1.5 and buys back at value × 0.4. Move the sliders to see what your config would do.</p>
-        <label class="pick">Item
-          <select id="worth-item"></select>
-        </label>
-        <div class="sliders">
-          <label>Craft markup <output id="o-craft">1.1</output><input type="range" id="s-craft" min="1" max="1.6" step="0.05" value="1.1"></label>
-          <label>Buy markup <output id="o-buy">1.5</output><input type="range" id="s-buy" min="1" max="3" step="0.1" value="1.5"></label>
-          <label>Sell rate <output id="o-sell">0.4</output><input type="range" id="s-sell" min="0" max="1" step="0.05" value="0.4"></label>
-        </div>
-      </div>
-      <div class="worth-out">
-        <div class="mc-panel terminal" aria-label="Shop Terminal">
-          <div class="mc-head"><span>Shop Terminal</span><span class="bank">Bank: 2i9c</span></div>
-          <div class="term-row">
-            <span class="em" id="t-icon" aria-hidden="true"></span>
-            <span class="t-text"><span class="t-name" id="t-name"></span><span class="t-price" id="t-price"></span></span>
-            <span class="t-left" id="t-left"></span>
-            <span class="mc-btn" aria-hidden="true">Buy</span><span class="mc-btn" aria-hidden="true">Sell</span>
-          </div>
-          <div class="prices">
-            <div><span>Worth</span><strong id="p-value"></strong></div>
-            <div><span>Terminal sells for</span><strong id="p-buy"></strong></div>
-            <div><span>Terminal buys for</span><strong id="p-sell"></strong></div>
-          </div>
-        </div>
-        <p class="warn" id="worth-warn" hidden>Sell rate is above the buy markup: players could buy and sell back for profit.</p>
-        <details class="how-worked" open>
-          <summary>How the value is worked out</summary>
-          <div class="tree" id="worth-tree"></div>
-        </details>
-      </div>
-    </article>
-
-    <article class="toy villager-toy" aria-labelledby="vill-title">
-      <div class="toy-copy">
-        <h2 id="vill-title">Help the villagers</h2>
-        <p>With Shopfront, villagers ask for goods that fit their job and pay 1.5× what the goods are worth. Pick a stack from your hotbar, then the villager who wants it. Each delivery also wins you a heart (better prices).</p>
-        <p class="score"><span id="coins">0c</span> earned <span id="hearts" role="img" aria-label="0 of 5 hearts"></span></p>
-        <p class="msg" id="vill-msg" aria-live="polite">Pick a stack to start.</p>
-      </div>
-      <div class="vill-stage">
-        <div class="villagers" id="villagers"></div>
-        <div class="hotbar" id="hotbar" role="listbox" aria-label="Hotbar"></div>
-        <button class="btn ghost" id="refill">New hotbar</button>
-      </div>
-    </article>
   </section>
 
   <!-- ============================================================ commands -->
@@ -380,7 +297,7 @@
 
 <footer class="foot">
   <div class="foot-main">
-    <p><b>Shopfront</b> and <b>Townhall</b> are made by Voidpulsar. Questions, bug reports and ideas go in the <a href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener">Discord</a>. If the mods help your server, you can <a href="https://paypal.me/KameronBENNETT672" target="_blank" rel="noopener">support development on PayPal</a>.</p>
+    <p><b>Shopfront</b> and <b>Townhall</b> are made by voidpulse. Questions, bug reports and ideas go in the <a href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener">Discord</a>. If the mods help your server, you can <a href="https://paypal.me/KameronBENNETT672" target="_blank" rel="noopener">support development on PayPal</a>.</p>
   </div>
   <nav class="foot-links" aria-label="Footer">
     <a href="/shopfront">Shopfront guide</a>
@@ -393,11 +310,9 @@
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<canvas id="confetti" aria-hidden="true"></canvas>
 
 <script src="/assets/marked.min.js"></script>
 <script src="/assets/site-data.js"></script>
-<script src="/assets/icons.js"></script>
 <script src="/assets/config.js"></script>
 <script src="/assets/app.js"></script>
 </body>

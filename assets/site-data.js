@@ -113,7 +113,7 @@
     // The address the site is served from. Change this one line if the Vercel project gets another name or a custom domain,
     // then run `node scripts/prerender.mjs` again.
     url: "https://voidpulsar-wiki.vercel.app",
-    name: "Voidpulsar Mods",
+    name: "voidpulse",
     repo: "https://github.com/voidpulsaryt/Voidpulsar-Mod-Wiki",
     discord: "https://discord.com/invite/tg8KJkvxUn",
     paypal: "https://paypal.me/KameronBENNETT672",

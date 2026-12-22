@@ -65,7 +65,7 @@ const softwareApp = (mod) => ({
   description: mod === "shopfront"
     ? "An add-on for Lightman's Currency: shop furniture that trades, a rentable Market dimension, staff, billboards, village markets and a server Shop Terminal."
     : "Voting with a built-in Votifier listener, crates with a spinning reel, homes, warps, teleport requests, kits and moderation for NeoForge servers.",
-  author: { "@type": "Person", name: "Voidpulsar" },
+  author: { "@type": "Person", name: "voidpulse" },
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
 });
 // Google's FAQ format: each h2 is a question, the text up to the next h2 is its answer
@@ -81,16 +81,14 @@ const crumbs = (items) => ({
 const pages = [];
 const add = (p) => pages.push(p);
 
-add({ path: "/", file: "index.html", view: "home", title: "Voidpulsar Mods: guides for Shopfront and Townhall",
+add({ path: "/", file: "index.html", view: "home", title: "voidpulse: guides for Shopfront and Townhall",
   description: "Guides for Shopfront and Townhall, NeoForge 1.21.1 mods for Minecraft servers: shops and a Market dimension for Lightman's Currency, plus voting, crates and server commands.",
   image: "/assets/og/home.png", ld: [{ "@type": "WebSite", "@id": SITE.url + "/#site", name: SITE.name, url: SITE.url + "/" }, softwareApp("shopfront"), softwareApp("townhall")] });
-add({ path: "/play", file: "play.html", view: "play", title: "Try the mods: Voidpulsar Mods",
-  description: "Open a Townhall crate, price items the way Shopfront's Shop Terminal does, and fill villager supply requests, all in your browser.", image: "/assets/og/home.png" });
-add({ path: "/commands", file: "commands.html", view: "commands", title: "Find a command: Voidpulsar Mods",
+add({ path: "/commands", file: "commands.html", view: "commands", title: "Find a command: voidpulse",
   description: `All ${CMDS.length} Shopfront and Townhall commands in one searchable list, with what each one does. Click a command to copy it.`, image: "/assets/og/home.png" });
-add({ path: "/config", file: "config.html", view: "config", title: "Config editor: Voidpulsar Mods",
+add({ path: "/config", file: "config.html", view: "config", title: "Config editor: voidpulse",
   description: "Edit Townhall and Shopfront config files with switches and sliders, watch the TOML file change as you go, then download it for your server.", image: "/assets/og/home.png" });
-add({ path: "/screens", file: "screens.html", view: "screens", title: "Screenshots: Voidpulsar Mods",
+add({ path: "/screens", file: "screens.html", view: "screens", title: "Screenshots: voidpulse",
   description: `${SHOTS.length} in-game screenshots of Shopfront and Townhall: crates, the Shop Terminal, village markets, the Market dimension and every menu.`, image: "/assets/og/home.png" });
 
 const search = [];
@@ -119,7 +117,7 @@ for (const mod of Object.keys(GUIDES)) {
     }
   }
 }
-add({ path: "/404", file: "404.html", view: "missing", title: "Page not found: Voidpulsar Mods", description: "This page doesn't exist.", image: "/assets/og/home.png", noindex: true });
+add({ path: "/404", file: "404.html", view: "missing", title: "Page not found: voidpulse", description: "This page doesn't exist.", image: "/assets/og/home.png", noindex: true });
 
 // the config editor's tab and file-note markup, taken from assets/config.js so both stay the same
 let _cfgParts = null;
