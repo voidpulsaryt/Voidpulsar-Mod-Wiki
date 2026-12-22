@@ -1,7 +1,7 @@
 // Builds a real HTML page for every address on the site, so search engines and link previews see each page's content
 // without running JavaScript. Run after changing a guide, the template or assets/site-data.js:
 //   node scripts/prerender.mjs
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -64,6 +64,7 @@ const softwareApp = (mod) => ({
   sameAs: [SITE.curseforge[mod]],
   description: mod === "shopfront"
     ? "An add-on for Lightman's Currency: shop furniture that trades, a rentable Market dimension, staff, billboards, village markets and a server Shop Terminal."
+    : mod === "charter" ? "Coming soon: Towny-style towns and nations, personal claims and a postal service for NeoForge."
     : "Voting with a built-in Votifier listener, crates with a spinning reel, homes, warps, teleport requests, kits and moderation for NeoForge servers.",
   author: { "@type": "Person", name: "voidpulse" },
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
@@ -104,8 +105,8 @@ for (const mod of Object.keys(GUIDES)) {
     const trail = [["Home", "/"], [`${GUIDES[mod][0]} guide`, `/${mod}`]];
     if (page !== "index") trail.push([label, path]);
     add({ path, file: page === "index" ? `${mod}/index.html` : `${mod}/${page}.html`, view: "docs", mod, page, html, title, description,
-      image: `/assets/og/${mod}.png`, type: page === "index" ? "website" : "article", modified: lastChanged(file),
-      ld: [page === "faq" ? faqLD(html) : page === "index" ? softwareApp(mod) : { "@type": "TechArticle", headline: h1, description, url: SITE.url + path, dateModified: lastChanged(file), inLanguage: "en", about: { "@id": `${SITE.url}/${mod}#mod` }, isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.url + "/" } }, crumbs(trail)] });
+      image: existsSync(join(ROOT, `assets/og/${mod}.png`)) ? `/assets/og/${mod}.png` : "/assets/og/home.png", type: page === "index" ? "website" : "article", modified: lastChanged(file),
+      ld: [page === "faq" ? faqLD(html) : page === "index" ? (SITE.curseforge[mod] ? softwareApp(mod) : { "@type": "WebPage", name: h1, description, url: SITE.url + path, inLanguage: "en" }) : { "@type": "TechArticle", headline: h1, description, url: SITE.url + path, dateModified: lastChanged(file), inLanguage: "en", about: { "@id": `${SITE.url}/${mod}#mod` }, isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.url + "/" } }, crumbs(trail)] });
     // search index: one entry per section, split at h2/h3
     const parts = html.split(/(?=<h[23] id=")/);
     for (const part of parts) {

@@ -24,6 +24,7 @@
   --halo: #e2c2ff;
   --shop: #ffc21a;
   --hall: #5fd6c5;
+  --charter: #ff8f7a;
   --bad: #ff7a8a;
   --title: "Unbounded", system-ui, sans-serif;
   --ui: "JetBrains Mono", ui-monospace, Menlo, monospace;
@@ -106,6 +107,12 @@ code { font-family: var(--ui); font-size: .88em; }
 .door { padding: 26px 28px 24px; background: var(--panel); border: 1px solid var(--line); border-top: 2px solid var(--m); border-radius: var(--r); display: flex; flex-direction: column; gap: 14px; }
 .door-shop { --m: var(--shop); }
 .door-hall { --m: var(--hall); }
+.door-charter { --m: var(--charter); grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.05fr; gap: 28px; align-items: stretch; }
+.door-body { display: flex; flex-direction: column; gap: 14px; }
+.door-shot { display: block; border: 1px solid var(--line); border-radius: 2px; overflow: hidden; align-self: center; }
+.door-shot img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.door-shot:hover { border-color: var(--m); }
+.soon { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 3px 9px; font: 600 12px/1.4 var(--ui); color: var(--void); background: var(--charter); border-radius: 3px; }
 .door-top { display: flex; gap: 16px; align-items: center; }
 .door-top img { width: 56px; height: 56px; image-rendering: pixelated; flex: none; }
 .door-name { margin: 0; font: 800 26px/1.1 var(--title); color: var(--ink); }
@@ -327,6 +334,7 @@ code { font-family: var(--ui); font-size: .88em; }
 .shot figcaption b::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; background: var(--m, var(--pulse)); vertical-align: 1px; }
 .shot[data-mod="Shopfront"] { --m: var(--shop); }
 .shot[data-mod="Townhall"] { --m: var(--hall); }
+.shot[data-mod="Charter"] { --m: var(--charter); }
 .lightbox { max-width: min(1300px, 96vw); width: 100%; padding: 0; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--panel); color: var(--soft); }
 .lightbox::backdrop { background: #07060de6; }
 .lightbox figure { margin: 0; }
@@ -398,7 +406,7 @@ code { font-family: var(--ui); font-size: .88em; }
   .menu .cta .btn { flex: 1; padding: 12px; }
 
   .hero { grid-template-columns: 1fr; padding-bottom: 64px; }
-  .doors, .home-split { grid-template-columns: 1fr; }
+  .doors, .home-split, .door-charter { grid-template-columns: 1fr; }
   .ingame-grid { grid-template-columns: 1fr; }
   .ingame-grid .big { grid-row: auto; }
   .docs { grid-template-columns: 1fr; gap: 20px; padding-top: 20px; }

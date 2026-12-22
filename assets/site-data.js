@@ -7,6 +7,7 @@
       ["commands", "Commands"], ["configuration", "Configuration"], ["data-packs", "Data packs"], ["admin", "Server admin"], ["mod-support", "Other mods"], ["faq", "Questions and answers"], ["changelog", "Changelog"]]],
     townhall: ["Townhall", [["index", "Overview"], ["getting-started", "Getting started"], ["voting", "Voting"], ["crates", "Crates"], ["commands", "Commands"],
       ["teleports", "Spawn and teleports"], ["money-and-claims", "Money and claims"], ["permissions", "Permissions and LuckPerms"], ["configuration", "Configuration"], ["faq", "Questions and answers"], ["changelog", "Changelog"]]],
+    charter: ["Charter", [["index", "Coming soon"]]],
   };
 
   const CMDS = [
@@ -62,6 +63,15 @@
   ];
 
   const SHOTS = [
+    ["Charter", "charter/postman-on-the-way.webp", "The postman", "Coming soon in Charter: a postman walks your mail to your post box."],
+    ["Charter", "charter/town-overview.webp", "The town screen", "Coming soon in Charter: your town's level, land, bank, tax and upkeep."],
+    ["Charter", "charter/town-map.webp", "The land map", "Coming soon in Charter: towns, nations, allies, enemies and personal claims around you."],
+    ["Charter", "charter/town-rules.webp", "Town rules", "Coming soon in Charter: who may build, break, switch and use items, for each group."],
+    ["Charter", "charter/town-claims.webp", "Your own land", "Coming soon in Charter: personal claims outside towns, with trusted friends."],
+    ["Charter", "charter/post-letter.webp", "The post office", "Coming soon in Charter: letters, parcels and courier contracts."],
+    ["Charter", "charter/post-contracts.webp", "Courier contracts", "Coming soon in Charter: carry a parcel to its recipient's post box and get paid."],
+    ["Charter", "charter/xaeros-maps.webp", "On Xaero's maps", "Coming soon in Charter: towns drawn on Xaero's World Map and Minimap."],
+    ["Charter", "charter/journeymap.webp", "On JourneyMap", "Coming soon in Charter: towns drawn on JourneyMap, with their names."],
     ["Townhall", "townhall/00-six-crate-models.webp", "The six crate models", "Classic, Supply Crate, Strongbox, Royal Coffer, Reliquary and Ender Vault, each with its name floating above it."],
     ["Townhall", "townhall/01-crate-catalog.webp", "Crate catalogue", "/crates shows every crate. Pick one to see its rewards."],
     ["Townhall", "townhall/02-crate-preview.webp", "Crate preview", "Every prize, your keys and how many you've opened. Hover a prize to see its chance."],
@@ -130,6 +140,7 @@
   const OVERVIEW_TITLES = {
     shopfront: "Shopfront guide: shop furniture and a Market dimension for Lightman's Currency",
     townhall: "Townhall guide: voting, crates and server commands for NeoForge",
+    charter: "Charter, coming soon: towns, nations, claims and mail for NeoForge",
   };
   const docTitle = (mod, page, h1) => (page === "index" ? OVERVIEW_TITLES[mod] : `${h1}: ${GUIDES[mod][0]} guide`);
   const pageTitle = (mod, page) => (GUIDES[mod][1].find((p) => p[0] === page) || [, "Overview"])[1];
