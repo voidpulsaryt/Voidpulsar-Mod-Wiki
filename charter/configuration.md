@@ -1,0 +1,44 @@
+# Configuration
+
+Charter's settings are in `config/charter-common.toml`. The easiest way to change them is the [config editor](/config).
+
+## Changing settings without a restart
+
+1. Run `/charter editor` in game or in the console. It gives a link to the config editor, filled in with your server's current settings.
+2. Change what you like.
+3. The editor shows a command under **Apply without restarting**, like `/charter applyedits q1ZKU7…`. Run it. Settings take effect at once.
+
+Edited the file by hand? Run `/charter reload`.
+
+## Amounts
+
+Money settings are written the way players type them: `10g`, `2g 5i`, `50c` (copper, iron, gold, emerald, diamond, netherite coins). With Lightman's Currency they are coins from bank accounts. Without it, players pay in emeralds: `emeraldWorth` sets how much one emerald is worth (100, a gold coin, by default).
+
+## The sections
+
+- **towns:**
+  - money: `foundingCost` (10g), `claimCost` (1g), `outpostCost` (5g), `townUpkeep` (5i), `chunkUpkeep` (1i), `maxTax` (5g), `bonusChunkCost` (2g) and `visitFee`;
+  - land: `baseChunks` (8), `chunksPerResident` (4) and `townGap` (2 chunks between towns);
+  - debt: `allowDebt` and `maxDebtDays` (7), or `missedUpkeepDays` without debt;
+  - the rest: `purgeInactiveDays` (off), `levels`, `dayHours` (24), chat tags and entry titles.
+- **nations:** `foundingCost` (50g), `nationUpkeep` (1g), `maxTax` (10g), `warPvp`, `friendlyFire`, `neutralUpkeepPercent` and `levels`.
+- **protection:**
+  - `opsInCreativeBypass`;
+  - `alwaysUsable`: blocks anyone may use, like shops and crates;
+  - `noTownDimensions`: Shopfront's Market by default;
+  - `showOnMaps` and `guardHomes`.
+- **claims:** `enabled`, `startingChunks` (4), `hoursPerChunk` (2), `maxEarnedChunks` (64), `chunkPrice` (1g), `maxBoughtChunks` (64) and `allowNextToTowns`.
+- **jail:** `maxHours` (72), `bailPerHour` (1g) and `blockedCommands`.
+- **mail:**
+  - postage: `letterPostage` (free), `parcelPostage` (2i) and `parcelStackPostage` (1i);
+  - sizes: `parcelStacks` (9), `letterLength` and `contractStacks` (27);
+  - delivery: `deliverySeconds` (20), `postman` and `lettersAnywhere`;
+  - contracts: `contractMaxHours` (72) and `contractsPerCourier` (3).
+- **money:** `emeraldWorth`.
+- **editor:** `editorUrl`, the page `/charter editor` links to.
+
+---
+
+**Need help or have an idea?** Join the [Discord](https://discord.com/invite/tg8KJkvxUn). **Like the mods?** You can support development on [PayPal](https://paypal.me/KameronBENNETT672).
+
+[Wiki home](../README.md) · [Shopfront](../shopfront/README.md) · [Townhall](../townhall/README.md) · [Charter](../charter/README.md)

@@ -1,6 +1,6 @@
 # Voidpulsar Mod Wiki
 
-Guides for **Shopfront** and **Townhall**, two NeoForge 1.21.1 mods for running a Minecraft server with a real economy.
+Guides for **Shopfront**, **Townhall** and **Charter**, three NeoForge 1.21.1 mods for running a Minecraft server with a real economy, towns and nations.
 
 This repo is also the website: `index.html` is the site (the guides, a command finder, a config editor and a screenshot gallery), styled in the voidpulse brand from the stream overlays, and it reads these Markdown pages. It's plain HTML, CSS and JavaScript with no build step, so Vercel can serve it as it is.
 
@@ -19,13 +19,20 @@ An add-on for Lightman's Currency that turns it into a whole shopping town: furn
 
 Server voting with a built-in Votifier listener, crates with a spinning reward screen, and 80+ everyday server commands (homes, warps, `/tpa`, kits, moderation), all with proper screens and LuckPerms support.
 
+### [Charter](charter/README.md)
+![Charter](https://voidpulsar-wiki.vercel.app/images/curseforge/charter/banner-hero.png)
+
+Towny-style towns and nations with plots, ranks, outposts and wars, personal claims for everyone else (it replaces Flan), and a postal service with a postman, letters, parcels and courier contracts. Shows on Xaero's maps and JourneyMap.
+
 ## Using them together
 
-Both mods work on their own. Together they connect:
+Each mod works on its own. Together they connect:
 
 - Townhall's votes and crates can give **Shopfront free Market rent** and **shop promotions**.
 - Both use **Lightman's Currency** bank accounts, so money from votes, crates, shops, the Shop Terminal and villager requests all ends up in one place.
-- Both support **Flan** claims.
+- All three use **Lightman's Currency**, and Charter's towns keep Shopfront's shops usable by visitors and stay out of the Market.
+- Charter keeps Townhall's nicknames and crates working in towns, and stops homes being set in land that keeps you out.
+- Shopfront and Townhall support **Flan** claims; Charter replaces Flan and can import its claims.
 
 ## Support
 

@@ -64,7 +64,7 @@ const softwareApp = (mod) => ({
   sameAs: [SITE.curseforge[mod]],
   description: mod === "shopfront"
     ? "An add-on for Lightman's Currency: shop furniture that trades, a rentable Market dimension, staff, billboards, village markets and a server Shop Terminal."
-    : mod === "charter" ? "Coming soon: Towny-style towns and nations, personal claims and a postal service for NeoForge."
+    : mod === "charter" ? "Towny-style towns and nations, plots, personal claims that replace Flan, and a postal service with a postman, for NeoForge."
     : "Voting with a built-in Votifier listener, crates with a spinning reel, homes, warps, teleport requests, kits and moderation for NeoForge servers.",
   author: { "@type": "Person", name: "voidpulse" },
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
@@ -82,15 +82,15 @@ const crumbs = (items) => ({
 const pages = [];
 const add = (p) => pages.push(p);
 
-add({ path: "/", file: "index.html", view: "home", title: "voidpulse: guides for Shopfront and Townhall",
-  description: "Guides for Shopfront and Townhall, NeoForge 1.21.1 mods for Minecraft servers: shops and a Market dimension for Lightman's Currency, plus voting, crates and server commands.",
-  image: "/assets/og/home.png", ld: [{ "@type": "WebSite", "@id": SITE.url + "/#site", name: SITE.name, url: SITE.url + "/" }, softwareApp("shopfront"), softwareApp("townhall")] });
+add({ path: "/", file: "index.html", view: "home", title: "voidpulse: guides for Shopfront, Townhall and Charter",
+  description: "Guides for Shopfront, Townhall and Charter, NeoForge 1.21.1 mods for Minecraft servers: shops and a Market dimension for Lightman's Currency, voting, crates and server commands, and towns, nations and mail.",
+  image: "/assets/og/home.png", ld: [{ "@type": "WebSite", "@id": SITE.url + "/#site", name: SITE.name, url: SITE.url + "/" }, softwareApp("shopfront"), softwareApp("townhall"), softwareApp("charter")] });
 add({ path: "/commands", file: "commands.html", view: "commands", title: "Find a command: voidpulse",
-  description: `All ${CMDS.length} Shopfront and Townhall commands in one searchable list, with what each one does. Click a command to copy it.`, image: "/assets/og/home.png" });
+  description: `All ${CMDS.length} Shopfront, Townhall and Charter commands in one searchable list, with what each one does. Click a command to copy it.`, image: "/assets/og/home.png" });
 add({ path: "/config", file: "config.html", view: "config", title: "Config editor: voidpulse",
-  description: "Edit Townhall and Shopfront config files with switches and sliders, watch the TOML file change as you go, then download it for your server.", image: "/assets/og/home.png" });
+  description: "Edit Townhall, Shopfront and Charter config files with switches and sliders, watch the TOML file change as you go, then download it for your server.", image: "/assets/og/home.png" });
 add({ path: "/screens", file: "screens.html", view: "screens", title: "Screenshots: voidpulse",
-  description: `${SHOTS.length} in-game screenshots of Shopfront and Townhall: crates, the Shop Terminal, village markets, the Market dimension and every menu.`, image: "/assets/og/home.png" });
+  description: `${SHOTS.length} in-game screenshots of Shopfront, Townhall and Charter: crates, the Shop Terminal, the Market, towns, the land map and the post office.`, image: "/assets/og/home.png" });
 
 const search = [];
 for (const mod of Object.keys(GUIDES)) {

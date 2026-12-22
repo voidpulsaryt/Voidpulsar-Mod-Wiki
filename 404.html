@@ -59,9 +59,9 @@
     <div class="hero">
       <div class="hero-copy">
         <p class="hero-by"><img src="/assets/brand/voidpulse-96.png" width="36" height="42" alt="">Minecraft mods by voidpulse</p>
-        <h1>Shopfront and Townhall</h1>
-        <p class="hero-sub">Two NeoForge 1.21.1 mods for servers with a real economy. Shops, a Market to rent plots in and walled market towns, plus voting, crates and the commands every server needs.</p>
-        <p class="hero-actions"><a class="btn primary" href="/shopfront">Shopfront guide</a> <a class="btn" href="/townhall">Townhall guide</a></p>
+        <h1>Shopfront, Townhall and Charter</h1>
+        <p class="hero-sub">Three NeoForge 1.21.1 mods for servers with a real economy. Shops and a Market to rent plots in, voting, crates and the commands every server needs, and towns, nations and mail.</p>
+        <p class="hero-actions"><a class="btn primary" href="/shopfront">Shopfront guide</a> <a class="btn" href="/townhall">Townhall guide</a> <a class="btn" href="/charter">Charter guide</a></p>
       </div>
       <figure class="hero-shot">
         <img src="/images/shopfront/market-town.webp" alt="A Shopfront market town: striped stalls round a stone well inside timber walls" width="1600" height="900" fetchpriority="high">
@@ -92,11 +92,11 @@
         <div class="door-body">
           <div class="door-top">
             <img src="/images/charter/logo.png" alt="" width="56" height="56">
-            <div><h2 class="door-name" id="door-charter">Charter <span class="soon">Coming soon</span></h2>
-            <p class="door-ver">For Minecraft 1.21.1. Lightman's Currency is optional, and it replaces Flan.</p></div>
+            <div><h2 class="door-name" id="door-charter">Charter <span class="soon">New</span></h2>
+            <p class="door-ver">Version <b data-ver="charter">1.0.0</b> for Minecraft 1.21.1. Lightman's Currency is optional, and it replaces Flan.</p></div>
           </div>
           <p class="door-text">Towny-style towns and nations with ranks, plots, outposts and wars. Personal claims for everyone else. And a postal service: letters, parcels, courier contracts and a postman who walks your mail to your post box. Shows on Xaero's maps and JourneyMap.</p>
-          <p class="door-links"><a href="/charter">See what's coming</a> <a href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener">Hear first on Discord</a></p>
+          <p class="door-links"><a href="/charter">Read the guide</a> <a href="https://www.curseforge.com/minecraft/mc-mods/charter-towns-nations-claims-mail" target="_blank" rel="noopener">Download on CurseForge</a></p>
         </div>
         <a class="door-shot" href="/charter"><img src="/images/charter/postman-on-the-way.webp" alt="Charter's postman walking up a village path to a blue post box" width="1280" height="800" loading="lazy"></a>
       </section>
@@ -151,9 +151,10 @@
     <div class="finder">
       <input id="cmd-q" type="search" placeholder="Search commands" aria-label="Search commands" autocomplete="off">
       <div class="seg" role="radiogroup" aria-label="Mod">
-        <button role="radio" aria-checked="true" data-mod="all">Both</button>
+        <button role="radio" aria-checked="true" data-mod="all">All</button>
         <button role="radio" aria-checked="false" data-mod="Shopfront">Shopfront</button>
         <button role="radio" aria-checked="false" data-mod="Townhall">Townhall</button>
+        <button role="radio" aria-checked="false" data-mod="Charter">Charter</button>
       </div>
     </div>
     <p class="count" id="cmd-count" aria-live="polite"></p>
@@ -219,8 +220,8 @@
       <div class="seg" role="radiogroup" aria-label="Mod">
         <button role="radio" aria-checked="true" data-shots="all">All</button>
         <button role="radio" aria-checked="false" data-shots="Shopfront">Shopfront</button>
-        <button role="radio" aria-checked="false" data-shots="Charter">Charter</button>
         <button role="radio" aria-checked="false" data-shots="Townhall">Townhall</button>
+        <button role="radio" aria-checked="false" data-shots="Charter">Charter</button>
       </div>
     </div>
     <div class="shots" id="shots"></div>

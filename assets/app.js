@@ -128,7 +128,7 @@
       showDoc(parts[0], page, anchor);
       return;
     }
-    document.title = view === "missing" ? "Page not found: voidpulse" : TITLES[view] ? `${TITLES[view]}: voidpulse` : "voidpulse: guides for Shopfront and Townhall";
+    document.title = view === "missing" ? "Page not found: voidpulse" : TITLES[view] ? `${TITLES[view]}: voidpulse` : "voidpulse: guides for Shopfront, Townhall and Charter";
     if (view === "config") window.vpConfigEditor(anchor);
     if (view === "commands") {
       const q = new URLSearchParams(location.search).get("q");
