@@ -6,8 +6,8 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-  const FILES = ["townhall-common", "lcshopfront-server", "lcshopfront-commerce", "lcshopfront-common"];
-  const APPLY = { "townhall-common": "/townhall applyedits", "lcshopfront-server": "/shopfront applyedits", "lcshopfront-commerce": "/shopfront applyedits", "lcshopfront-common": "/shopfront applyedits" };
+  const FILES = ["townhall-common", "lcshopfront-server", "lcshopfront-commerce", "lcshopfront-common", "charter-common"];
+  const APPLY = { "townhall-common": "/townhall applyedits", "lcshopfront-server": "/shopfront applyedits", "lcshopfront-commerce": "/shopfront applyedits", "lcshopfront-common": "/shopfront applyedits", "charter-common": "/charter applyedits" };
   const CHAT_LIMIT = 256;   // the longest command a player can type in chat
   let live = null;          // the server's settings, when opened from /townhall editor or /shopfront editor: { file, mod, version, values }
   const CHOICE_LABEL = { EVERYONE: "Everyone", OP: "Ops", DISABLED: "Off" };
@@ -149,8 +149,8 @@
     for (const s of DATA[file].sections) for (const k of s.keys) known.add(id(s, k));
     const skipped = Object.keys(live.values).filter((k) => !known.has(k));
     for (const [k, v] of Object.entries(live.values)) if (known.has(k)) { const [, key] = find(k); if (!same(v, key.default)) values[k] = v; }
-    const modName = live.mod === "townhall" ? "Townhall" : "Shopfront";
-    const want = window.VP && window.VP.SITE.versions[live.mod === "townhall" ? "townhall" : "shopfront"];
+    const modName = { townhall: "Townhall", charter: "Charter" }[live.mod] || "Shopfront";
+    const want = window.VP && window.VP.SITE.versions[{ townhall: "townhall", charter: "charter" }[live.mod] || "shopfront"];
     $("#cfg-live").hidden = false;
     $("#cfg-live").innerHTML = `<p><b>Editing your server's settings</b> for ${esc(DATA[file].file.split("/").pop())}${live.version ? `, from ${modName} ${esc(live.version)}` : ""}. Change what you like, then run the command under <i>Apply without restarting</i>.</p>`
       + (want && live.version && live.version !== want ? `<p>This editor matches ${modName} ${esc(want)}. Settings your version doesn't have are still shown; the server skips them.</p>` : "")

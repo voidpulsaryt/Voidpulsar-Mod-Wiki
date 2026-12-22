@@ -127,7 +127,7 @@
     repo: "https://github.com/voidpulsaryt/Voidpulsar-Mod-Wiki",
     discord: "https://discord.com/invite/tg8KJkvxUn",
     paypal: "https://paypal.me/KameronBENNETT672",
-    versions: { shopfront: "1.19.0", townhall: "1.3.0" },
+    versions: { shopfront: "1.19.0", townhall: "1.3.0", charter: "1.0.0" },
     curseforge: { shopfront: "https://www.curseforge.com/minecraft/mc-mods/shopfront", townhall: "https://www.curseforge.com/minecraft/mc-mods/townhall" },
   };
 

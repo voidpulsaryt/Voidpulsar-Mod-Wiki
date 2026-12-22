@@ -2738,6 +2738,917 @@
   "about": "Item values, the Shop Terminal and villager supply requests. Also per world, like the server config.",
   "version": ""
  },
+ "charter-common": {
+  "sections": [
+   {
+    "name": "towns",
+    "about": "Towns: founding, land, taxes and upkeep",
+    "raw": [
+     "Towns: founding, land, taxes and upkeep"
+    ],
+    "keys": [
+     {
+      "key": "foundingCost",
+      "about": "What it costs to found a town (includes its first chunk)",
+      "default": "10g",
+      "raw": [
+       "What it costs to found a town (includes its first chunk)"
+      ],
+      "type": "string",
+      "value": "10g"
+     },
+     {
+      "key": "claimCost",
+      "about": "What each extra chunk costs, paid from the town bank",
+      "default": "1g",
+      "raw": [
+       "What each extra chunk costs, paid from the town bank"
+      ],
+      "type": "string",
+      "value": "1g"
+     },
+     {
+      "key": "townUpkeep",
+      "about": "Daily upkeep every town pays from its bank",
+      "default": "5i",
+      "raw": [
+       "Daily upkeep every town pays from its bank"
+      ],
+      "type": "string",
+      "value": "5i"
+     },
+     {
+      "key": "chunkUpkeep",
+      "about": "Extra daily upkeep for each claimed chunk",
+      "default": "1i",
+      "raw": [
+       "Extra daily upkeep for each claimed chunk"
+      ],
+      "type": "string",
+      "value": "1i"
+     },
+     {
+      "key": "maxTax",
+      "about": "The most a town may charge each resident per day",
+      "default": "5g",
+      "raw": [
+       "The most a town may charge each resident per day"
+      ],
+      "type": "string",
+      "value": "5g"
+     },
+     {
+      "key": "baseChunks",
+      "about": "Chunks a town may claim with only its mayor",
+      "default": 8,
+      "raw": [
+       "Chunks a town may claim with only its mayor",
+       "Default: 8",
+       "Range: 1 ~ 100000"
+      ],
+      "defaultText": "8",
+      "min": 1.0,
+      "max": 100000.0,
+      "type": "int",
+      "value": 8
+     },
+     {
+      "key": "chunksPerResident",
+      "about": "Extra chunks allowed for every other resident",
+      "default": 4,
+      "raw": [
+       "Extra chunks allowed for every other resident",
+       "Default: 4",
+       "Range: 0 ~ 100000"
+      ],
+      "defaultText": "4",
+      "min": 0.0,
+      "max": 100000.0,
+      "type": "int",
+      "value": 4
+     },
+     {
+      "key": "missedUpkeepDays",
+      "about": "Days in a row a town may miss its upkeep before it falls (its land is freed)",
+      "default": 3,
+      "raw": [
+       "Days in a row a town may miss its upkeep before it falls (its land is freed)",
+       "Default: 3",
+       "Range: 1 ~ 365"
+      ],
+      "defaultText": "3",
+      "min": 1.0,
+      "max": 365.0,
+      "type": "int",
+      "value": 3
+     },
+     {
+      "key": "townGap",
+      "about": "Wilderness chunks that must separate two towns that aren't in the same nation",
+      "default": 2,
+      "raw": [
+       "Wilderness chunks that must separate two towns that aren't in the same nation",
+       "Default: 2",
+       "Range: 0 ~ 64"
+      ],
+      "defaultText": "2",
+      "min": 0.0,
+      "max": 64.0,
+      "type": "int",
+      "value": 2
+     },
+     {
+      "key": "spawnCooldown",
+      "about": "Seconds between uses of /town spawn",
+      "default": 30,
+      "raw": [
+       "Seconds between uses of /town spawn",
+       "Default: 30",
+       "Range: 0 ~ 86400"
+      ],
+      "defaultText": "30",
+      "min": 0.0,
+      "max": 86400.0,
+      "type": "int",
+      "value": 30
+     },
+     {
+      "key": "nameLength",
+      "about": "Longest town or nation name",
+      "default": 20,
+      "raw": [
+       "Longest town or nation name",
+       "Default: 20",
+       "Range: 3 ~ 40"
+      ],
+      "defaultText": "20",
+      "min": 3.0,
+      "max": 40.0,
+      "type": "int",
+      "value": 20
+     },
+     {
+      "key": "kickUnpaidResidents",
+      "about": "Remove residents who can't pay the daily tax (otherwise they are only warned)",
+      "default": false,
+      "raw": [
+       "Remove residents who can't pay the daily tax (otherwise they are only warned)"
+      ],
+      "type": "bool",
+      "value": false
+     },
+     {
+      "key": "chatTag",
+      "about": "Show the town's name before players' names in chat and the tab list",
+      "default": true,
+      "raw": [
+       "Show the town's name before players' names in chat and the tab list"
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "enterTitles",
+      "about": "Show the town's name when a player walks in, and 'Wilderness' when they leave",
+      "default": true,
+      "raw": [
+       "Show the town's name when a player walks in, and 'Wilderness' when they leave"
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "dayHours",
+      "about": "Real hours between new days (when taxes and upkeep are collected)",
+      "default": 24.0,
+      "raw": [
+       "Real hours between new days (when taxes and upkeep are collected)",
+       "Default: 24.0",
+       "Range: 0.05 ~ 720.0"
+      ],
+      "defaultText": "24.0",
+      "min": 0.05,
+      "max": 720.0,
+      "type": "float",
+      "value": 24.0
+     },
+     {
+      "key": "outpostCost",
+      "about": "What an outpost (land that doesn't touch the town) costs, from the town bank",
+      "default": "5g",
+      "raw": [
+       "What an outpost (land that doesn't touch the town) costs, from the town bank"
+      ],
+      "type": "string",
+      "value": "5g"
+     },
+     {
+      "key": "bonusChunkCost",
+      "about": "What a town pays for each extra chunk of allowance (/town buy bonus)",
+      "default": "2g",
+      "raw": [
+       "What a town pays for each extra chunk of allowance (/town buy bonus)"
+      ],
+      "type": "string",
+      "value": "2g"
+     },
+     {
+      "key": "maxBonusChunks",
+      "about": "Most extra chunks a town can buy",
+      "default": 64,
+      "raw": [
+       "Most extra chunks a town can buy",
+       "Default: 64",
+       "Range: 0 ~ 100000"
+      ],
+      "defaultText": "64",
+      "min": 0.0,
+      "max": 100000.0,
+      "type": "int",
+      "value": 64
+     },
+     {
+      "key": "allowDebt",
+      "about": "A town that can't pay its upkeep goes into debt (it can't claim or take money out) instead of missing a day",
+      "default": true,
+      "raw": [
+       "A town that can't pay its upkeep goes into debt (it can't claim or take money out) instead of missing a day"
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "maxDebtDays",
+      "about": "How many days of upkeep a town may owe before it falls",
+      "default": 7,
+      "raw": [
+       "How many days of upkeep a town may owe before it falls",
+       "Default: 7",
+       "Range: 1 ~ 365"
+      ],
+      "defaultText": "7",
+      "min": 1.0,
+      "max": 365.0,
+      "type": "int",
+      "value": 7
+     },
+     {
+      "key": "purgeInactiveDays",
+      "about": "Remove residents who haven't played for this many days (0: never). A missing mayor hands over to the highest rank",
+      "default": 0,
+      "raw": [
+       "Remove residents who haven't played for this many days (0: never). A missing mayor hands over to the highest rank",
+       "Default: 0",
+       "Range: 0 ~ 3650"
+      ],
+      "defaultText": "0",
+      "min": 0.0,
+      "max": 3650.0,
+      "type": "int",
+      "value": 0
+     },
+     {
+      "key": "outlawSeconds",
+      "about": "Seconds an outlaw may stay in a town before being sent away",
+      "default": 10,
+      "raw": [
+       "Seconds an outlaw may stay in a town before being sent away",
+       "Default: 10",
+       "Range: 0 ~ 3600"
+      ],
+      "defaultText": "10",
+      "min": 0.0,
+      "max": 3600.0,
+      "type": "int",
+      "value": 10
+     },
+     {
+      "key": "peacefulUpkeepPercent",
+      "about": "Extra upkeep, in percent, for peaceful towns (no PvP, no war)",
+      "default": 25,
+      "raw": [
+       "Extra upkeep, in percent, for peaceful towns (no PvP, no war)",
+       "Default: 25",
+       "Range: 0 ~ 1000"
+      ],
+      "defaultText": "25",
+      "min": 0.0,
+      "max": 1000.0,
+      "type": "int",
+      "value": 25
+     },
+     {
+      "key": "maxTaxPercent",
+      "about": "With percent taxes on, the highest percentage of a resident's money a town may take a day",
+      "default": 25,
+      "raw": [
+       "With percent taxes on, the highest percentage of a resident's money a town may take a day",
+       "Default: 25",
+       "Range: 0 ~ 100"
+      ],
+      "defaultText": "25",
+      "min": 0.0,
+      "max": 100.0,
+      "type": "int",
+      "value": 25
+     },
+     {
+      "key": "taxPercentCap",
+      "about": "With percent taxes on, the most a resident pays a day",
+      "default": "10g",
+      "raw": [
+       "With percent taxes on, the most a resident pays a day"
+      ],
+      "type": "string",
+      "value": "10g"
+     },
+     {
+      "key": "mayorsBuildOnPlots",
+      "about": "Let mayors build on plots their residents own",
+      "default": false,
+      "raw": [
+       "Let mayors build on plots their residents own"
+      ],
+      "type": "bool",
+      "value": false
+     },
+     {
+      "key": "levels",
+      "about": "Town levels by number of residents: residents|name|mayor title|bonus chunks|outposts allowed",
+      "default": [
+       "1|Settlement|Founder|0|0",
+       "2|Hamlet|Elder|2|1",
+       "6|Village|Mayor|6|1",
+       "10|Town|Mayor|12|2",
+       "14|Large Town|Mayor|18|2",
+       "20|City|Lord Mayor|26|3",
+       "24|Large City|Lord Mayor|34|3",
+       "28|Metropolis|Governor|44|4"
+      ],
+      "raw": [
+       "Town levels by number of residents: residents|name|mayor title|bonus chunks|outposts allowed"
+      ],
+      "type": "list",
+      "value": [
+       "1|Settlement|Founder|0|0",
+       "2|Hamlet|Elder|2|1",
+       "6|Village|Mayor|6|1",
+       "10|Town|Mayor|12|2",
+       "14|Large Town|Mayor|18|2",
+       "20|City|Lord Mayor|26|3",
+       "24|Large City|Lord Mayor|34|3",
+       "28|Metropolis|Governor|44|4"
+      ]
+     },
+     {
+      "key": "visitFee",
+      "about": "What visitors pay (to the town bank) to teleport to another town's spawn",
+      "default": "0",
+      "raw": [
+       "What visitors pay (to the town bank) to teleport to another town's spawn"
+      ],
+      "type": "string",
+      "value": "0"
+     }
+    ]
+   },
+   {
+    "name": "nations",
+    "about": "Nations: groups of towns",
+    "raw": [
+     "Nations: groups of towns"
+    ],
+    "keys": [
+     {
+      "key": "foundingCost",
+      "about": "What it costs to found a nation, paid from the founding town's bank",
+      "default": "50g",
+      "raw": [
+       "What it costs to found a nation, paid from the founding town's bank"
+      ],
+      "type": "string",
+      "value": "50g"
+     },
+     {
+      "key": "nationUpkeep",
+      "about": "Daily upkeep every nation pays from its bank",
+      "default": "1g",
+      "raw": [
+       "Daily upkeep every nation pays from its bank"
+      ],
+      "type": "string",
+      "value": "1g"
+     },
+     {
+      "key": "maxTax",
+      "about": "The most a nation may charge each member town per day",
+      "default": "10g",
+      "raw": [
+       "The most a nation may charge each member town per day"
+      ],
+      "type": "string",
+      "value": "10g"
+     },
+     {
+      "key": "warPvp",
+      "about": "Members of enemy nations can always fight, even in towns with PvP off",
+      "default": true,
+      "raw": [
+       "Members of enemy nations can always fight, even in towns with PvP off"
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "friendlyFire",
+      "about": "Let members of the same town, nation or allied nations hurt each other",
+      "default": false,
+      "raw": [
+       "Let members of the same town, nation or allied nations hurt each other"
+      ],
+      "type": "bool",
+      "value": false
+     },
+     {
+      "key": "neutralUpkeepPercent",
+      "about": "Extra upkeep, in percent, for neutral nations",
+      "default": 25,
+      "raw": [
+       "Extra upkeep, in percent, for neutral nations",
+       "Default: 25",
+       "Range: 0 ~ 1000"
+      ],
+      "defaultText": "25",
+      "min": 0.0,
+      "max": 1000.0,
+      "type": "int",
+      "value": 25
+     },
+     {
+      "key": "levels",
+      "about": "Nation levels by total residents: residents|name|leader title|bonus chunks for each member town",
+      "default": [
+       "1|Land|Chief|0",
+       "10|Federation|Duke|2",
+       "20|Dominion|Lord|4",
+       "40|Kingdom|King|8",
+       "60|Empire|Emperor|12"
+      ],
+      "raw": [
+       "Nation levels by total residents: residents|name|leader title|bonus chunks for each member town"
+      ],
+      "type": "list",
+      "value": [
+       "1|Land|Chief|0",
+       "10|Federation|Duke|2",
+       "20|Dominion|Lord|4",
+       "40|Kingdom|King|8",
+       "60|Empire|Emperor|12"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "protection",
+    "about": "Protection of town land",
+    "raw": [
+     "Protection of town land"
+    ],
+    "keys": [
+     {
+      "key": "opsInCreativeBypass",
+      "about": "Operators in creative mode ignore town protection",
+      "default": true,
+      "raw": [
+       "Operators in creative mode ignore town protection"
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "alwaysUsable",
+      "about": "Blocks anyone may use on town land, because they guard themselves: shops, traders, ATMs, crates. Block ids, or mod:* for every block of a mod. Covers Lightman's Currency, Shopfront and Townhall crates by default.",
+      "default": [
+       "lightmanscurrency:*",
+       "lcshopfront:*",
+       "townhall:crate",
+       "charter:post_box"
+      ],
+      "raw": [
+       "Blocks anyone may use on town land, because they guard themselves: shops, traders, ATMs, crates.",
+       "Block ids, or mod:* for every block of a mod. Covers Lightman's Currency, Shopfront and Townhall crates by default."
+      ],
+      "type": "list",
+      "value": [
+       "lightmanscurrency:*",
+       "lcshopfront:*",
+       "townhall:crate",
+       "charter:post_box"
+      ]
+     },
+     {
+      "key": "noTownDimensions",
+      "about": "Dimensions where towns can't be founded or claim land (Shopfront's Market has its own plots)",
+      "default": [
+       "lcshopfront:market"
+      ],
+      "raw": [
+       "Dimensions where towns can't be founded or claim land (Shopfront's Market has its own plots)"
+      ],
+      "type": "list",
+      "value": [
+       "lcshopfront:market"
+      ]
+     },
+     {
+      "key": "guardHomes",
+      "about": "Stop players setting a home (Townhall's /sethome and similar) in a town that doesn't let them use things there",
+      "default": true,
+      "raw": [
+       "Stop players setting a home (Townhall's /sethome and similar) in a town that doesn't let them use things there"
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "showOnMaps",
+      "about": "Show town land on Xaero's World Map, Xaero's Minimap and JourneyMap",
+      "default": true,
+      "raw": [
+       "Show town land on Xaero's World Map, Xaero's Minimap and JourneyMap"
+      ],
+      "type": "bool",
+      "value": true
+     }
+    ]
+   },
+   {
+    "name": "mail",
+    "about": "The postal service",
+    "raw": [
+     "The postal service"
+    ],
+    "keys": [
+     {
+      "key": "letterPostage",
+      "about": "Postage for a letter",
+      "default": "0",
+      "raw": [
+       "Postage for a letter"
+      ],
+      "type": "string",
+      "value": "0"
+     },
+     {
+      "key": "parcelPostage",
+      "about": "Postage for a parcel",
+      "default": "2i",
+      "raw": [
+       "Postage for a parcel"
+      ],
+      "type": "string",
+      "value": "2i"
+     },
+     {
+      "key": "parcelStackPostage",
+      "about": "Extra postage for every stack in a parcel",
+      "default": "1i",
+      "raw": [
+       "Extra postage for every stack in a parcel"
+      ],
+      "type": "string",
+      "value": "1i"
+     },
+     {
+      "key": "parcelStacks",
+      "about": "Most stacks in a posted parcel (bigger shipments go by courier contract)",
+      "default": 9,
+      "raw": [
+       "Most stacks in a posted parcel (bigger shipments go by courier contract)",
+       "Default: 9",
+       "Range: 1 ~ 9"
+      ],
+      "defaultText": "9",
+      "min": 1.0,
+      "max": 9.0,
+      "type": "int",
+      "value": 9
+     },
+     {
+      "key": "deliverySeconds",
+      "about": "Seconds before posted mail arrives",
+      "default": 20,
+      "raw": [
+       "Seconds before posted mail arrives",
+       "Default: 20",
+       "Range: 0 ~ 86400"
+      ],
+      "defaultText": "20",
+      "min": 0.0,
+      "max": 86400.0,
+      "type": "int",
+      "value": 20
+     },
+     {
+      "key": "postman",
+      "about": "A postman walks mail to the recipient's post box when they're nearby",
+      "default": true,
+      "raw": [
+       "A postman walks mail to the recipient's post box when they're nearby"
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "lettersAnywhere",
+      "about": "Letters can be written and read anywhere with /mail (parcels always need a post box)",
+      "default": true,
+      "raw": [
+       "Letters can be written and read anywhere with /mail (parcels always need a post box)"
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "letterLength",
+      "about": "Longest letter, in characters",
+      "default": 1000,
+      "raw": [
+       "Longest letter, in characters",
+       "Default: 1000",
+       "Range: 50 ~ 4000"
+      ],
+      "defaultText": "1000",
+      "min": 50.0,
+      "max": 4000.0,
+      "type": "int",
+      "value": 1000
+     },
+     {
+      "key": "contractStacks",
+      "about": "Most stacks in a courier contract",
+      "default": 27,
+      "raw": [
+       "Most stacks in a courier contract",
+       "Default: 27",
+       "Range: 1 ~ 27"
+      ],
+      "defaultText": "27",
+      "min": 1.0,
+      "max": 27.0,
+      "type": "int",
+      "value": 27
+     },
+     {
+      "key": "contractMaxHours",
+      "about": "Longest time a sender may give a courier",
+      "default": 72,
+      "raw": [
+       "Longest time a sender may give a courier",
+       "Default: 72",
+       "Range: 1 ~ 720"
+      ],
+      "defaultText": "72",
+      "min": 1.0,
+      "max": 720.0,
+      "type": "int",
+      "value": 72
+     },
+     {
+      "key": "contractsPerCourier",
+      "about": "Contracts one courier may carry at once",
+      "default": 3,
+      "raw": [
+       "Contracts one courier may carry at once",
+       "Default: 3",
+       "Range: 1 ~ 50"
+      ],
+      "defaultText": "3",
+      "min": 1.0,
+      "max": 50.0,
+      "type": "int",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "name": "money",
+    "about": "Money without Lightman's Currency",
+    "raw": [
+     "Money without Lightman's Currency"
+    ],
+    "keys": [
+     {
+      "key": "emeraldWorth",
+      "about": "Without Lightman's Currency, amounts are paid in emeralds: one emerald for this many copper (100 = a gold coin)",
+      "default": 100,
+      "raw": [
+       "Without Lightman's Currency, amounts are paid in emeralds: one emerald for this many copper (100 = a gold coin)",
+       "Default: 100",
+       "Range: 1 ~ 1000000"
+      ],
+      "defaultText": "100",
+      "min": 1.0,
+      "max": 1000000.0,
+      "type": "int",
+      "value": 100
+     }
+    ]
+   },
+   {
+    "name": "claims",
+    "about": "Personal claims: land a player protects for themselves outside any town (instead of Flan)",
+    "raw": [
+     "Personal claims: land a player protects for themselves outside any town (instead of Flan)"
+    ],
+    "keys": [
+     {
+      "key": "enabled",
+      "about": "Allow personal claims",
+      "default": true,
+      "raw": [
+       "Allow personal claims"
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "startingChunks",
+      "about": "Chunks every player may claim from the start",
+      "default": 4,
+      "raw": [
+       "Chunks every player may claim from the start",
+       "Default: 4",
+       "Range: 0 ~ 100000"
+      ],
+      "defaultText": "4",
+      "min": 0.0,
+      "max": 100000.0,
+      "type": "int",
+      "value": 4
+     },
+     {
+      "key": "hoursPerChunk",
+      "about": "Hours of play that earn one more chunk (0: none earned by playing)",
+      "default": 2.0,
+      "raw": [
+       "Hours of play that earn one more chunk (0: none earned by playing)",
+       "Default: 2.0",
+       "Range: 0.0 ~ 10000.0"
+      ],
+      "defaultText": "2.0",
+      "min": 0.0,
+      "max": 10000.0,
+      "type": "float",
+      "value": 2.0
+     },
+     {
+      "key": "maxEarnedChunks",
+      "about": "Most chunks a player can earn by playing",
+      "default": 64,
+      "raw": [
+       "Most chunks a player can earn by playing",
+       "Default: 64",
+       "Range: 0 ~ 100000"
+      ],
+      "defaultText": "64",
+      "min": 0.0,
+      "max": 100000.0,
+      "type": "int",
+      "value": 64
+     },
+     {
+      "key": "chunkPrice",
+      "about": "Price of one more chunk of allowance (/claim buy); 0 turns buying off",
+      "default": "1g",
+      "raw": [
+       "Price of one more chunk of allowance (/claim buy); 0 turns buying off"
+      ],
+      "type": "string",
+      "value": "1g"
+     },
+     {
+      "key": "maxBoughtChunks",
+      "about": "Most chunks a player can buy",
+      "default": 64,
+      "raw": [
+       "Most chunks a player can buy",
+       "Default: 64",
+       "Range: 0 ~ 100000"
+      ],
+      "defaultText": "64",
+      "min": 0.0,
+      "max": 100000.0,
+      "type": "int",
+      "value": 64
+     },
+     {
+      "key": "allowNextToTowns",
+      "about": "Allow personal claims right next to towns (otherwise the town gap applies)",
+      "default": false,
+      "raw": [
+       "Allow personal claims right next to towns (otherwise the town gap applies)"
+      ],
+      "type": "bool",
+      "value": false
+     }
+    ]
+   },
+   {
+    "name": "jail",
+    "about": "Jail",
+    "raw": [
+     "Jail"
+    ],
+    "keys": [
+     {
+      "key": "maxHours",
+      "about": "Longest a town may jail someone",
+      "default": 72,
+      "raw": [
+       "Longest a town may jail someone",
+       "Default: 72",
+       "Range: 1 ~ 8760"
+      ],
+      "defaultText": "72",
+      "min": 1.0,
+      "max": 8760.0,
+      "type": "int",
+      "value": 72
+     },
+     {
+      "key": "bailPerHour",
+      "about": "Bail for each hour of a sentence (paid to the town); 0 means no bail",
+      "default": "1g",
+      "raw": [
+       "Bail for each hour of a sentence (paid to the town); 0 means no bail"
+      ],
+      "type": "string",
+      "value": "1g"
+     },
+     {
+      "key": "blockedCommands",
+      "about": "Commands jailed players can't use",
+      "default": [
+       "spawn",
+       "home",
+       "homes",
+       "tpa",
+       "tpahere",
+       "tpaccept",
+       "back",
+       "rtp",
+       "warp",
+       "warps",
+       "kill",
+       "suicide"
+      ],
+      "raw": [
+       "Commands jailed players can't use"
+      ],
+      "type": "list",
+      "value": [
+       "spawn",
+       "home",
+       "homes",
+       "tpa",
+       "tpahere",
+       "tpaccept",
+       "back",
+       "rtp",
+       "warp",
+       "warps",
+       "kill",
+       "suicide"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "editor",
+    "about": "The config editor on the website",
+    "raw": [
+     "The config editor on the website"
+    ],
+    "keys": [
+     {
+      "key": "editorUrl",
+      "about": "The web page /charter editor links to. Change it only if you host your own copy of the config editor.",
+      "default": "https://voidpulsar-wiki.vercel.app/config",
+      "raw": [
+       "The web page /charter editor links to. Change it only if you host your own copy of the config editor."
+      ],
+      "type": "string",
+      "value": "https://voidpulsar-wiki.vercel.app/config"
+     }
+    ]
+   }
+  ],
+  "mod": "Charter",
+  "file": "config/charter-common.toml",
+  "about": "Everything in Charter: towns, nations, personal claims, protection, jail, mail and money without Lightman's Currency.",
+  "version": ""
+ },
  "lcshopfront-common": {
   "sections": [
    {
