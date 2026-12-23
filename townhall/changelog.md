@@ -2,6 +2,28 @@
 
 What changed in each version of Townhall, newest first. Downloads are on [CurseForge](https://www.curseforge.com/minecraft/mc-mods/townhall/files).
 
+## Townhall 1.4.0: Daily Rewards
+
+Released 22 December 2026.
+
+For Minecraft 1.21.1, NeoForge 21.1.197+. Lightman's Currency, Shopfront and Flan stay optional.
+
+### New
+- **Daily rewards.** `/daily` opens a calendar with a reward for each day of a login streak. Claim once a day to keep the streak; miss a day and it starts again from day 1. Set the rewards in the new `config/townhall/daily.json`, using the same reward types as votes, and choose whether the last day repeats or the week starts over. Players get a clickable reminder on join, and `/daily claim` claims without the screen. The command is in the voting group and open to everyone by default.
+- **Config button.** Townhall's settings can now be changed from the Mods list in game, with a readable name for every setting.
+- **Vote party bar.** A purple boss bar shows the votes so far towards the next vote party. By default it appears for 30 seconds after each vote and to anyone who runs `/voteparty`; set `party.bossbar` in `votes.json` to `always` or `off`, and `bossbarSeconds` for how long it stays.
+- **Crate effects.** Each crate style has its own sound and particles when a key goes in, and a bigger burst when the prize lands: sparkles from rare up, fireworks from epic, and a totem burst for legendary prizes. Only when opened at a crate block.
+- The mod's info in the Mods list links to the wiki, and NeoForge's update checker now finds new versions.
+
+### Look
+- Every screen (crates, homes, warps, teleport requests, money, claims and the crate configurator) now looks like a vanilla container, the same as Shopfront's: grey panels, dark text, vanilla buttons and item slots.
+- Crate gems are shaded like vanilla gems: emerald for Classic, gold for Iron, ruby for Royal, amethyst for Arcane and ender green for Ender. Supply crates have a paper shipping label.
+- The money screen's "nothing yet" message no longer runs off the edges.
+- Removed the old crate model and four textures nothing used.
+
+### Tests
+- New tests: daily rewards (claiming, streaks and missed days) and the vote party bar showing and hiding. 35 tests in all.
+
 ## Townhall 1.3.0
 
 Released 21 December 2026.

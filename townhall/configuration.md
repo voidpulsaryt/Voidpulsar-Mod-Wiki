@@ -2,6 +2,8 @@
 
 The main settings are in `config/townhall-common.toml`. Votes, crates and buttons are JSON files in `config/townhall/` (see [Voting](voting.md) and [Crates](crates.md)).
 
+You can also change them in game: open **Mods** from the main menu or pause menu, pick Townhall and press **Config**.
+
 | Section | Settings |
 |---|---|
 | `votifier` | `enabled`, `host`, `port` (8192), `debug` |

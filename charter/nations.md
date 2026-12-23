@@ -17,6 +17,18 @@ A nation is a group of towns under a capital. Its leader is the mayor of the cap
 - **Peace:** `/nation neutral <nation>` ends an alliance, or your side of a war. A war ends when both sides have called it off.
 - **Neutral nations:** `/nation toggle neutral` makes a nation neutral. Nobody can declare war on it, and it can't declare war. Neutral nations pay 25% more upkeep.
 
+## Sieges
+
+A nation at war can besiege an enemy town and plunder its bank.
+
+- **Starting:** the leader or an assistant runs `/nation siege <town>`. It costs 20 gold from the nation bank, and the town must belong to a nation you're at war with.
+- **The fight:** for 20 minutes, every attacker standing in the town's land pushes a capture bar up and every defender standing there pushes it down (up to 2 points a second either way). Both sides see the bar at the top of the screen. Attackers and defenders can fight inside the town the whole time, even if its PvP is off.
+- **Winning:** fill the bar (600 points) and the attackers take 25% of the town bank into the nation bank. If time runs out first, the town keeps the 20 gold the siege cost.
+- **Limits:** peaceful towns and neutral nations can't be besieged, at least one of the town's residents must be online, a nation runs one siege at a time, and a town can't be besieged again for 24 hours.
+- **Checking:** `/siege` lists sieges in progress. Operators can end one with `/charter endsiege <town>`, which refunds the attackers. They're also refunded if the server stops mid-siege.
+
+All of these numbers are in the `sieges` section of the [config](configuration.md).
+
 ## Levels
 
 Nations grow with the residents of all their towns, and every member town gets bonus land:

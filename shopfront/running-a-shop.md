@@ -48,7 +48,7 @@ Roles give the right LC permissions on every trader on your plot automatically, 
 ## Open, closed and reviews
 
 - **Open and closed:** `/market close` and `/market open` (or the Open/Closed Sign). A closed shop turns customers away, but you and your staff can still use it.
-- **Reviews:** customers who bought from you can leave a 1 to 5 star review with `/market review <stars> [comment]`. `/market reviews` shows them.
+- **Reviews:** after their first purchase, each customer gets one chat message with five clickable stars to rate your shop. They can also leave a 1 to 5 star review with `/market review <stars> [comment]`. `/market reviews` shows them, and the Market Directory can sort shops by best rated. Operators can turn the chat prompt off with `askForReviews`.
 - **Shop of the Week:** every Monday the shop with the most sales in the past week wins. It's announced to everyone and gets the top spot in the Directory.
 - **History:** `/market history` lists recent sales, and `/market report` sums up takings, salaries and taxes.
 

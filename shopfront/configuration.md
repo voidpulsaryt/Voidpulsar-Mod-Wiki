@@ -2,6 +2,8 @@
 
 Shopfront has three config files in the server's `config` folder. You can change all three while the server runs: see [Changing settings without a restart](#changing-settings-without-a-restart).
 
+In single player you can also change them in game: open **Mods**, pick Shopfront and press **Config**. On a server, use the files or the [config editor](/config).
+
 ## lcshopfront-server.toml
 
 The Market and running shops. Per world (in `serverconfig`) unless you copy it to `defaultconfigs`.

@@ -1,5 +1,15 @@
 # Changelog
 
+## Charter 1.1.0: Sieges
+
+Released 22 December 2026.
+
+- **Sieges.** The leader or an assistant of a nation at war can besiege an enemy town with `/nation siege <town>`, paid from the nation bank. For the next 20 minutes, attackers standing in the town's land fill a capture bar and defenders standing there empty it, shown as a boss bar to both sides. Fill it and the attackers take 25% of the town bank; hold out and the town keeps what the siege cost. Both sides can fight inside the town during the siege. Peaceful towns and neutral nations can't be besieged, a resident must be online, and a town gets a 24-hour cooldown after a siege. Everything is set in the new `sieges` section of the config. `/siege` lists sieges in progress, and operators can end one with `/charter endsiege <town>` (the attackers get their money back, as they do if the server stops mid-siege).
+- The town screen, post office and parcel screen now look like vanilla containers, the same as Shopfront's and Townhall's. Rules that are switched on show in green, and the open tab looks pressed in.
+- **Config button.** Charter's settings can now be changed from the Mods list in game, with a readable name for every setting.
+- NeoForge's update checker now finds new versions.
+- New test for sieges. 25 tests in all.
+
 ## Charter 1.0.0
 
 Released 22 December 2026.

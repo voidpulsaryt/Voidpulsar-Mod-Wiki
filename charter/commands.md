@@ -56,6 +56,8 @@
 | `/nation ally <nation>` | Offer or accept an alliance |
 | `/nation enemy <nation>` | Declare war |
 | `/nation neutral <nation>` | End an alliance, or your side of a war |
+| `/nation siege <town>` | Besiege an enemy town (see [Sieges](nations.md#sieges)) |
+| `/siege` | Sieges in progress |
 | `/nation toggle neutral\|public` | Stay out of wars / open the nation spawn |
 | `/nation assistant add\|remove <player>` | Nation assistants |
 | `/nation deposit\|withdraw\|tax <amount>` | The nation bank and tax |

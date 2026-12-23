@@ -24,6 +24,7 @@ Configuring and removing crates need `townhall.crate.configure` and `townhall.cr
 - **Previewing:** left-click a crate, or right-click it without a key, to see every prize in its rarity's colour. Hover a prize for its exact chance.
 - **Opening:** right-click with a key, or press **Open**. A reel races past the marker, slows down and lands on your prize. Sneak while clicking to skip the spin.
 - **Closing early** still gives the prize. The server picks it when the key is used, so it's never lost or given twice.
+- **Effects:** at a crate block, each style has its own sound and particles when the key goes in, and a bigger burst when the prize lands. Rarer prizes get chimes, fireworks and, for legendary, a totem burst.
 - **Announcements:** rare wins are announced to the whole server.
 - **Virtual keys:** keys that didn't fit in your inventory are used automatically. `/keys` lists them.
 

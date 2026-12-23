@@ -2,6 +2,8 @@
 
 Charter's settings are in `config/charter-common.toml`. The easiest way to change them is the [config editor](/config).
 
+You can also change them in game: open **Mods** from the main menu or pause menu, pick Charter and press **Config**.
+
 ## Changing settings without a restart
 
 1. Run `/charter editor` in game or in the console. It gives a link to the config editor, filled in with your server's current settings.
@@ -22,6 +24,7 @@ Money settings are written the way players type them: `10g`, `2g 5i`, `50c` (cop
   - debt: `allowDebt` and `maxDebtDays` (7), or `missedUpkeepDays` without debt;
   - the rest: `purgeInactiveDays` (off), `levels`, `dayHours` (24), chat tags and entry titles.
 - **nations:** `foundingCost` (50g), `nationUpkeep` (1g), `maxTax` (10g), `warPvp`, `friendlyFire`, `neutralUpkeepPercent` and `levels`.
+- **sieges:** `enabled`, `cost` (20g), `minutes` (20), `pointsToWin` (600), `plunderPercent` (25), `cooldownHours` (24) and `minDefendersOnline` (1).
 - **protection:**
   - `opsInCreativeBypass`;
   - `alwaysUsable`: blocks anyone may use, like shops and crates;

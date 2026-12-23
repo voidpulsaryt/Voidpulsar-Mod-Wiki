@@ -147,6 +147,21 @@
       ],
       "type": "choice",
       "value": "EVERYONE"
+     },
+     {
+      "key": "daily",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
      }
     ]
    },
@@ -2103,6 +2118,16 @@
       "max": 90.0,
       "type": "int",
       "value": 25
+     },
+     {
+      "key": "askForReviews",
+      "about": "After a customer's first purchase from a shop, ask them once in chat to rate it (clickable stars).",
+      "default": true,
+      "raw": [
+       "After a customer's first purchase from a shop, ask them once in chat to rate it (clickable stars)."
+      ],
+      "type": "bool",
+      "value": true
      }
     ]
    },
@@ -3640,6 +3665,113 @@
       ],
       "type": "string",
       "value": "https://voidpulsar-wiki.vercel.app/config"
+     }
+    ]
+   },
+   {
+    "name": "sieges",
+    "about": "Sieges: a nation at war attacks one enemy town for a while. Attackers standing in the town's land fill a capture bar, defenders standing there empty it. Fill it and the attackers plunder the town bank; run out of time and the defenders keep what the siege cost.",
+    "raw": [
+     "Sieges: a nation at war attacks one enemy town for a while. Attackers standing in the town's land",
+     "fill a capture bar, defenders standing there empty it. Fill it and the attackers plunder the town bank;",
+     "run out of time and the defenders keep what the siege cost."
+    ],
+    "keys": [
+     {
+      "key": "enabled",
+      "about": "Allow sieges",
+      "default": true,
+      "raw": [
+       "Allow sieges"
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "cost",
+      "about": "What starting a siege costs, from the attacking nation's bank",
+      "default": "20g",
+      "raw": [
+       "What starting a siege costs, from the attacking nation's bank"
+      ],
+      "type": "string",
+      "value": "20g"
+     },
+     {
+      "key": "minutes",
+      "about": "How long a siege lasts, in minutes",
+      "default": 20,
+      "raw": [
+       "How long a siege lasts, in minutes",
+       "Default: 20",
+       "Range: 2 ~ 240"
+      ],
+      "defaultText": "20",
+      "min": 2.0,
+      "max": 240.0,
+      "type": "int",
+      "value": 20
+     },
+     {
+      "key": "pointsToWin",
+      "about": "Capture points needed to win. Each second adds the number of attackers in the town minus the defenders there (at most 2 either way), so 600 is 5 minutes held by attackers alone",
+      "default": 600,
+      "raw": [
+       "Capture points needed to win. Each second adds the number of attackers in the town minus the",
+       "defenders there (at most 2 either way), so 600 is 5 minutes held by attackers alone",
+       "Default: 600",
+       "Range: 20 ~ 100000"
+      ],
+      "defaultText": "600",
+      "min": 20.0,
+      "max": 100000.0,
+      "type": "int",
+      "value": 600
+     },
+     {
+      "key": "plunderPercent",
+      "about": "Percent of the town bank the attackers take if they win",
+      "default": 25,
+      "raw": [
+       "Percent of the town bank the attackers take if they win",
+       "Default: 25",
+       "Range: 0 ~ 100"
+      ],
+      "defaultText": "25",
+      "min": 0.0,
+      "max": 100.0,
+      "type": "int",
+      "value": 25
+     },
+     {
+      "key": "cooldownHours",
+      "about": "Hours before a town can be besieged again",
+      "default": 24,
+      "raw": [
+       "Hours before a town can be besieged again",
+       "Default: 24",
+       "Range: 0 ~ 720"
+      ],
+      "defaultText": "24",
+      "min": 0.0,
+      "max": 720.0,
+      "type": "int",
+      "value": 24
+     },
+     {
+      "key": "minDefendersOnline",
+      "about": "Residents of the town who must be online to start a siege, so nobody is raided while asleep",
+      "default": 1,
+      "raw": [
+       "Residents of the town who must be online to start a siege, so nobody is raided while asleep",
+       "Default: 1",
+       "Range: 0 ~ 100"
+      ],
+      "defaultText": "1",
+      "min": 0.0,
+      "max": 100.0,
+      "type": "int",
+      "value": 1
      }
     ]
    }

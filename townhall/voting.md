@@ -28,18 +28,42 @@ Already used Votifier? Drop your old keys into `config/townhall/votifier/` and t
   "offlineVotes": true,
   "duplicateMinutes": 5,
   "streaks": { "graceHours": 36, "rewards": { "7": [ ], "30": [ ] } },
-  "party": { "every": 50, "rewards": [ ] },
+  "party": { "every": 50, "rewards": [ ], "bossbar": "vote", "bossbarSeconds": 30 },
   "reminder": { "minutes": 60, "onJoin": true }
 }
 ```
 
 - **offlineVotes:** votes for offline players are handed out when they join.
 - **streaks:** days in a row with at least one vote. A reward is given on the exact day listed.
-- **party:** every `every` votes server-wide, everyone online gets the party rewards.
+- **party:** every `every` votes server-wide, everyone online gets the party rewards. A boss bar shows the votes so far: with `"bossbar": "vote"` it appears for `bossbarSeconds` after each vote and to anyone who runs `/voteparty`. Use `"always"` to keep it up, or `"off"`.
+
+## Daily rewards
+
+`/daily` opens a calendar of login rewards, one for each day of a streak. Players claim once a day. Missing a day starts the streak again from day 1. `/daily claim` claims without opening the screen, and players get a clickable reminder when they join.
+
+The rewards are in `config/townhall/daily.json`, with the same [reward types](#reward-types) as votes:
+
+```json
+{
+  "enabled": true,
+  "afterLastDay": "repeat",
+  "remindOnJoin": true,
+  "claimed": "&a{player} claimed day {day} of their daily rewards. &7(/daily)",
+  "days": [
+    [{"type": "xp", "levels": 3}, {"type": "money", "amount": "5i"}],
+    [{"type": "item", "item": {"id": "minecraft:bread", "count": 16}}],
+    [{"type": "key", "crate": "legendary", "count": 1}]
+  ]
+}
+```
+
+- **days:** one list of rewards per day, as many days as you like (the default file has seven).
+- **afterLastDay:** `repeat` keeps giving the last day's rewards, `restart` goes back to day 1.
+- **claimed:** broadcast when someone claims. `{player}`, `{day}` and `{streak}` are filled in. Leave it empty for no broadcast.
 
 ## Reward types
 
-These work for votes, streaks, parties and crate prizes.
+These work for votes, streaks, parties, daily rewards and crate prizes.
 
 | type | fields | gives |
 |---|---|---|
@@ -55,7 +79,7 @@ These work for votes, streaks, parties and crate prizes.
 
 ## Player commands
 
-`/vote`, `/votetop [month|all]`, `/votes [player]`, `/voteparty`.
+`/vote`, `/votetop [month|all]`, `/votes [player]`, `/voteparty`, `/daily`, `/daily claim`.
 
 ---
 

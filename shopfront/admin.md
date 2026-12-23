@@ -7,7 +7,7 @@
   - `rent_sale`: rent 25% off.
   - `grand_opening`: both.
 - **Running one:** `/market event start <type> <minutes> [name]` and `/market event stop`. A countdown bar shows while it runs.
-- **Schedule:** events can run weekly from the `events` section of the config.
+- **Schedule:** events can run weekly from the `events` section of the config. The Market is told 15 and 5 minutes before a scheduled event starts, and festivals remind shopkeepers to join with `/market festival <percent>`.
 
 ## Resetting the Market
 

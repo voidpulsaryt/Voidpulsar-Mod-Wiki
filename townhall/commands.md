@@ -5,6 +5,7 @@ Every command can be set to `EVERYONE`, `OP` or `DISABLED` in `config/townhall-c
 ## Voting and crates
 
 - `/vote`, `/votetop [month|all]`, `/votes [player]`, `/voteparty`
+- `/daily`, `/daily claim`: daily login rewards
 - `/keys`, `/crates`
 - Admin: `/townhall info|reload|editor|applyedits|commands|fakevote|testvote|setparty`, `/crate give|givevirtual|giveall|set|config|list|preview|open`
 

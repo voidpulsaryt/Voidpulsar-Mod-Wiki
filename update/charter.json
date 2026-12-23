@@ -1,10 +1,11 @@
 {
   "homepage": "https://www.curseforge.com/minecraft/mc-mods/charter-towns-nations-claims-mail",
   "promos": {
-    "1.21.1-latest": "1.0.0",
-    "1.21.1-recommended": "1.0.0"
+    "1.21.1-latest": "1.1.0",
+    "1.21.1-recommended": "1.1.0"
   },
   "1.21.1": {
+    "1.1.0": "Sieges.",
     "1.0.0": "The first release."
   }
 }

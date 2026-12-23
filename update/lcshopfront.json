@@ -1,10 +1,11 @@
 {
   "homepage": "https://www.curseforge.com/minecraft/mc-mods/shopfront",
   "promos": {
-    "1.21.1-latest": "1.19.0",
-    "1.21.1-recommended": "1.19.0"
+    "1.21.1-latest": "1.20.0",
+    "1.21.1-recommended": "1.20.0"
   },
   "1.21.1": {
+    "1.20.0": "Reviews and Settings.",
     "1.19.0": "Market Towns.",
     "1.18.0": "Village Commerce.",
     "1.17.0": "Shopfront 1.17.0",

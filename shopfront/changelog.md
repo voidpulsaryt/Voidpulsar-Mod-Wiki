@@ -2,6 +2,28 @@
 
 What changed in each version of Shopfront, newest first. Downloads are on [CurseForge](https://www.curseforge.com/minecraft/mc-mods/shopfront/files).
 
+## Shopfront 1.20.0: Reviews and Settings
+
+Released 22 December 2026.
+
+For Minecraft 1.21.1, NeoForge 21.1.197+, Lightman's Currency 1.21-2.3.0.6 (2.3.x). Optional: Flan, Chipped, Rechiseled, Biomes O' Plenty, Terralith, Structory, Cobblemon and Create.
+
+### Reviews
+- **Customers are asked to review.** After a customer's first purchase from a shop they haven't reviewed, they get one chat message with five clickable stars, and clicking one leaves that rating from anywhere. Each customer is asked once per shop. Turn it off with `askForReviews` in the loyalty settings.
+- **Best rated sort.** The Market directory's sort button now goes from busiest to best rated to A to Z.
+
+### Settings and events
+- **Config button.** Shopfront's settings can now be changed from the Mods list in game, with a readable name for every setting. Market settings are per world, so they're only editable in single player or from the server's files.
+- **Event warnings.** Scheduled marketplace events are announced 15 and 5 minutes before they start, and festivals remind shopkeepers they can join with `/market festival <percent>`.
+- The mod's info in the Mods list links to the wiki, and NeoForge's update checker now finds new versions.
+
+### Look
+- The plot office, shop terminal, market directory, cash register and display counter look more like vanilla. Bright emerald, neon and flat-colour textures became wood, a notice board, a slate menu board, a parchment map and shaded gems.
+- Removed 50 textures nothing used any more (the old parasol and merchant textures).
+
+### Tests
+- New test: customers are asked to review once and can rate from anywhere. 65 tests in all.
+
 ## Shopfront 1.19.0: Market Towns
 
 Released 21 December 2026.
