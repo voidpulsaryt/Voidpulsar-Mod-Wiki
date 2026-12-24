@@ -148,6 +148,7 @@ function readReleases(mod) {
       anchor: VP.slug(stripTags(marked.parseInline(head))),
       intro: marked.parseInline(intro),
       parts: [...body.matchAll(/^### (.+)$/gm)].map((h) => stripTags(marked.parseInline(h[1]))),
+      notes: marked.parse(body.replace(/^Released .*$/m, "").replace(/^### /gm, "#### ")),
     };
   });
 }
@@ -200,6 +201,22 @@ pages.push(
   {
     path: "/screens", file: "screens.html", view: "screens", image: home, title: "Screenshots: voidpulse",
     description: `${SHOTS.length} in-game screenshots of Shopfront, Townhall and Charter: crates, the Shop Terminal, the Market, towns, the land map and the post office.`,
+  },
+  {
+    path: "/rewards", file: "rewards.html", view: "rewards", image: home, title: "Reward files: voidpulse",
+    description: "Edit Townhall's votes.json, daily.json and crate files with forms: vote sites and rewards, streaks, vote parties, daily rewards and crate prizes with their chances.",
+  },
+  {
+    path: "/setup", file: "setup.html", view: "setup", image: home, title: "Server setup: voidpulse",
+    description: "Pick what you want on your Minecraft server to see which of Shopfront, Townhall and Charter you need, then follow a setup checklist for each.",
+  },
+  {
+    path: "/permissions", file: "permissions.html", view: "permissions", image: home, title: "Townhall permission nodes: voidpulse",
+    description: "Every Townhall permission node for LuckPerms, with its default and what it allows. Copy nodes or whole /lp commands.",
+  },
+  {
+    path: "/blocks", file: "blocks.html", view: "blocks", image: home, title: "Shopfront blocks: voidpulse",
+    description: "Every Shopfront block: counters, shelves and baskets that trade, market stalls, signs, billboards and decoration, with pictures.",
   },
   {
     path: "/servers", file: "servers.html", view: "servers", image: home, title: "Servers and modpacks: voidpulse",
@@ -260,6 +277,9 @@ function configParts() {
   return win.vpConfigParts;
 }
 
+// Pages with a Spanish version (tools/build-es.mjs), for hreflang links
+const SPANISH_OF = (path) => (path === "/" ? "/es" : /^\/(shopfront|townhall|charter)(\/getting-started)?$/.test(path) ? "/es" + path : null);
+
 function render(p) {
   const url = SITE.url + p.path;
   const head = [
@@ -275,6 +295,7 @@ function render(p) {
     '<meta property="og:image:width" content="1200">',
     '<meta property="og:image:height" content="630">',
     '<meta name="twitter:card" content="summary_large_image">',
+    ...(SPANISH_OF(p.path) ? [`<link rel="alternate" hreflang="en" href="${url}">`, `<link rel="alternate" hreflang="es" href="${SITE.url}${SPANISH_OF(p.path)}">`] : []),
     p.ld && `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": p.ld }).replace(/</g, "\\u003c")}</script>`,
   ].filter(Boolean).join("\n");
 
@@ -326,7 +347,10 @@ for (const p of pages) {
 }
 
 writeFileSync(join(ROOT, "assets/data/search.json"), JSON.stringify(search));
-writeFileSync(join(ROOT, "assets/data/releases.json"), JSON.stringify(releases));
+writeFileSync(join(ROOT, "assets/data/releases.json"), JSON.stringify(releases.map(({ notes, ...r }) => r)));
+// the full notes, for "What's new since my version" on /updates, newest first within each mod
+writeFileSync(join(ROOT, "assets/data/notes.json"), JSON.stringify(Object.values(releasesByMod).flat()
+  .map((r) => ({ mod: r.mod, name: r.name, version: r.version, title: r.title, date: r.date, html: r.notes }))));
 
 // RSS, for anyone who wants to hear about new versions in a feed reader or a Discord bot.
 const xml = (t) => String(t).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
@@ -371,6 +395,9 @@ for (const [mod, list] of Object.entries(releasesByMod)) {
 }
 
 const listed = pages.filter((p) => !p.noindex);
+// The Spanish pages
+const { buildSpanish } = await import("./build-es.mjs");
+for (const p of buildSpanish({ ROOT, marked, VP, lastChanged })) listed.push(p);
 const urls = listed.map((p) => `  <url><loc>${SITE.url}${p.path}</loc><lastmod>${p.modified || today}</lastmod></url>`);
 writeFileSync(join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
 writeFileSync(join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);

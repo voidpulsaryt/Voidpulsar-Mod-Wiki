@@ -63,11 +63,14 @@
         return crumbs(mod, page, html) + html + pager(mod, page) + pageMeta(mod, page, updated);
     }
     // Above the title: which guide this is, the page, and roughly how long it takes to read.
+    /** Guide pages that also have a Spanish version under /es/ (the same for each mod). */
+    const SPANISH = ["index", "getting-started"];
     function crumbs(mod, page, html) {
         const words = stripTags(html).split(/\s+/).filter(Boolean).length;
         const minutes = Math.max(1, Math.round(words / 220));
         const here = page === "index" ? "" : `<span class="sep" aria-hidden="true">›</span><span>${esc(pageTitle(mod, page))}</span>`;
-        return `<p class="crumbs" data-mod="${GUIDES[mod][0]}"><a href="/${mod}">${slotHTML(mod)}${GUIDES[mod][0]} guide</a>${here}<span class="read">${minutes} min read</span></p>`;
+        const es = SPANISH.includes(page) ? `<a class="lang" href="/es/${mod}${page === "index" ? "" : "/" + page}" hreflang="es" lang="es">En español</a>` : "";
+        return `<p class="crumbs" data-mod="${GUIDES[mod][0]}"><a href="/${mod}">${slotHTML(mod)}${GUIDES[mod][0]} guide</a>${here}<span class="read">${minutes} min read</span>${es}</p>`;
     }
     // The code arrives already escaped, so quotes are &quot; and entities are skipped whole.
     function colourJSON(code) {

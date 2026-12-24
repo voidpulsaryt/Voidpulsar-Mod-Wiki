@@ -186,8 +186,8 @@
 
   /* Pages and addresses. Every view lives in this one document; the address decides which one shows. */
 
-  const PAGES: Record<string, string> = { commands: "Find a command", screens: "Screenshots", config: "Config editor", updates: "Updates", servers: "Servers and modpacks" };
-  const VIEWS = ["home", "commands", "config", "screens", "updates", "servers", "docs", "missing"];
+  const PAGES: Record<string, string> = { commands: "Find a command", screens: "Screenshots", config: "Config editor", updates: "Updates", servers: "Servers and modpacks", rewards: "Reward files", setup: "Server setup", permissions: "Permission nodes", blocks: "Shopfront blocks" };
+  const VIEWS = ["home", "commands", "config", "screens", "updates", "servers", "rewards", "setup", "permissions", "blocks", "docs", "missing"];
   let shownPath: string | null = null;
 
   const partsOf = (pathname: string) => pathname.replace(/\.html$/, "").replace(/\/index$/, "").split("/").filter(Boolean);
@@ -232,7 +232,7 @@
     // the Guides and Tools buttons show which group the open page belongs to
     const costs = top === "charter" && sub === "costs";
     $('.dd[data-dd="guides"] .dd-btn').classList.toggle("here", view === "docs" && !costs);
-    $('.dd[data-dd="tools"] .dd-btn').classList.toggle("here", ["commands", "config", "screens"].includes(view) || costs);
+    $('.dd[data-dd="tools"] .dd-btn').classList.toggle("here", ["commands", "config", "screens", "rewards", "setup", "permissions", "blocks"].includes(view) || costs);
     closeDropdowns();
     for (const a of $$(".links a")) {
       if (a.getAttribute("href") === "/" + (top || "")) a.setAttribute("aria-current", "page");
@@ -246,6 +246,11 @@
     else document.title = "voidpulse: guides for Shopfront, Townhall and Charter";
 
     if (view === "config") window.vpConfigEditor(anchor);
+    if (view === "rewards") window.vpRewards();
+    if (view === "setup") window.vpSetup();
+    if (view === "permissions") window.vpPermissions();
+    if (view === "blocks") window.vpBlocks();
+    if (view === "updates") window.vpSince();
     if (view === "commands") {
       const q = new URLSearchParams(location.search).get("q");
       if (q != null) {

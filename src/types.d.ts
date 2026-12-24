@@ -110,6 +110,13 @@ interface Window {
   vpConfigEditor: ((anchor?: string) => Promise<void>) & { text?: (file?: string) => string };
   /** pieces of the config page that tools/build.mjs puts into the built page */
   vpConfigParts: object;
+  /** opens /rewards, the Townhall reward file editor */
+  vpRewards(): Promise<void>;
+  /** open /setup, /permissions and /blocks, and the "since my version" box on /updates (tools.ts) */
+  vpSetup(): void;
+  vpPermissions(): Promise<void>;
+  vpBlocks(): Promise<void>;
+  vpSince(): Promise<void>;
   /** fills a calculator box on /charter/costs */
   vpCalculator(el: HTMLElement): Promise<void>;
   /** the calculator's maths, for checking it against Charter's own numbers */

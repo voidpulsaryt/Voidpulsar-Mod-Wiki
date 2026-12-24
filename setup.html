@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server setup: voidpulse</title>
+<meta name="description" content="Pick what you want on your Minecraft server to see which of Shopfront, Townhall and Charter you need, then follow a setup checklist for each.">
+<link rel="canonical" href="https://www.voidpulsemods.dev/setup">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="voidpulse">
+<meta property="og:title" content="Server setup: voidpulse">
+<meta property="og:description" content="Pick what you want on your Minecraft server to see which of Shopfront, Townhall and Charter you need, then follow a setup checklist for each.">
+<meta property="og:url" content="https://www.voidpulsemods.dev/setup">
+<meta property="og:image" content="https://www.voidpulsemods.dev/assets/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07060d">
+<meta name="google-site-verification" content="b6Em_u7gFS0TMg9tjtdWQ2M8hc-BjFnhsKqOLu7CHzI">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://api.mcsrvstat.us" crossorigin>
+<link rel="preconnect" href="https://media.forgecdn.net">
+<link rel="alternate" type="application/rss+xml" title="voidpulse mod updates" href="/updates.xml">
+<link rel="preload" href="/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jersey-10-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var a=localStorage.getItem("vp-accent");if(a)document.documentElement.dataset.accent=a}catch(e){}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol>
+  <symbol id="i-paypal" viewBox="0 0 24 24"><path fill="currentColor" d="M15.607 4.653H8.941L6.645 19.251H1.82L4.862 0h7.995c3.754 0 6.375 2.294 6.473 5.513-.648-.478-2.105-.86-3.722-.86m6.57 5.546c0 3.41-3.01 6.853-6.958 6.853h-2.493L11.595 24H6.74l1.845-11.538h3.592c4.208 0 7.346-3.634 7.153-6.949a5.24 5.24 0 0 1 2.848 4.686M9.653 5.546h6.408c.907 0 1.942.222 2.363.541-.195 2.741-2.655 5.483-6.441 5.483H8.714Z"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="brand" href="/" aria-label="voidpulse home">
+    <img src="/assets/brand/voidpulse-96.png" width="26" height="30" alt="">
+    <span>voidpulse</span>
+  </a>
+  <button class="search-btn" id="search-open" aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M6 1h4v1h1v1h1v4h-1v1h-1v1H6V8H5V7H4V3h1V2h1zm0 2v1H5v2h1v1h4V6h1V4h-1V3zM4 9h2v1H5v1H4v1H3v1H2v-1H1v-1h1v-1h1V9z"/></svg>
+    <span>Search</span><kbd>/</kbd>
+  </button>
+  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-menu"><span class="bars" aria-hidden="true"></span>Menu</button>
+  <div class="menu" id="site-menu">
+    <nav class="links" aria-label="Main">
+      <div class="dd" data-dd="guides">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-guides">Guides</button>
+        <div class="dd-panel dd-guides" id="dd-guides">
+          <div class="dd-col" style="--m: var(--shop)">
+            <a class="dd-mod" href="/shopfront"><span class="slot"><img src="/assets/tex/shopfront/logo.png" alt="" width="32" height="32"></span><b>Shopfront</b><span>Shops you build, a Market dimension and market towns</span><small>Version <b data-ver="shopfront">1.20.0</b></small></a>
+            <a href="/shopfront/getting-started">Getting started</a>
+            <a href="/shopfront/commands">Commands</a>
+            <a href="/shopfront/configuration">Configuration</a>
+          </div>
+          <div class="dd-col" style="--m: var(--hall)">
+            <a class="dd-mod" href="/townhall"><span class="slot"><img src="/assets/tex/townhall/logo.png" alt="" width="32" height="32"></span><b>Townhall</b><span>Votes, crates, daily rewards and server commands</span><small>Version <b data-ver="townhall">1.4.0</b></small></a>
+            <a href="/townhall/getting-started">Getting started</a>
+            <a href="/townhall/commands">Commands</a>
+            <a href="/townhall/configuration">Configuration</a>
+          </div>
+          <div class="dd-col" style="--m: var(--charter)">
+            <a class="dd-mod" href="/charter"><span class="slot"><img src="/images/charter/logo.png" alt="" width="32" height="32"></span><b>Charter</b><span>Towns, nations, claims, sieges and mail</span><small>Version <b data-ver="charter">1.1.0</b></small></a>
+            <a href="/charter/getting-started">Getting started</a>
+            <a href="/charter/commands">Commands</a>
+            <a href="/charter/configuration">Configuration</a>
+          </div>
+        </div>
+      </div>
+      <div class="dd" data-dd="tools">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-tools">Tools</button>
+        <div class="dd-panel dd-tools" id="dd-tools">
+          <a class="dd-tool" href="/commands"><svg viewBox="0 0 12 12" width="28" height="28" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M1 2h10v8H1zM2 3v6h8V3z"/><path d="M3 4h1v1h1v1H4v1H3V6h1V5H3zM6 7h3v1H6z"/></svg><b>Command finder</b><span>Every command, searchable. Click one to copy it.</span></a>
+          <a class="dd-tool" href="/config"><svg viewBox="0 0 12 12" width="28" height="28" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M1 2h10v1H1zM7 1h2v3H7zM1 6h10v1H1zM2 5h2v3H2zM1 10h10v1H1zM6 9h2v3H6z"/></svg><b>Config editor</b><span>Every setting, with switches. Apply without a restart.</span></a>
+          <a class="dd-tool" href="/rewards"><svg viewBox="0 0 12 12" width="28" height="28" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path fill-rule="evenodd" d="M1 4h10v3H1zm4 1v1h2V5zM2 7h8v4H2zM5 8v2h2V8zM3 1h2v1h1V1h0h1v1h1V1h2v2H7v1H5V3H3z"/></svg><b>Reward files</b><span>Votes, daily rewards and crates, without writing JSON.</span></a>
+          <a class="dd-tool" href="/setup"><svg viewBox="0 0 12 12" width="28" height="28" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path fill-rule="evenodd" d="M2 1h8v10H2zm1 1v8h6V2zM4 3h1v1H4zM6 3h2v1H6zM4 5h1v1H4zM6 5h2v1H6zM4 7h1v1H4zM6 7h2v1H6z"/></svg><b>Server setup</b><span>Which mods you need, and a checklist to set them up.</span></a>
+          <a class="dd-tool" href="/permissions"><svg viewBox="0 0 12 12" width="28" height="28" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path fill-rule="evenodd" d="M4 1h4v1h1v3H8V2H4v3H3V2h1zM2 5h8v6H2zm3 2v2h2V7z"/></svg><b>Permission nodes</b><span>Every Townhall node for LuckPerms, ready to copy.</span></a>
+          <a class="dd-tool" href="/blocks"><svg viewBox="0 0 12 12" width="28" height="28" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path fill-rule="evenodd" d="M6 1l5 2.5v5L6 11 1 8.5v-5zM6 2.2L2.6 3.9 6 5.6l3.4-1.7zM2 4.7v3.2l3.5 1.8V6.4zm8 0L6.5 6.4v3.3L10 7.9z"/></svg><b>Shopfront blocks</b><span>Every piece of shop furniture, with what it does.</span></a>
+          <a class="dd-tool" href="/charter/costs"><svg viewBox="0 0 12 12" width="28" height="28" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M2 1h8v10H2zM3 2v2h6V2zM3 5h2v2H3zM7 5h2v2H7zM3 8h2v2H3zM7 8h2v2H7z" fill-rule="evenodd"/></svg><b>Cost calculator</b><span>What a Charter town costs to run on your server.</span></a>
+          <a class="dd-tool" href="/screens"><svg viewBox="0 0 12 12" width="28" height="28" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path fill-rule="evenodd" d="M1 2h10v8H1zm1 1v6h8V3z"/><path d="M3 8l2-3 1 2 1-1 2 2zM7 4h1v1H7z"/></svg><b>Screenshots</b><span>Pictures of all three mods, taken in the game.</span></a>
+        </div>
+      </div>
+      <a href="/servers">Servers</a>
+      <a href="/updates">Updates</a>
+    </nav>
+    <div class="cta">
+      <a class="btn discord" href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-discord"/></svg>Discord</a>
+      <a class="btn donate" href="https://paypal.me/KameronBENNETT672" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-paypal"/></svg>Donate</a>
+    </div>
+  </div>
+  <div class="xp" id="xp" hidden><i></i></div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <section id="view-home" class="view" hidden>
+    <div class="hero">
+      <img class="hero-img on" src="/images/shopfront/market-town.webp" alt="" width="1600" height="900" fetchpriority="high">
+      <img class="hero-img" alt="" width="1600" height="900">
+      <canvas class="motes" id="motes" aria-hidden="true"></canvas>
+      <div class="hero-in">
+        <div class="hero-text">
+          <div class="hero-title">
+            <h1>Shops, towns and crates for your server</h1>
+            <button class="splash" id="splash" type="button" tabindex="-1" aria-hidden="true"><span></span></button>
+          </div>
+          <p>I'm voidpulse, and I make these three NeoForge 1.21.1 mods. Each one works by itself. Put them together and shops, votes, crates and town taxes all pay into the same Lightman's Currency bank account.</p>
+          <p class="hero-go">
+            <a class="btn big" href="#mods">See the mods</a>
+            <a class="btn big discord" href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-discord"/></svg>Join the Discord</a>
+          </p>
+        </div>
+        <ul class="hero-cards" aria-label="The mods">
+          <li><a class="hcard on" href="/shopfront" style="--m: var(--shop)" data-bg="/images/shopfront/market-town.webp">
+            <span class="slot"><img src="/assets/tex/shopfront/logo.png" alt="" width="32" height="32"></span>
+            <b>Shopfront</b><span>Shops you build, a Market and market towns</span><small>Version <b data-ver="shopfront">1.20.0</b></small>
+          </a></li>
+          <li><a class="hcard" href="/townhall" style="--m: var(--hall)" data-bg="/images/townhall/00-six-crate-models.webp">
+            <span class="slot"><img src="/assets/tex/townhall/logo.png" alt="" width="32" height="32"></span>
+            <b>Townhall</b><span>Votes, crates, daily rewards and server commands</span><small>Version <b data-ver="townhall">1.4.0</b></small>
+          </a></li>
+          <li><a class="hcard" href="/charter" style="--m: var(--charter)" data-bg="/images/charter/postman-on-the-way.webp">
+            <span class="slot"><img src="/images/charter/logo.png" alt="" width="32" height="32"></span>
+            <b>Charter</b><span>Towns, nations, claims, sieges and mail</span><small>Version <b data-ver="charter">1.1.0</b></small>
+          </a></li>
+        </ul>
+      </div>
+      <svg class="pulse" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 H430 V50 H450 V18 H470 V70 H492 V30 H512 V50 H780 V38 H798 V60 H814 V50 H1200" pathLength="1"/></svg>
+    </div>
+
+    <div class="works" aria-label="Works with">
+      <ul>
+        <li>Lightman's Currency</li><li>Flan</li><li>LuckPerms</li><li>Votifier</li><li>Cobblemon</li><li>Create</li><li>Xaero's World Map</li><li>JourneyMap</li><li>Chipped</li><li>Rechiseled</li><li>Biomes O' Plenty</li><li>Terralith</li><li>Structory</li>
+      </ul>
+    </div>
+
+    <section class="latest" aria-labelledby="latest-h">
+      <h2 id="latest-h">Latest releases</h2>
+      <ul class="news" id="news"><li data-mod="Shopfront"><a href="/shopfront/changelog#shopfront-1200-reviews-and-settings"><b>Shopfront 1.20.0</b> Reviews and Settings</a><span><time datetime="2026-12-22">22 December 2026</time></span></li><li data-mod="Townhall"><a href="/townhall/changelog#townhall-140-daily-rewards"><b>Townhall 1.4.0</b> Daily Rewards</a><span><time datetime="2026-12-22">22 December 2026</time></span></li><li data-mod="Charter"><a href="/charter/changelog#charter-110-sieges"><b>Charter 1.1.0</b> Sieges</a><span><time datetime="2026-12-22">22 December 2026</time></span></li></ul>
+      <a class="all" href="/updates">Every update</a>
+    </section>
+
+    <div class="mods" id="mods">
+      <article class="mod" style="--m: var(--shop)">
+        <div class="mod-text">
+          <h2><img src="/assets/tex/shopfront/logo.png" alt="" width="40" height="40"> Shopfront</h2>
+          <p class="ver">Version <b data-ver="shopfront">1.20.0</b>, for Minecraft 1.21.1. Needs Lightman's Currency 2.3.<span class="dl" data-dl="shopfront" hidden></span></p>
+          <p>An add-on for Lightman's Currency where the shop is something you build. Counters, shelves and stalls are real traders. Players rent plots in a Market dimension, hire staff and put up billboards, and villages grow market halls with merchants who buy and sell for coins.</p>
+          <ul class="feats" aria-label="Highlights"><li>Shop furniture</li><li>Market dimension</li><li>Staff and salaries</li><li>Village markets</li><li>Shop reviews</li></ul>
+          <p class="go"><a class="btn" href="/shopfront">Read the guide</a> <a href="https://www.curseforge.com/minecraft/mc-mods/shopfront" target="_blank" rel="noopener">Download on CurseForge</a> <a href="https://youtu.be/WCR0-hhxZLk" target="_blank" rel="noopener" data-video="WCR0-hhxZLk" data-title="The Shopfront trailer">Watch the trailer</a></p>
+        </div>
+        <a class="mod-pic" href="/shopfront" tabindex="-1"><img src="/images/shopfront/market-town-stone.webp" alt="A walled stone market town with striped stalls and trees" width="960" height="540" loading="lazy"></a>
+      </article>
+
+      <article class="mod flip" style="--m: var(--hall)">
+        <div class="mod-text">
+          <h2><img src="/assets/tex/townhall/logo.png" alt="" width="40" height="40"> Townhall</h2>
+          <p class="ver">Version <b data-ver="townhall">1.4.0</b>, for Minecraft 1.21.1. Lightman's Currency and Flan are optional.<span class="dl" data-dl="townhall" hidden></span></p>
+          <p>The things every server ends up needing, in one mod. Voting with its own Votifier listener, crates with a reel that spins, homes, warps, <code>/tpa</code>, kits and moderation. Every command has a LuckPerms node, and settings change from this site without a restart.</p>
+          <ul class="feats" aria-label="Highlights"><li>Voting</li><li>Spinning crates</li><li>Daily rewards</li><li>Homes and warps</li><li>LuckPerms nodes</li></ul>
+          <p class="go"><a class="btn" href="/townhall">Read the guide</a> <a href="https://www.curseforge.com/minecraft/mc-mods/townhall" target="_blank" rel="noopener">Download on CurseForge</a> <a href="https://youtu.be/6ERnXGMHoFU" target="_blank" rel="noopener" data-video="6ERnXGMHoFU" data-title="The Townhall trailer">Watch the trailer</a></p>
+        </div>
+        <a class="mod-pic" href="/townhall" tabindex="-1"><img src="/images/townhall/00-six-crate-models.webp" alt="Townhall's six crate models in a row" width="1640" height="740" loading="lazy"></a>
+      </article>
+
+      <article class="mod" style="--m: var(--charter)">
+        <div class="mod-text">
+          <h2><img src="/images/charter/logo.png" alt="" width="40" height="40"> Charter</h2>
+          <p class="ver">Version <b data-ver="charter">1.1.0</b>, for Minecraft 1.21.1. Lightman's Currency is optional.<span class="dl" data-dl="charter" hidden></span></p>
+          <p>Towns and nations the way Towny does them: claim land, hand out ranks, set the rules, go to war. Players who'd rather not join a town get claims of their own, so you can drop Flan. And there's a post office, with a postman who walks your mail up to your post box.</p>
+          <ul class="feats" aria-label="Highlights"><li>Towns and nations</li><li>Personal claims</li><li>Sieges</li><li>Post office</li><li>Map support</li></ul>
+          <p class="go"><a class="btn" href="/charter">Read the guide</a> <a href="https://www.curseforge.com/minecraft/mc-mods/charter-towns-nations-claims-mail" target="_blank" rel="noopener">Download on CurseForge</a> <a href="https://youtu.be/pphCfeWQfTs" target="_blank" rel="noopener" data-video="pphCfeWQfTs" data-title="The Charter trailer">Watch the trailer</a></p>
+        </div>
+        <a class="mod-pic" href="/charter" tabindex="-1"><img src="/images/charter/postman-on-the-way.webp" alt="Charter's postman walking up a village path to a post box" width="1280" height="800" loading="lazy"></a>
+      </article>
+    </div>
+
+    <section class="show" aria-labelledby="show-h">
+      <h2 id="show-h">See it in game</h2>
+      <p class="show-lead">A few of the screens players use every day. Pick one, or let them play through.</p>
+      <div class="show-grid">
+        <div class="show-list" role="tablist" aria-label="Screens">
+          <button class="show-tab on" role="tab" type="button" aria-selected="true" aria-controls="show-pic" style="--m: var(--shop)" data-pic="/images/shopfront/shop-terminal.webp" data-alt="Shop Terminal: Buy and sell anything that has a value, by category, with restocks.">
+            <span class="slot"><img src="/assets/tex/shopfront/logo.png" alt="" width="24" height="24"></span><b>Shop Terminal</b><span class="d">Buy and sell anything that has a value, by category, with restocks.</span>
+          </button>
+          <button class="show-tab" role="tab" type="button" aria-selected="false" aria-controls="show-pic" style="--m: var(--shop)" data-pic="/images/shopfront/dashboard.webp" data-alt="Merchant Dashboard: Every plot, visitor and restock alert in one screen.">
+            <span class="slot"><img src="/assets/tex/shopfront/logo.png" alt="" width="24" height="24"></span><b>Merchant Dashboard</b><span class="d">Every plot, visitor and restock alert in one screen.</span>
+          </button>
+          <button class="show-tab" role="tab" type="button" aria-selected="false" aria-controls="show-pic" style="--m: var(--hall)" data-pic="/images/townhall/03-crate-spinning.webp" data-alt="Crates: The reel spins and lands on the prize the server already picked.">
+            <span class="slot"><img src="/assets/tex/townhall/logo.png" alt="" width="24" height="24"></span><b>Crates</b><span class="d">The reel spins and lands on the prize the server already picked.</span>
+          </button>
+          <button class="show-tab" role="tab" type="button" aria-selected="false" aria-controls="show-pic" style="--m: var(--charter)" data-pic="/images/charter/town-overview.webp" data-alt="The town screen: Your town's level, land, bank, tax and upkeep.">
+            <span class="slot"><img src="/images/charter/logo.png" alt="" width="24" height="24"></span><b>The town screen</b><span class="d">Your town's level, land, bank, tax and upkeep.</span>
+          </button>
+          <button class="show-tab" role="tab" type="button" aria-selected="false" aria-controls="show-pic" style="--m: var(--charter)" data-pic="/images/charter/town-map.webp" data-alt="The land map: Towns, nations, allies, enemies and personal claims around you.">
+            <span class="slot"><img src="/images/charter/logo.png" alt="" width="24" height="24"></span><b>The land map</b><span class="d">Towns, nations, allies, enemies and personal claims around you.</span>
+          </button>
+        </div>
+        <figure class="show-pic" id="show-pic" role="tabpanel"><img src="/images/shopfront/shop-terminal.webp" alt="Shop Terminal: Buy and sell anything that has a value, by category, with restocks." width="1280" height="720" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <section class="feats-grid" aria-labelledby="fg-h">
+      <h2 id="fg-h">Made for servers</h2>
+      <ul>
+        <li><svg class="ficon" viewBox="0 0 12 12" width="36" height="36" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path fill-rule="evenodd" d="M4 1h4v1h2v2h1v4h-1v2H8v1H4v-1H2V8H1V4h1V2h2zm1 3v4h2V4z"/></svg><b>One bank for everything</b><span>With Lightman's Currency, votes, shop sales, plot rent and town taxes all go through the same bank accounts.</span></li>
+        <li><svg class="ficon" viewBox="0 0 12 12" width="36" height="36" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M1 2h10v1H1zM7 1h2v3H7zM1 6h10v1H1zM2 5h2v3H2zM1 10h10v1H1zM6 9h2v3H6z"/></svg><b>Settings without restarts</b><span>Change any setting in the config editor and apply it to a running server with one command.</span></li>
+        <li><svg class="ficon" viewBox="0 0 12 12" width="36" height="36" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path fill-rule="evenodd" d="M2 3h4v1h1v1h4v2h-1v1H9V7H7v1H6v1H2V8H1V4h1zm1 2v2h2V5z"/></svg><b>Permission nodes</b><span>Every Townhall command has a LuckPerms node, and its defaults say which commands everyone can use.</span></li>
+        <li><svg class="ficon" viewBox="0 0 12 12" width="36" height="36" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M1 2h3v9H1zM5 3h2v8H5zM8 2h3v9H8z" opacity=".55"/><path d="M4 2h1v1H4zM7 3h1v1H7zM4 10h1v1H4zM7 11h1v-1H7z"/></svg><b>Shows up on your maps</b><span>Charter draws towns, nations and claims on Xaero's World Map, the Minimap and JourneyMap.</span></li>
+        <li><svg class="ficon" viewBox="0 0 12 12" width="36" height="36" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M1 6h2v1h1v1h1V7h1V6h1V5h1V4h1V3h2v2h-1v1H9v1H8v1H7v1H6v1H5v1H3V9H2V8H1z"/></svg><b>Tested in the game</b><span>Each release runs automated in-game tests: 125 across the three mods, covering money, claims and menus.</span></li>
+        <li><svg class="ficon" viewBox="0 0 12 12" width="36" height="36" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M5 1h2v1h1v1h1v4h1v2H2V7h1V3h1V2h1zM5 10h2v1H5z"/></svg><b>Update notices</b><span>NeoForge's update checker tells you in the Mods list when a newer version is out.</span></li>
+      </ul>
+    </section>
+
+    <section class="play" aria-labelledby="play-h">
+      <div class="play-head">
+        <h2 id="play-h">Where to play</h2>
+        <a href="/servers">Every server and modpack</a>
+      </div>
+      <div class="listings" id="home-servers"><article class="listing" data-kind="server" data-i="0">
+<div class="listing-icon"><img src="https://media.forgecdn.net/avatars/thumbnails/2286/221/256/256/639324387363647560.png" alt="" width="72" height="72" loading="lazy"></div>
+<div class="listing-body"><h2>GloveCraft Tensura Life</h2><p class="facts"><span>Server</span><span>1.21.1 NeoForge</span><span>by AlloyTheHeroStudios</span></p><p class="about">The server for the GloveCraft Tensura Life modpack. Install the modpack, then join with this address.</p><p class="uses">Uses <span data-mod="Shopfront"><span class="mini-slot"><img src="/assets/tex/shopfront/logo.png" alt="" width="16" height="16"></span>Shopfront</span><span data-mod="Townhall"><span class="mini-slot"><img src="/assets/tex/townhall/logo.png" alt="" width="16" height="16"></span>Townhall</span></p></div>
+<div class="listing-go"><button class="address" type="button" data-copy="51.79.46.245:27018" data-tip="Click to copy|Paste it into Add Server">51.79.46.245:27018</button><span class="status" data-address="51.79.46.245:27018">Checking...</span><a class="btn" href="https://www.curseforge.com/minecraft/modpacks/glovecrafttensuralife" target="_blank" rel="noopener">Get the modpack</a></div>
+</article></div>
+    </section>
+
+    <section class="join" aria-label="Community and hosting">
+      <div class="join-discord">
+        <svg class="join-mark" aria-hidden="true"><use href="#i-discord"/></svg>
+        <h2>Come say hi on Discord</h2>
+        <p>Bug reports, questions and ideas all go here. It's the fastest way to reach me.</p>
+        <a class="btn big" href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener">Join the Discord</a>
+      </div>
+      <div class="join-host">
+        <h2>Need a server?</h2>
+        <p>Shockbyte is my hosting partner. Use this code for 25% off.</p>
+        <button class="code-chip" type="button" data-copy="VOIDPULSE" data-tip="Click to copy|Shockbyte partner code">VOIDPULSE</button>
+        <a class="btn" href="https://shockbyte.com/partner/voidpulse" target="_blank" rel="noopener">Get a server</a>
+      </div>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Questions</h2>
+      <details>
+        <summary>Do I need all three mods?</summary>
+        <p>No. Each one works on its own. Install the ones you want. With Lightman's Currency installed, the ones you pick share the same bank accounts.</p>
+      </details>
+      <details>
+        <summary>Do players need to install them too?</summary>
+        <p>Yes. Put them on the server and on every client, the same as most mods with blocks and screens.</p>
+      </details>
+      <details>
+        <summary>Which Minecraft version do they run on?</summary>
+        <p>Minecraft 1.21.1 with NeoForge 21.1.197 or newer.</p>
+      </details>
+      <details>
+        <summary>How do I change the settings?</summary>
+        <p>Use the <a href="/config">config editor</a>, or press Config next to the mod in the game's Mods list. Open the editor with <code>/townhall editor</code>, <code>/shopfront editor</code> or <code>/charter editor</code> and your changes apply without a restart.</p>
+      </details>
+      <details>
+        <summary>Where do I report a bug or suggest something?</summary>
+        <p>On <a href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener">Discord</a>. Say which mod and version you're on, and send the log if something crashed.</p>
+      </details>
+    </section>
+
+    <div class="home-foot">
+      <section aria-labelledby="together-h">
+        <h2 id="together-h">Using them together</h2>
+        <p>With Lightman's Currency installed, all three use the same bank accounts. A Townhall vote can pay a Shopfront plot's rent, and Shopfront's shops stay open to visitors inside Charter towns.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="What each mod needs">
+          <table class="install">
+            <thead><tr><th scope="col"><span class="sr">Requirement</span></th><th scope="col"><span class="mini-slot"><img src="/assets/tex/shopfront/logo.png" alt="" width="16" height="16"></span>Shopfront</th><th scope="col"><span class="mini-slot"><img src="/assets/tex/townhall/logo.png" alt="" width="16" height="16"></span>Townhall</th><th scope="col"><span class="mini-slot"><img src="/images/charter/logo.png" alt="" width="16" height="16"></span>Charter</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">NeoForge</th><td colspan="3">21.1.197 or newer, for Minecraft 1.21.1</td></tr>
+              <tr><th scope="row">Lightman's Currency</th><td><em class="need yes">Required</em></td><td><em class="need">Optional</em></td><td><em class="need">Optional</em></td></tr>
+              <tr><th scope="row">Flan</th><td><em class="need">Optional</em></td><td><em class="need">Optional</em></td><td><em class="need no">Not needed</em></td></tr>
+              <tr><th scope="row">Install on</th><td colspan="3">The server and every client</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section aria-labelledby="tools-h">
+        <h2 id="tools-h">Also on this site</h2>
+        <ul class="tiles">
+          <li><a href="/config"><b>Config editor</b><span>Every setting of all three mods, with switches and sliders. Changes apply without a restart.</span></a></li>
+          <li><a href="/commands"><b>Command finder</b><span>All <span data-count="cmds">158</span> commands. Search, then click one to copy it.</span></a></li>
+          <li><a href="/servers"><b>Servers and modpacks</b><span>Places to play with the mods, with live server status.</span></a></li>
+          <li><a href="/screens"><b>Screenshots</b><span><span data-count="shots">61</span> pictures taken in the game.</span></a></li>
+        </ul>
+      </section>
+    </div>
+  </section>
+
+  <section id="view-commands" class="view" hidden>
+    <div class="page-head">
+      <h1>Find a command</h1>
+      <p>Type what you want to do, like "home", "pay" or "rent". Click a command to copy it.</p>
+    </div>
+    <div class="finder">
+      <input id="cmd-q" type="search" placeholder="Search commands" aria-label="Search commands" autocomplete="off">
+      <div class="seg" role="radiogroup" aria-label="Mod">
+        <button role="radio" aria-checked="true" data-mod="all">All</button>
+        <button role="radio" aria-checked="false" data-mod="Shopfront">Shopfront</button>
+        <button role="radio" aria-checked="false" data-mod="Townhall">Townhall</button>
+        <button role="radio" aria-checked="false" data-mod="Charter">Charter</button>
+      </div>
+    </div>
+    <p class="count" id="cmd-count" aria-live="polite"></p>
+    <ul class="cmds" id="cmds"></ul>
+  </section>
+
+  <section id="view-config" class="view" hidden>
+    <div class="page-head">
+      <h1>Config editor</h1>
+      <p>Change a setting and the file on the right changes with it. Download it when it looks right, put it where it says, and restart the server. Or open this page from the game and skip the restart. Your changes stay in this browser.</p>
+    </div>
+    <div class="cfg">
+      <div class="cfg-files" id="cfg-files" role="tablist" aria-label="Config file"></div>
+      <p class="cfg-where" id="cfg-where"></p>
+      <div class="cfg-live" id="cfg-live" hidden></div>
+      <div class="cfg-tools">
+        <input id="cfg-q" type="search" placeholder="Search settings" aria-label="Search settings" autocomplete="off">
+        <label class="check"><input type="checkbox" id="cfg-changed"> Only changed</label>
+        <label class="btn ghost file-btn">Open my file<input type="file" id="cfg-import" accept=".toml,text/plain"></label>
+        <button class="btn ghost" id="cfg-paste">Paste my file</button>
+        <button class="btn ghost" id="cfg-reset">Reset all</button>
+      </div>
+      <div class="cfg-pastebox" id="cfg-pastebox" hidden>
+        <textarea rows="6" aria-label="Paste your config file" placeholder="Paste the contents of your .toml file here"></textarea>
+        <button class="btn" id="cfg-paste-go">Load these settings</button>
+      </div>
+      <p class="cfg-note" id="cfg-note" aria-live="polite"></p>
+      <p class="count" id="cfg-count" aria-live="polite"></p>
+      <div class="cfg-grid">
+        <nav class="cfg-toc" id="cfg-toc" aria-label="Sections"></nav>
+        <div class="cfg-form" id="cfg-form"><p class="empty">Loading the settings…</p></div>
+        <aside class="cfg-out" id="cfg-file" aria-label="Your file">
+          <div class="cfg-out-head">
+            <span>Your file</span>
+            <button class="btn" id="cfg-copy">Copy</button>
+            <button class="btn" id="cfg-download">Download</button>
+            <button class="btn ghost" id="cfg-share" title="Copy a link that opens the editor with your changes">Share link</button>
+          </div>
+          <ul class="cfg-checks" id="cfg-checks" hidden></ul>
+          <section class="cfg-apply" aria-labelledby="cfg-apply-h">
+            <h2 id="cfg-apply-h">Apply without restarting</h2>
+            <div id="cfg-apply"></div>
+          </section>
+          <pre class="cfg-preview" id="cfg-preview" tabindex="0" aria-label="Generated config file"></pre>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="cfg-phonebar" id="cfg-phonebar" hidden>
+    <a class="btn ghost" href="#cfg-file">See the file</a>
+    <button class="btn" id="cfg-download2">Download</button>
+  </div>
+
+  <section id="view-updates" class="view" hidden>
+    <div class="page-head">
+      <h1>Updates</h1>
+      <p>Every release of the three mods, newest first. Follow the <a href="/updates.xml">RSS feed</a> to hear about new ones, or point a Discord feed bot at it. Older releases from before I kept dates are at the bottom.</p>
+    </div>
+    <details class="since" id="since">
+      <summary>What's new since my version?</summary>
+      <div class="since-pick">
+        <label class="rw-f"><span>Mod</span><select class="txt" id="since-mod"><option value="shopfront">Shopfront</option><option value="townhall">Townhall</option><option value="charter">Charter</option></select></label>
+        <label class="rw-f"><span>The version you have</span><select class="txt" id="since-ver"></select></label>
+      </div>
+      <div id="since-out" aria-live="polite"></div>
+    </details>
+    <div class="rel-filter">
+      <div class="seg" role="radiogroup" aria-label="Mod">
+        <button role="radio" aria-checked="true" data-rel="all">All</button>
+        <button role="radio" aria-checked="false" data-rel="Shopfront">Shopfront</button>
+        <button role="radio" aria-checked="false" data-rel="Townhall">Townhall</button>
+        <button role="radio" aria-checked="false" data-rel="Charter">Charter</button>
+      </div>
+    </div>
+    <div class="releases" id="releases"></div>
+  </section>
+
+  <section id="view-rewards" class="view" hidden>
+    <div class="page-head">
+      <h1>Reward files</h1>
+      <p>Set up Townhall's vote rewards, daily rewards and crates without writing JSON. Start from Townhall's defaults or load your own file, change what you like, then download it into your server's <code>config/townhall/</code> folder and run <code>/townhall reload</code>. Your work stays in this browser.</p>
+    </div>
+    <div class="cfg rw">
+      <div class="cfg-files" role="tablist" id="rw-tabs" aria-label="File">
+        <button role="tab" data-file="votes" aria-selected="true">votes.json</button>
+        <button role="tab" data-file="daily" aria-selected="false">daily.json</button>
+        <button role="tab" data-file="crate" aria-selected="false">Crates</button>
+      </div>
+      <div class="cfg-tools rw-tools">
+        <span class="rw-crate-pick" id="rw-crate-pick" hidden>
+          <label class="rw-f inline"><span>Crate</span><select class="txt" id="rw-crate"></select></label>
+          <button class="btn" type="button" id="rw-new-crate">New crate</button>
+          <button class="btn ghost" type="button" id="rw-del-crate">Remove</button>
+        </span>
+        <label class="btn file-btn">Open my file<input type="file" id="rw-import" accept=".json,application/json"></label>
+        <button class="btn" type="button" id="rw-paste">Paste my file</button>
+        <button class="btn ghost" type="button" id="rw-reset">Back to default</button>
+      </div>
+      <div class="cfg-pastebox" id="rw-pastebox" hidden><textarea rows="8" aria-label="Paste votes.json, daily.json or a crate file"></textarea><button class="btn" type="button" id="rw-paste-go">Load it</button></div>
+      <div class="rw-grid">
+        <form class="rw-form" id="rw-form" onsubmit="return false"><p class="empty">Loading Townhall's files…</p></form>
+        <aside class="cfg-out rw-out" aria-label="The file">
+          <div class="cfg-out-head"><span id="rw-path">config/townhall/votes.json</span><button class="btn" type="button" id="rw-copy">Copy</button><button class="btn" type="button" id="rw-download">Download</button></div>
+          <ul class="cfg-checks" id="rw-checks" hidden></ul>
+          <pre class="cfg-preview" id="rw-preview" tabindex="0" role="region" aria-label="The file's text"></pre>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-setup" class="view">
+    <div class="page-head">
+      <h1>Server setup</h1>
+      <p>Tick what you want on your server to see which of the three mods you need and what else they need. Then work down the checklist.</p>
+    </div>
+    <h2 class="setup-h">What do you want on your server?</h2>
+    <div class="setup-wants" id="setup-wants"></div>
+    <div class="setup-result" id="setup-result" aria-live="polite"></div>
+    <div class="setup-head"><h2 class="setup-h">Checklist</h2><button class="btn ghost" type="button" id="setup-clear">Untick everything</button></div>
+    <p class="setup-note" id="setup-steps-note"></p>
+    <div class="setup-steps" id="setup-steps"></div>
+  </section>
+
+  <section id="view-permissions" class="view" hidden>
+    <div class="page-head">
+      <h1>Permission nodes</h1>
+      <p>Every Townhall permission node with who has it by default. Click a node to copy it, or switch to LuckPerms commands to copy the whole command. <a href="/townhall/permissions">How permissions work</a>.</p>
+    </div>
+    <div class="finder perm-tools">
+      <input id="perm-q" type="search" placeholder="Search nodes, like home or vanish" aria-label="Search permission nodes" autocomplete="off">
+      <div class="seg" role="radiogroup" aria-label="Default" id="perm-who">
+        <button role="radio" aria-checked="true" data-who="all">All</button>
+        <button role="radio" aria-checked="false" data-who="everyone">Everyone</button>
+        <button role="radio" aria-checked="false" data-who="op">Operators</button>
+      </div>
+      <div class="seg" role="radiogroup" aria-label="Copy as" id="perm-as">
+        <button role="radio" aria-checked="true" data-as="node">Copy nodes</button>
+        <button role="radio" aria-checked="false" data-as="lp">Copy LuckPerms commands</button>
+      </div>
+      <label class="rw-f inline" id="perm-group-row" hidden><span>LuckPerms group</span><input class="txt" id="perm-group" value="default" spellcheck="false"></label>
+      <button class="btn" type="button" id="perm-copy-all">Copy all shown</button>
+    </div>
+    <p class="perm-count" id="perm-count" aria-live="polite"></p>
+    <div class="perm-list" id="perm-list"><p class="empty">Loading nodes…</p></div>
+  </section>
+
+  <section id="view-blocks" class="view" hidden>
+    <div class="page-head">
+      <h1>Shopfront blocks</h1>
+      <p>Every piece of Shopfront furniture and decoration. Most come in several woods, stones or colours. Pictures are drawn from the mod's own models, with plain colours standing in for the wood and stone.</p>
+    </div>
+    <div class="finder">
+      <input id="blk-q" type="search" placeholder="Search blocks, like counter or sign" aria-label="Search blocks" autocomplete="off">
+      <div class="seg blk-kinds" role="radiogroup" aria-label="Kind" id="blk-kinds"></div>
+    </div>
+    <p class="perm-count" id="blk-count" aria-live="polite"></p>
+    <div class="blk-grid" id="blk-grid"><p class="empty">Loading blocks…</p></div>
+  </section>
+
+  <section id="view-servers" class="view" hidden>
+    <div class="page-head">
+      <h1>Servers and modpacks</h1>
+      <p>Places to play with Shopfront, Townhall or Charter. Servers with an address show whether they're online right now.</p>
+    </div>
+    <div class="rel-filter">
+      <div class="seg" role="radiogroup" aria-label="Show">
+        <button role="radio" aria-checked="true" data-list="all">All</button>
+        <button role="radio" aria-checked="false" data-list="server">Servers</button>
+        <button role="radio" aria-checked="false" data-list="modpack">Modpacks</button>
+      </div>
+    </div>
+    <div class="listings" id="listings"></div>
+    <aside class="add-yours">
+      <div>
+        <h2>Running one?</h2>
+        <p>If your server or modpack uses any of the three mods, post it in the Discord with its name, address or CurseForge link, and which mods it runs. I'll add it here.</p>
+      </div>
+      <a class="btn big discord" href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-discord"/></svg>Post it on Discord</a>
+    </aside>
+  </section>
+
+  <section id="view-screens" class="view" hidden>
+    <div class="page-head">
+      <h1>Screenshots</h1>
+      <p>All taken in the game, on a test server running the current versions. Click one to see it full size.</p>
+    </div>
+    <div class="shots-filter">
+      <div class="seg" role="radiogroup" aria-label="Mod">
+        <button role="radio" aria-checked="true" data-shots="all">All</button>
+        <button role="radio" aria-checked="false" data-shots="Shopfront">Shopfront</button>
+        <button role="radio" aria-checked="false" data-shots="Townhall">Townhall</button>
+        <button role="radio" aria-checked="false" data-shots="Charter">Charter</button>
+      </div>
+    </div>
+    <div class="shots" id="shots"></div>
+  </section>
+
+  <dialog class="search" id="search" aria-label="Search the guides">
+    <form method="dialog" class="search-top" role="search">
+      <input id="search-q" type="search" placeholder="Search guides and commands" aria-label="Search guides and commands" autocomplete="off" aria-controls="search-results">
+      <button class="btn ghost" value="close">Close</button>
+    </form>
+    <ul class="search-results" id="search-results" role="listbox" aria-label="Results"></ul>
+    <p class="search-hint" id="search-hint">Try "vote party", "rent", "/tpa" or "nation".</p>
+  </dialog>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+    <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+    <div class="lb-nav">
+      <button class="btn ghost" id="lb-prev">Previous</button>
+      <button class="btn ghost" id="lb-close">Close</button>
+      <button class="btn ghost" id="lb-next">Next</button>
+    </div>
+  </dialog>
+
+  <section id="view-missing" class="view death" hidden>
+    <div class="page-head">
+      <h1>You fell out of the world!</h1>
+      <p class="score">Score: <b>404</b></p>
+      <p>There's no page at this address. It might be mistyped, or the page has moved.</p>
+      <p class="death-btns"><button class="btn big" type="button" id="respawn">Respawn</button> <a class="btn big" href="/">Title screen</a></p>
+      <p>Or try one of these:</p>
+      <ul class="missing-links">
+        <li><a href="/shopfront">The Shopfront guide</a></li>
+        <li><a href="/townhall">The Townhall guide</a></li>
+        <li><a href="/charter">The Charter guide</a></li>
+        <li><a href="/commands">Find a command</a></li>
+        <li><a href="/">The home page</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="view-docs" class="view" hidden>
+    <div class="docs">
+      <nav class="side" id="side" aria-label="Guide pages"></nav>
+      <article class="paper" id="paper" aria-live="polite"></article>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-about">
+    <a class="brand" href="/"><img src="/assets/brand/voidpulse-96.png" width="26" height="30" alt=""><span>voidpulse</span></a>
+    <p>Shopfront, Townhall and Charter are made by voidpulse. Bug reports, questions and ideas are all welcome on Discord, and if the mods help your server, you can chip in on PayPal.</p>
+    <p class="foot-btns">
+      <a class="btn discord" href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-discord"/></svg>Join the Discord</a>
+      <a class="btn donate" href="https://paypal.me/KameronBENNETT672" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-paypal"/></svg>Donate with PayPal</a>
+    </p>
+  </div>
+  <nav class="foot-cols" aria-label="Footer">
+    <div>
+      <h2>Guides</h2>
+      <a href="/shopfront"><span class="mini-slot"><img src="/assets/tex/shopfront/logo.png" alt="" width="16" height="16"></span>Shopfront</a>
+      <a href="/townhall"><span class="mini-slot"><img src="/assets/tex/townhall/logo.png" alt="" width="16" height="16"></span>Townhall</a>
+      <a href="/charter"><span class="mini-slot"><img src="/images/charter/logo.png" alt="" width="16" height="16"></span>Charter</a>
+    </div>
+    <div>
+      <h2>Tools</h2>
+      <a href="/commands">Command finder</a>
+      <a href="/config">Config editor</a>
+      <a href="/rewards">Reward files</a>
+      <a href="/setup">Server setup</a>
+      <a href="/permissions">Permission nodes</a>
+      <a href="/blocks">Shopfront blocks</a>
+      <a href="/charter/costs">Cost calculator</a>
+      <a href="/servers">Servers and modpacks</a>
+      <a href="/screens">Screenshots</a>
+    </div>
+    <div>
+      <h2>Download</h2>
+      <a href="https://www.curseforge.com/minecraft/mc-mods/shopfront" target="_blank" rel="noopener">Shopfront on CurseForge</a>
+      <a href="https://www.curseforge.com/minecraft/mc-mods/townhall" target="_blank" rel="noopener">Townhall on CurseForge</a>
+      <a href="https://www.curseforge.com/minecraft/mc-mods/charter-towns-nations-claims-mail" target="_blank" rel="noopener">Charter on CurseForge</a>
+    </div>
+    <div>
+      <h2>More</h2>
+      <a href="/updates">Updates</a>
+      <a href="/updates.xml">Updates as RSS</a>
+      <a href="https://shockbyte.com/partner/voidpulse" target="_blank" rel="noopener">Hosting partner: Shockbyte</a>
+      <a href="https://github.com/voidpulsaryt/Voidpulsar-Mod-Wiki" target="_blank" rel="noopener">This site on GitHub</a>
+      <a href="/es" hreflang="es" lang="es">Leer en español</a>
+    </div>
+  </nav>
+  <div class="accent">
+    <span id="accent-l">Site colour</span>
+    <div class="swatches" role="radiogroup" aria-labelledby="accent-l">
+      <button type="button" role="radio" aria-checked="true" data-accent-pick="" style="--c:#b56cff" data-tip="Amethyst"><span class="sr">Amethyst</span></button>
+      <button type="button" role="radio" aria-checked="false" data-accent-pick="emerald" style="--c:#3ddc84" data-tip="Emerald"><span class="sr">Emerald</span></button>
+      <button type="button" role="radio" aria-checked="false" data-accent-pick="redstone" style="--c:#ff5a4e" data-tip="Redstone"><span class="sr">Redstone</span></button>
+      <button type="button" role="radio" aria-checked="false" data-accent-pick="diamond" style="--c:#4fd8e8" data-tip="Diamond"><span class="sr">Diamond</span></button>
+      <button type="button" role="radio" aria-checked="false" data-accent-pick="gold" style="--c:#ffc93c" data-tip="Gold"><span class="sr">Gold</span></button>
+    </div>
+  </div>
+  <p class="fine">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><img src="/assets/brand/voidpulse-96.png" alt=""><b></b><span></span></div>
+<div class="tip" id="tip" hidden></div>
+<button class="to-top" id="to-top" type="button" aria-label="Back to the top" hidden><svg viewBox="0 0 10 10" width="20" height="20" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M4 1h2v1h1v1h1v1h1v2H7V5H6v4H4V5H3v1H1V4h1V3h1V2h1z"/></svg></button>
+<dialog class="video" id="video" aria-label="Trailer"><div class="video-frame"></div><button class="btn" type="button" id="video-close" autofocus>Close</button></dialog>
+<dialog class="zoom" id="zoom" aria-label="Picture"><img id="zoom-img" alt=""><p id="zoom-cap"></p></dialog>
+
+<script src="/assets/js/vendor/marked.min.js"></script>
+<script src="/assets/js/data.js"></script>
+<script src="/assets/js/guide.js"></script>
+<script src="/assets/js/config-editor.js"></script>
+<script src="/assets/js/calculator.js"></script>
+<script src="/assets/js/rewards.js"></script>
+<script src="/assets/js/tools.js"></script>
+<script src="/assets/js/app.js"></script>
+<script src="/assets/js/flair.js"></script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+[
+ {
+  "id": "display_counter",
+  "name": "Display Counter",
+  "kind": "Trades",
+  "about": "A glass-topped counter. With a Trading Core it sells 4 trades and shows the goods under the glass.",
+  "looks": 43,
+  "trader": true,
+  "pic": true
+ },
+ {
+  "id": "market_basket",
+  "name": "Market Basket",
+  "kind": "Trades",
+  "about": "A basket for a single item. With a Trading Core it sells 1 trade.",
+  "looks": 1,
+  "trader": true,
+  "pic": true
+ },
+ {
+  "id": "merchant_shelf",
+  "name": "Merchant Shelf",
+  "kind": "Trades",
+  "about": "Open shelves. With a Trading Core it sells 6 trades, with the goods on the shelves.",
+  "looks": 24,
+  "trader": true,
+  "pic": true
+ },
+ {
+  "id": "shop_counter",
+  "name": "Shop Counter",
+  "kind": "Trades",
+  "about": "A counter that joins into long rows. Add a Trading Core and it sells 2 trades.",
+  "looks": 43,
+  "trader": true,
+  "pic": true
+ },
+ {
+  "id": "display_pedestal",
+  "name": "Display Pedestal",
+  "kind": "Furniture",
+  "about": "Shows off one item on a stand.",
+  "looks": 1,
+  "trader": false,
+  "pic": true
+ },
+ {
+  "id": "storage_rack",
+  "name": "Storage Rack",
+  "kind": "Furniture",
+  "about": "Shelving for the back room. Joins with the racks next to it.",
+  "looks": 24,
+  "trader": false,
+  "pic": true
+ },
+ {
+  "id": "stall_canopy",
+  "name": "Market Stall Canopy",
+  "kind": "Stalls",
+  "about": "Striped cloth for the top of a stall frame, in 16 colours.",
+  "looks": 15,
+  "trader": false,
+  "pic": true
+ },
+ {
+  "id": "stall_frame",
+  "name": "Market Stall Frame",
+  "kind": "Stalls",
+  "about": "The wooden frame of a market stall. Put a stall canopy on top.",
+  "looks": 43,
+  "trader": false,
+  "pic": true
+ },
+ {
+  "id": "chalkboard",
+  "name": "Chalkboard Menu",
+  "kind": "Signs",
+  "about": "A standing chalkboard for prices and specials.",
+  "looks": 24,
+  "trader": false,
+  "pic": true
+ },
+ {
+  "id": "hanging_shop_sign",
+  "name": "Hanging Shop Sign",
+  "kind": "Signs",
+  "about": "A sign that hangs over the door.",
+  "looks": 1,
+  "trader": false,
+  "pic": true
+ },
+ {
+  "id": "open_sign",
+  "name": "Open/Closed Sign",
+  "kind": "Signs",
+  "about": "Tells customers you're open.",
+  "looks": 1,
+  "trader": false,
+  "pic": true
+ },
+ {
+  "id": "sandwich_board",
+  "name": "Sandwich Board",
+  "kind": "Signs",
+  "about": "A folding board for the pavement.",
+  "looks": 1,
+  "trader": false,
+  "pic": true
+ },
+ {
+  "id": "cash_register",
+  "name": "Cash Register",
+  "kind": "Shop tools",
+  "about": "A till for the counter.",
+  "looks": 1,
+  "trader": false,
+  "pic": true
+ },
+ {
+  "id": "delivery_crate",
+  "name": "Delivery Crate",
+  "kind": "Shop tools",
+  "about": "Where deliveries for your shop arrive.",
+  "looks": 1,
+  "trader": false,
+  "pic": true
+ },
+ {
+  "id": "donation_box",
+  "name": "Donation Box",
+  "kind": "Shop tools",
+  "about": "Takes donations from visitors.",
+  "looks": 1,
+  "trader": false,
+  "pic": true
+ },
+ {
+  "id": "safe",
+  "name": "Safe",
+  "kind": "Shop tools",
+  "about": "A heavy safe.",
+  "looks": 1,
+  "trader": false,
+  "pic": true
+ },
+ {
+  "id": "shop_bell",
+  "name": "Shop Bell",
+  "kind": "Shop tools",
+  "about": "A bell for the counter.",
+  "looks": 1,
+  "trader": false,
+  "pic": true
+ },
+ {
+  "id": "weighing_scale",
+  "name": "Weighing Scale",
+  "kind": "Shop tools",
+  "about": "Scales for the counter.",
+  "looks": 1,
+  "trader": false,
+  "pic": true
+ },
+ {
+  "id": "market_directory",
+  "name": "Market Directory",
+  "kind": "Market",
+  "about": "A map of the Market with every shop on it.",
+  "looks": 1,
+  "trader": false,
+  "pic": true
+ },
+ {
+  "id": "plot_office",
+  "name": "Plot Office",
+  "kind": "Market",
+  "about": "Lists the free Market plots and rents them out.",
+  "looks": 1,
+  "trader": false,
+  "pic": true
+ },
+ {
+  "id": "plot_sign",
+  "name": "Plot Sign",
+  "kind": "Market",
+  "about": "Shows whether a Market plot is free or rented.",
+  "looks": 1,
+  "trader": false,
+  "pic": true
+ },
+ {
+  "id": "billboard",
+  "name": "Billboard",
+  "kind": "Advertising",
+  "about": "A standing billboard that shows a shop's advert.",
+  "looks": 1,
+  "trader": false,
+  "pic": true
+ },
+ {
+  "id": "wall_billboard",
+  "name": "Wall Billboard",
+  "kind": "Advertising",
+  "about": "A billboard for a wall.",
+  "looks": 1,
+  "trader": false,
+  "pic": true
+ },
+ {
+  "id": "shop_terminal",
+  "name": "Shop Terminal",
+  "kind": "Village commerce",
+  "about": "The server shop: buy and sell at prices that follow supply and demand.",
+  "looks": 1,
+  "trader": false,
+  "pic": true
+ },
+ {
+  "id": "village_merchant",
+  "name": "Village Merchant (placeholder)",
+  "kind": "Village commerce",
+  "about": "A merchant stall for villages.",
+  "looks": 1,
+  "trader": false,
+  "pic": false
+ },
+ {
+  "id": "produce_crate",
+  "name": "Apple Crate",
+  "kind": "Decoration",
+  "about": "A crate of apples, carrots, potatoes, melons, beetroot, sweet berries or fish. With Cobblemon there are berry and apricorn crates too.",
+  "looks": 7,
+  "trader": false,
+  "pic": true
+ },
+ {
+  "id": "coin_fountain",
+  "name": "Coin Fountain",
+  "kind": "Decoration",
+  "about": "A fountain for the square. Throw a coin in.",
+  "looks": 1,
+  "trader": false,
+  "pic": true
+ },
+ {
+  "id": "coin_pile",
+  "name": "Coin Pile",
+  "kind": "Decoration",
+  "about": "A pile of coins.",
+  "looks": 1,
+  "trader": false,
+  "pic": true
+ },
+ {
+  "id": "flower_planter",
+  "name": "Flower Planter",
+  "kind": "Decoration",
+  "about": "A long planter. Planters side by side join up.",
+  "looks": 20,
+  "trader": false,
+  "pic": true
+ },
+ {
+  "id": "market_bench",
+  "name": "Market Bench",
+  "kind": "Decoration",
+  "about": "A bench for the square. Benches side by side join up.",
+  "looks": 20,
+  "trader": false,
+  "pic": true
+ },
+ {
+  "id": "market_bunting",
+  "name": "Market Bunting",
+  "kind": "Decoration",
+  "about": "Flags strung between buildings. Bunting side by side joins up.",
+  "looks": 1,
+  "trader": false,
+  "pic": true
+ },
+ {
+  "id": "parasol",
+  "name": "Market Parasol",
+  "kind": "Decoration",
+  "about": "A market umbrella.",
+  "looks": 5,
+  "trader": false,
+  "pic": true
+ },
+ {
+  "id": "money_bag",
+  "name": "Money Bag",
+  "kind": "Decoration",
+  "about": "A bag of money.",
+  "looks": 1,
+  "trader": false,
+  "pic": true
+ },
+ {
+  "id": "street_lamp",
+  "name": "Street Lamp",
+  "kind": "Decoration",
+  "about": "A lamp for the street outside.",
+  "looks": 1,
+  "trader": false,
+  "pic": true
+ },
+ {
+  "id": "awning",
+  "name": "Striped Awning",
+  "kind": "Decoration",
+  "about": "A striped awning over a shop front, in 16 colours. Awnings in a row join up.",
+  "looks": 15,
+  "trader": false,
+  "pic": true
+ },
+ {
+  "id": "rope_post",
+  "name": "Velvet Rope Post",
+  "kind": "Decoration",
+  "about": "Posts and rope for a queue.",
+  "looks": 1,
+  "trader": false,
+  "pic": true
+ }
+]

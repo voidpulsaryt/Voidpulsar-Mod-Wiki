@@ -1,0 +1,635 @@
+{
+ "commands": [
+  {
+   "group": "voting",
+   "name": "vote",
+   "node": "townhall.command.vote",
+   "everyone": true,
+   "about": "Vote links, your votes and streak"
+  },
+  {
+   "group": "voting",
+   "name": "votetop",
+   "node": "townhall.command.votetop",
+   "everyone": true,
+   "about": "This month's top voters"
+  },
+  {
+   "group": "voting",
+   "name": "votes",
+   "node": "townhall.command.votes",
+   "everyone": true,
+   "about": "See how many times you or another player voted"
+  },
+  {
+   "group": "voting",
+   "name": "voteparty",
+   "node": "townhall.command.voteparty",
+   "everyone": true,
+   "about": "Votes until the next vote party"
+  },
+  {
+   "group": "voting",
+   "name": "daily",
+   "node": "townhall.command.daily",
+   "everyone": true,
+   "about": "Open your daily login rewards"
+  },
+  {
+   "group": "crates",
+   "name": "crate",
+   "node": "townhall.command.crate",
+   "everyone": false,
+   "about": "Place, set up and give out crates"
+  },
+  {
+   "group": "crates",
+   "name": "keys",
+   "node": "townhall.command.keys",
+   "everyone": true,
+   "about": "Your virtual crate keys"
+  },
+  {
+   "group": "crates",
+   "name": "crates",
+   "node": "townhall.command.crates",
+   "everyone": true,
+   "about": "Browse every crate and its prizes"
+  },
+  {
+   "group": "teleport",
+   "name": "home",
+   "node": "townhall.command.home",
+   "everyone": true,
+   "about": "Your homes in a list screen"
+  },
+  {
+   "group": "teleport",
+   "name": "homes",
+   "node": "townhall.command.homes",
+   "everyone": true,
+   "about": "List your homes"
+  },
+  {
+   "group": "teleport",
+   "name": "sethome",
+   "node": "townhall.command.sethome",
+   "everyone": true,
+   "about": "Save a home where you stand"
+  },
+  {
+   "group": "teleport",
+   "name": "delhome",
+   "node": "townhall.command.delhome",
+   "everyone": true,
+   "about": "Delete a home"
+  },
+  {
+   "group": "teleport",
+   "name": "spawn",
+   "node": "townhall.command.spawn",
+   "everyone": true,
+   "about": "Go to spawn"
+  },
+  {
+   "group": "teleport",
+   "name": "setspawn",
+   "node": "townhall.command.setspawn",
+   "everyone": false,
+   "about": "Set spawn to the exact block you stand on"
+  },
+  {
+   "group": "teleport",
+   "name": "warp",
+   "node": "townhall.command.warp",
+   "everyone": true,
+   "about": "The server's warps in a list screen"
+  },
+  {
+   "group": "teleport",
+   "name": "warps",
+   "node": "townhall.command.warps",
+   "everyone": true,
+   "about": "List the server's warps"
+  },
+  {
+   "group": "teleport",
+   "name": "setwarp",
+   "node": "townhall.command.setwarp",
+   "everyone": false,
+   "about": "Create a warp"
+  },
+  {
+   "group": "teleport",
+   "name": "delwarp",
+   "node": "townhall.command.delwarp",
+   "everyone": false,
+   "about": "Delete a warp"
+  },
+  {
+   "group": "teleport",
+   "name": "tpa",
+   "node": "townhall.command.tpa",
+   "everyone": true,
+   "about": "Ask to teleport to someone, or ask them over"
+  },
+  {
+   "group": "teleport",
+   "name": "tpahere",
+   "node": "townhall.command.tpahere",
+   "everyone": true,
+   "about": "Ask someone to teleport to you"
+  },
+  {
+   "group": "teleport",
+   "name": "tpaccept",
+   "node": "townhall.command.tpaccept",
+   "everyone": true,
+   "about": "Accept a teleport request"
+  },
+  {
+   "group": "teleport",
+   "name": "tpdeny",
+   "node": "townhall.command.tpdeny",
+   "everyone": true,
+   "about": "Turn down a teleport request"
+  },
+  {
+   "group": "teleport",
+   "name": "tpacancel",
+   "node": "townhall.command.tpacancel",
+   "everyone": true,
+   "about": "Cancel a request you sent"
+  },
+  {
+   "group": "teleport",
+   "name": "tpall",
+   "node": "townhall.command.tpall",
+   "everyone": false,
+   "about": "Bring every player to you"
+  },
+  {
+   "group": "teleport",
+   "name": "tphere",
+   "node": "townhall.command.tphere",
+   "everyone": false,
+   "about": "Bring one player to you"
+  },
+  {
+   "group": "teleport",
+   "name": "tpoffline",
+   "node": "townhall.command.tpoffline",
+   "everyone": false,
+   "about": "Go to where an offline player logged out"
+  },
+  {
+   "group": "teleport",
+   "name": "back",
+   "node": "townhall.command.back",
+   "everyone": true,
+   "about": "Go back to where you were, or where you died"
+  },
+  {
+   "group": "teleport",
+   "name": "rtp",
+   "node": "townhall.command.rtp",
+   "everyone": true,
+   "about": "Teleport somewhere random and safe"
+  },
+  {
+   "group": "players",
+   "name": "heal",
+   "node": "townhall.command.heal",
+   "everyone": false,
+   "about": "Heal yourself"
+  },
+  {
+   "group": "players",
+   "name": "feed",
+   "node": "townhall.command.feed",
+   "everyone": false,
+   "about": "Fill your hunger"
+  },
+  {
+   "group": "players",
+   "name": "fly",
+   "node": "townhall.command.fly",
+   "everyone": false,
+   "about": "Toggle flying"
+  },
+  {
+   "group": "players",
+   "name": "god",
+   "node": "townhall.command.god",
+   "everyone": false,
+   "about": "Toggle taking no damage"
+  },
+  {
+   "group": "players",
+   "name": "gm",
+   "node": "townhall.command.gm",
+   "everyone": false,
+   "about": "Change game mode"
+  },
+  {
+   "group": "players",
+   "name": "gmc",
+   "node": "townhall.command.gmc",
+   "everyone": false,
+   "about": "Creative mode"
+  },
+  {
+   "group": "players",
+   "name": "gms",
+   "node": "townhall.command.gms",
+   "everyone": false,
+   "about": "Survival mode"
+  },
+  {
+   "group": "players",
+   "name": "gma",
+   "node": "townhall.command.gma",
+   "everyone": false,
+   "about": "Adventure mode"
+  },
+  {
+   "group": "players",
+   "name": "gmsp",
+   "node": "townhall.command.gmsp",
+   "everyone": false,
+   "about": "Spectator mode"
+  },
+  {
+   "group": "players",
+   "name": "speed",
+   "node": "townhall.command.speed",
+   "everyone": false,
+   "about": "Change walk or fly speed"
+  },
+  {
+   "group": "players",
+   "name": "repair",
+   "node": "townhall.command.repair",
+   "everyone": false,
+   "about": "Repair the held item, or everything with /repair all"
+  },
+  {
+   "group": "players",
+   "name": "invsee",
+   "node": "townhall.command.invsee",
+   "everyone": false,
+   "about": "Look in someone's inventory"
+  },
+  {
+   "group": "players",
+   "name": "ec",
+   "node": "townhall.command.ec",
+   "everyone": false,
+   "about": "Open your ender chest"
+  },
+  {
+   "group": "players",
+   "name": "workbench",
+   "node": "townhall.command.workbench",
+   "everyone": true,
+   "about": "A crafting table anywhere"
+  },
+  {
+   "group": "players",
+   "name": "trash",
+   "node": "townhall.command.trash",
+   "everyone": true,
+   "about": "Throw items away"
+  },
+  {
+   "group": "players",
+   "name": "clearinventory",
+   "node": "townhall.command.clearinventory",
+   "everyone": false,
+   "about": "Empty an inventory"
+  },
+  {
+   "group": "players",
+   "name": "inventory",
+   "node": "townhall.command.inventory",
+   "everyone": true,
+   "about": "Your personal backpack"
+  },
+  {
+   "group": "players",
+   "name": "kit",
+   "node": "townhall.command.kit",
+   "everyone": true,
+   "about": "Claim a kit"
+  },
+  {
+   "group": "players",
+   "name": "kits",
+   "node": "townhall.command.kits",
+   "everyone": true,
+   "about": "List the kits you can claim"
+  },
+  {
+   "group": "items",
+   "name": "rename",
+   "node": "townhall.command.rename",
+   "everyone": false,
+   "about": "Rename the held item"
+  },
+  {
+   "group": "items",
+   "name": "addlore",
+   "node": "townhall.command.addlore",
+   "everyone": false,
+   "about": "Add a lore line to the held item"
+  },
+  {
+   "group": "items",
+   "name": "setlore",
+   "node": "townhall.command.setlore",
+   "everyone": false,
+   "about": "Replace a lore line on the held item"
+  },
+  {
+   "group": "items",
+   "name": "removelore",
+   "node": "townhall.command.removelore",
+   "everyone": false,
+   "about": "Remove a lore line from the held item"
+  },
+  {
+   "group": "items",
+   "name": "glow",
+   "node": "townhall.command.glow",
+   "everyone": false,
+   "about": "Make the held item glow"
+  },
+  {
+   "group": "items",
+   "name": "unbreakable",
+   "node": "townhall.command.unbreakable",
+   "everyone": false,
+   "about": "Make the held item unbreakable"
+  },
+  {
+   "group": "items",
+   "name": "skull",
+   "node": "townhall.command.skull",
+   "everyone": false,
+   "about": "Get a player's head"
+  },
+  {
+   "group": "chat",
+   "name": "reply",
+   "node": "townhall.command.reply",
+   "everyone": true,
+   "about": "Reply to your last whisper (/r)"
+  },
+  {
+   "group": "chat",
+   "name": "nick",
+   "node": "townhall.command.nick",
+   "everyone": false,
+   "about": "Set a nickname"
+  },
+  {
+   "group": "chat",
+   "name": "broadcast",
+   "node": "townhall.command.broadcast",
+   "everyone": false,
+   "about": "Send a message to everyone"
+  },
+  {
+   "group": "chat",
+   "name": "afk",
+   "node": "townhall.command.afk",
+   "everyone": true,
+   "about": "Mark yourself away"
+  },
+  {
+   "group": "chat",
+   "name": "seen",
+   "node": "townhall.command.seen",
+   "everyone": true,
+   "about": "When someone was last online"
+  },
+  {
+   "group": "chat",
+   "name": "playtime",
+   "node": "townhall.command.playtime",
+   "everyone": true,
+   "about": "How long you've played"
+  },
+  {
+   "group": "chat",
+   "name": "motd",
+   "node": "townhall.command.motd",
+   "everyone": false,
+   "about": "Show the message of the day"
+  },
+  {
+   "group": "moderation",
+   "name": "mute",
+   "node": "townhall.command.mute",
+   "everyone": false,
+   "about": "Mute a player"
+  },
+  {
+   "group": "moderation",
+   "name": "unmute",
+   "node": "townhall.command.unmute",
+   "everyone": false,
+   "about": "Unmute a player"
+  },
+  {
+   "group": "moderation",
+   "name": "tempmute",
+   "node": "townhall.command.tempmute",
+   "everyone": false,
+   "about": "Mute someone for a while"
+  },
+  {
+   "group": "moderation",
+   "name": "tempban",
+   "node": "townhall.command.tempban",
+   "everyone": false,
+   "about": "Ban someone for a while"
+  },
+  {
+   "group": "moderation",
+   "name": "freeze",
+   "node": "townhall.command.freeze",
+   "everyone": false,
+   "about": "Stop a player moving"
+  },
+  {
+   "group": "moderation",
+   "name": "vanish",
+   "node": "townhall.command.vanish",
+   "everyone": false,
+   "about": "Disappear from the tab list and the world"
+  },
+  {
+   "group": "moderation",
+   "name": "staffchat",
+   "node": "townhall.command.staffchat",
+   "everyone": false,
+   "about": "Talk to staff only"
+  },
+  {
+   "group": "moderation",
+   "name": "sudo",
+   "node": "townhall.command.sudo",
+   "everyone": false,
+   "about": "Run a command as another player"
+  },
+  {
+   "group": "moderation",
+   "name": "clean",
+   "node": "townhall.command.clean",
+   "everyone": false,
+   "about": "Clear dropped items nearby"
+  },
+  {
+   "group": "moderation",
+   "name": "cleanh",
+   "node": "townhall.command.cleanh",
+   "everyone": false,
+   "about": "Clear dropped items in loaded chunks"
+  },
+  {
+   "group": "moderation",
+   "name": "delete",
+   "node": "townhall.command.delete",
+   "everyone": false,
+   "about": "Delete a player's Townhall data"
+  },
+  {
+   "group": "world",
+   "name": "day",
+   "node": "townhall.command.day",
+   "everyone": false,
+   "about": "Make it day"
+  },
+  {
+   "group": "world",
+   "name": "night",
+   "node": "townhall.command.night",
+   "everyone": false,
+   "about": "Make it night"
+  },
+  {
+   "group": "world",
+   "name": "sun",
+   "node": "townhall.command.sun",
+   "everyone": false,
+   "about": "Clear the weather"
+  },
+  {
+   "group": "world",
+   "name": "rain",
+   "node": "townhall.command.rain",
+   "everyone": false,
+   "about": "Make it rain"
+  },
+  {
+   "group": "world",
+   "name": "thunder",
+   "node": "townhall.command.thunder",
+   "everyone": false,
+   "about": "Start a thunderstorm"
+  },
+  {
+   "group": "economy",
+   "name": "pay",
+   "node": "townhall.command.pay",
+   "everyone": true,
+   "about": "Pay another player"
+  },
+  {
+   "group": "economy",
+   "name": "balance",
+   "node": "townhall.command.balance",
+   "everyone": true,
+   "about": "Your money, history and the Pay tab"
+  },
+  {
+   "group": "economy",
+   "name": "eco",
+   "node": "townhall.command.eco",
+   "everyone": false,
+   "about": "Give someone money"
+  },
+  {
+   "group": "claims",
+   "name": "claims",
+   "node": "townhall.command.claims",
+   "everyone": true,
+   "about": "Your Flan claims, trust and the claim block shop"
+  },
+  {
+   "group": "admin",
+   "name": "townhall",
+   "node": "townhall.command.townhall",
+   "everyone": false,
+   "about": "Admin tools: /townhall reload, editor, info, testvote, commands"
+  }
+ ],
+ "extras": [
+  {
+   "node": "townhall.vanish.see",
+   "everyone": false,
+   "about": "See vanished staff"
+  },
+  {
+   "node": "townhall.bypass.cooldown",
+   "everyone": false,
+   "about": "Skip teleport warm-ups and cooldowns"
+  },
+  {
+   "node": "townhall.staff",
+   "everyone": false,
+   "about": "Read and write in staff chat"
+  },
+  {
+   "node": "townhall.ec.others",
+   "everyone": false,
+   "about": "Open another player's ender chest"
+  },
+  {
+   "node": "townhall.nick.color",
+   "everyone": false,
+   "about": "Use colour codes in nicknames"
+  },
+  {
+   "node": "townhall.heal.others",
+   "everyone": false,
+   "about": "Heal or feed other players"
+  },
+  {
+   "node": "townhall.fly.others",
+   "everyone": false,
+   "about": "Toggle flying for other players"
+  },
+  {
+   "node": "townhall.invsee.edit",
+   "everyone": false,
+   "about": "Change items in /invsee"
+  },
+  {
+   "node": "townhall.crate.preview",
+   "everyone": true,
+   "about": "See a crate's prizes"
+  },
+  {
+   "node": "townhall.crate.configure",
+   "everyone": false,
+   "about": "Change crate models, rotation and settings"
+  },
+  {
+   "node": "townhall.crate.remove",
+   "everyone": false,
+   "about": "Remove placed crates"
+  }
+ ]
+}

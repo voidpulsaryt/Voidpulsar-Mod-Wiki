@@ -48,15 +48,26 @@ src/guide.ts                      turns a guide's Markdown into a page (shared b
 src/app.ts                        page switching, search, the command finder, the gallery and the server list
 src/config-editor.ts              the /config page
 src/calculator.ts                 the Charter cost calculator on /charter/costs
+src/rewards.ts                    the /rewards page: Townhall's votes.json, daily.json and crate files
+src/tools.ts                      /setup, /permissions, /blocks, "What's new since my version" and download counts
 src/flair.ts                      the splash line, hero particles, reading bar, tooltips and picture zoom
 assets/js/                        the compiled scripts the pages load (built from src/, don't edit)
-assets/data/                      configs.json for the editor, search.json (built)
+assets/data/                      configs.json for the editor, search.json, releases.json and notes.json (built),
+                                  townhall-files.json, townhall-perms.json and shopfront-blocks.json
+assets/blocks/                    Shopfront block pictures for /blocks (drawn by tools/block-icons.py)
+es/                               the Spanish pages, as Markdown, plus the HTML built from them
+api/downloads.js                  a Vercel function with the CurseForge download counts (needs CF_API_KEY)
+.github/workflows/                posts each new version to Discord (needs the DISCORD_WEBHOOK secret)
 images/                           screenshots; images/curseforge/ is used by the CurseForge pages, so don't move it
 tools/page.html                   the page every address starts from
 tools/build.mjs                   compiles src/, builds the HTML pages, search index and sitemap
 tools/config-schema.py            makes configs.json from the mods' .toml files
 tools/og-images.py                draws the link-preview images and icons
 tools/og-pages.py                 draws a link-preview card for every guide page
+tools/build-es.mjs                builds the Spanish pages (run by build.mjs)
+tools/perms.py                    makes townhall-perms.json from Townhall's source; run it after adding a command
+tools/block-icons.py              draws the /blocks pictures from Shopfront's models and its own textures only
+tools/discord-release.mjs         the Discord post, run by the workflow
 updates.xml                       RSS feed of every release (built)
 update/<modid>.json               NeoForge update-checker files (built)
 ```
@@ -74,6 +85,13 @@ npm run site
 ```
 
 That compiles the TypeScript and builds every page. Every address, like `/townhall/crates`, gets a real HTML file, so search engines and Discord previews can read it without running any JavaScript. The site's address is `SITE.url` in `src/data.ts`.
+
+## Discord posts and download counts
+
+Both are off until they're given a key:
+
+- **Discord posts:** in Discord, Server Settings > Integrations > Webhooks > New Webhook, pick the channel and copy its URL. In this repo on GitHub, Settings > Secrets and variables > Actions > New repository secret, named `DISCORD_WEBHOOK`. From then on, each new version added to a `changelog.md` is posted when it's pushed.
+- **Download counts:** get an API key at [console.curseforge.com](https://console.curseforge.com/). In Vercel, the project's Settings > Environment Variables, add `CF_API_KEY`, then redeploy. The front page then shows each mod's downloads, refreshed about once an hour.
 
 ## Adding a server or modpack
 

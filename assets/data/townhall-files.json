@@ -1,0 +1,444 @@
+{
+ "votes": {
+  "_help": "Vote sites players see with /vote, and what voting gives. Reward types: item, command, money (Lightman's Currency), key, xp, claim_blocks (Flan), market_rent and promote (Shopfront), message.",
+  "sites": [
+   {
+    "name": "PlanetMinecraft",
+    "url": "https://www.planetminecraft.com/server/YOUR-SERVER/vote/"
+   },
+   {
+    "name": "Minecraft-MP",
+    "url": "https://minecraft-mp.com/server/YOUR-ID/vote/"
+   },
+   {
+    "name": "Minecraft Server List",
+    "url": "https://minecraft-server-list.com/server/YOUR-ID/vote/"
+   },
+   {
+    "name": "TopG",
+    "url": "https://topg.org/minecraft-servers/server-YOUR-ID"
+   }
+  ],
+  "broadcast": "&6{player} &evoted on &6{service}&e and got rewards! &7(/vote)",
+  "thanks": "&aThanks for voting on {service}!",
+  "perVote": [
+   {
+    "type": "key",
+    "crate": "vote",
+    "count": 1
+   },
+   {
+    "type": "money",
+    "amount": "5-lightmanscurrency:coin_iron"
+   },
+   {
+    "type": "xp",
+    "levels": 3
+   }
+  ],
+  "offlineVotes": true,
+  "duplicateMinutes": 5,
+  "streaks": {
+   "_help": "Days in a row with at least one vote. A day is kept as long as the next vote comes within graceHours.",
+   "graceHours": 36,
+   "rewards": {
+    "7": [
+     {
+      "type": "key",
+      "crate": "legendary",
+      "count": 1
+     },
+     {
+      "type": "message",
+      "text": "&dA week-long vote streak! Here's a Legendary Key."
+     }
+    ],
+    "30": [
+     {
+      "type": "key",
+      "crate": "legendary",
+      "count": 3
+     },
+     {
+      "type": "money",
+      "amount": "5-lightmanscurrency:coin_gold"
+     }
+    ]
+   }
+  },
+  "party": {
+   "every": 50,
+   "message": "&d&lVOTE PARTY! &fEveryone online gets a reward. Thanks for voting!",
+   "rewards": [
+    {
+     "type": "key",
+     "crate": "vote",
+     "count": 1
+    }
+   ]
+  },
+  "reminder": {
+   "minutes": 60,
+   "onJoin": true
+  }
+ },
+ "daily": {
+  "_help": "A reward for each day of a login streak, claimed with /daily. Missing a day starts the streak again from day 1. afterLastDay: repeat (keep giving the last day's rewards) or restart (go back to day 1). Same reward types as votes.json.",
+  "enabled": true,
+  "afterLastDay": "repeat",
+  "remindOnJoin": true,
+  "claimed": "&a{player} claimed day {day} of their daily rewards. &7(/daily)",
+  "days": [
+   [
+    {
+     "type": "xp",
+     "levels": 3
+    },
+    {
+     "type": "money",
+     "amount": "5-lightmanscurrency:coin_iron"
+    }
+   ],
+   [
+    {
+     "type": "item",
+     "item": {
+      "id": "minecraft:bread",
+      "count": 16
+     }
+    }
+   ],
+   [
+    {
+     "type": "key",
+     "crate": "vote",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "type": "item",
+     "item": {
+      "id": "minecraft:iron_ingot",
+      "count": 16
+     }
+    },
+    {
+     "type": "xp",
+     "levels": 5
+    }
+   ],
+   [
+    {
+     "type": "money",
+     "amount": "1-lightmanscurrency:coin_gold"
+    }
+   ],
+   [
+    {
+     "type": "item",
+     "item": {
+      "id": "minecraft:golden_apple",
+      "count": 2
+     }
+    },
+    {
+     "type": "key",
+     "crate": "vote",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "type": "key",
+     "crate": "legendary",
+     "count": 1
+    },
+    {
+     "type": "message",
+     "text": "&dA whole week! Here's a Legendary Key."
+    }
+   ]
+  ]
+ },
+ "crates": {
+  "legendary": {
+   "name": "&d&lLegendary Crate",
+   "keyName": "&dLegendary Key",
+   "announce": [
+    "rare",
+    "epic",
+    "legendary"
+   ],
+   "buttons": {
+    "28": "key_info",
+    "29": "vote_link",
+    "30": "browse",
+    "31": "close"
+   },
+   "inCatalog": true,
+   "remoteOpen": false,
+   "catalogIcon": {
+    "id": "townhall:crate",
+    "components": {
+     "minecraft:custom_model_data": 3
+    }
+   },
+   "prizes": [
+    {
+     "name": "&aDiamond Stack",
+     "rarity": "uncommon",
+     "weight": 30,
+     "rewards": [
+      {
+       "type": "item",
+       "item": {
+        "id": "minecraft:diamond",
+        "count": 16
+       }
+      }
+     ]
+    },
+    {
+     "name": "&aNetherite Scrap",
+     "rarity": "uncommon",
+     "weight": 25,
+     "rewards": [
+      {
+       "type": "item",
+       "item": {
+        "id": "minecraft:netherite_scrap",
+        "count": 4
+       }
+      }
+     ]
+    },
+    {
+     "name": "&bTotem of Undying",
+     "rarity": "rare",
+     "weight": 15,
+     "rewards": [
+      {
+       "type": "item",
+       "item": {
+        "id": "minecraft:totem_of_undying",
+        "count": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "&bEmerald Coins",
+     "rarity": "rare",
+     "weight": 12,
+     "display": {
+      "id": "minecraft:emerald"
+     },
+     "rewards": [
+      {
+       "type": "money",
+       "amount": "1-lightmanscurrency:coin_emerald"
+      }
+     ]
+    },
+    {
+     "name": "&dElytra",
+     "rarity": "epic",
+     "weight": 6,
+     "rewards": [
+      {
+       "type": "item",
+       "item": {
+        "id": "minecraft:elytra",
+        "count": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "&dNetherite Ingot",
+     "rarity": "epic",
+     "weight": 6,
+     "rewards": [
+      {
+       "type": "item",
+       "item": {
+        "id": "minecraft:netherite_ingot",
+        "count": 2
+       }
+      }
+     ]
+    },
+    {
+     "name": "&6Beacon",
+     "rarity": "legendary",
+     "weight": 3,
+     "rewards": [
+      {
+       "type": "item",
+       "item": {
+        "id": "minecraft:beacon",
+        "count": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "&6Sharpness VI Sword",
+     "rarity": "legendary",
+     "weight": 3,
+     "display": {
+      "id": "minecraft:netherite_sword"
+     },
+     "rewards": [
+      {
+       "type": "item",
+       "item": {
+        "id": "minecraft:netherite_sword",
+        "count": 1,
+        "components": {
+         "minecraft:enchantments": {
+          "levels": {
+           "minecraft:sharpness": 6,
+           "minecraft:unbreaking": 3
+          }
+         },
+         "minecraft:custom_name": "{\"text\":\"Vote Blade\",\"color\":\"gold\",\"italic\":false}"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "vote": {
+   "_help": "One crate. weight = how likely (out of all weights); rarity = common, uncommon, rare, epic or legendary; announce = rarities shouted to the whole server. display (optional) = the item shown in the crate screens.",
+   "name": "&6Vote Crate",
+   "keyName": "&6Vote Key",
+   "announce": [
+    "epic",
+    "legendary"
+   ],
+   "buttons": {
+    "28": "key_info",
+    "29": "vote_link",
+    "30": "browse",
+    "31": "close"
+   },
+   "inCatalog": true,
+   "remoteOpen": false,
+   "catalogIcon": {
+    "id": "townhall:crate"
+   },
+   "prizes": [
+    {
+     "name": "&fIron Ingots",
+     "rarity": "common",
+     "weight": 30,
+     "rewards": [
+      {
+       "type": "item",
+       "item": {
+        "id": "minecraft:iron_ingot",
+        "count": 16
+       }
+      }
+     ]
+    },
+    {
+     "name": "&fSteak",
+     "rarity": "common",
+     "weight": 25,
+     "rewards": [
+      {
+       "type": "item",
+       "item": {
+        "id": "minecraft:cooked_beef",
+        "count": 32
+       }
+      }
+     ]
+    },
+    {
+     "name": "&aGold Ingots",
+     "rarity": "uncommon",
+     "weight": 18,
+     "rewards": [
+      {
+       "type": "item",
+       "item": {
+        "id": "minecraft:gold_ingot",
+        "count": 12
+       }
+      }
+     ]
+    },
+    {
+     "name": "&aExperience",
+     "rarity": "uncommon",
+     "weight": 12,
+     "rewards": [
+      {
+       "type": "xp",
+       "levels": 10
+      }
+     ]
+    },
+    {
+     "name": "&bDiamonds",
+     "rarity": "rare",
+     "weight": 8,
+     "rewards": [
+      {
+       "type": "item",
+       "item": {
+        "id": "minecraft:diamond",
+        "count": 4
+       }
+      }
+     ]
+    },
+    {
+     "name": "&bGold Coins",
+     "rarity": "rare",
+     "weight": 4,
+     "display": {
+      "id": "minecraft:gold_nugget"
+     },
+     "rewards": [
+      {
+       "type": "money",
+       "amount": "2-lightmanscurrency:coin_gold"
+      }
+     ]
+    },
+    {
+     "name": "&dEnchanted Golden Apple",
+     "rarity": "epic",
+     "weight": 2,
+     "rewards": [
+      {
+       "type": "item",
+       "item": {
+        "id": "minecraft:enchanted_golden_apple",
+        "count": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "&6Legendary Key",
+     "rarity": "legendary",
+     "weight": 1,
+     "rewards": [
+      {
+       "type": "key",
+       "crate": "legendary",
+       "count": 1
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

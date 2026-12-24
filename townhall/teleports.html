@@ -78,6 +78,10 @@
         <div class="dd-panel dd-tools" id="dd-tools">
           <a class="dd-tool" href="/commands"><svg viewBox="0 0 12 12" width="28" height="28" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M1 2h10v8H1zM2 3v6h8V3z"/><path d="M3 4h1v1h1v1H4v1H3V6h1V5H3zM6 7h3v1H6z"/></svg><b>Command finder</b><span>Every command, searchable. Click one to copy it.</span></a>
           <a class="dd-tool" href="/config"><svg viewBox="0 0 12 12" width="28" height="28" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M1 2h10v1H1zM7 1h2v3H7zM1 6h10v1H1zM2 5h2v3H2zM1 10h10v1H1zM6 9h2v3H6z"/></svg><b>Config editor</b><span>Every setting, with switches. Apply without a restart.</span></a>
+          <a class="dd-tool" href="/rewards"><svg viewBox="0 0 12 12" width="28" height="28" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path fill-rule="evenodd" d="M1 4h10v3H1zm4 1v1h2V5zM2 7h8v4H2zM5 8v2h2V8zM3 1h2v1h1V1h0h1v1h1V1h2v2H7v1H5V3H3z"/></svg><b>Reward files</b><span>Votes, daily rewards and crates, without writing JSON.</span></a>
+          <a class="dd-tool" href="/setup"><svg viewBox="0 0 12 12" width="28" height="28" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path fill-rule="evenodd" d="M2 1h8v10H2zm1 1v8h6V2zM4 3h1v1H4zM6 3h2v1H6zM4 5h1v1H4zM6 5h2v1H6zM4 7h1v1H4zM6 7h2v1H6z"/></svg><b>Server setup</b><span>Which mods you need, and a checklist to set them up.</span></a>
+          <a class="dd-tool" href="/permissions"><svg viewBox="0 0 12 12" width="28" height="28" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path fill-rule="evenodd" d="M4 1h4v1h1v3H8V2H4v3H3V2h1zM2 5h8v6H2zm3 2v2h2V7z"/></svg><b>Permission nodes</b><span>Every Townhall node for LuckPerms, ready to copy.</span></a>
+          <a class="dd-tool" href="/blocks"><svg viewBox="0 0 12 12" width="28" height="28" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path fill-rule="evenodd" d="M6 1l5 2.5v5L6 11 1 8.5v-5zM6 2.2L2.6 3.9 6 5.6l3.4-1.7zM2 4.7v3.2l3.5 1.8V6.4zm8 0L6.5 6.4v3.3L10 7.9z"/></svg><b>Shopfront blocks</b><span>Every piece of shop furniture, with what it does.</span></a>
           <a class="dd-tool" href="/charter/costs"><svg viewBox="0 0 12 12" width="28" height="28" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M2 1h8v10H2zM3 2v2h6V2zM3 5h2v2H3zM7 5h2v2H7zM3 8h2v2H3zM7 8h2v2H7z" fill-rule="evenodd"/></svg><b>Cost calculator</b><span>What a Charter town costs to run on your server.</span></a>
           <a class="dd-tool" href="/screens"><svg viewBox="0 0 12 12" width="28" height="28" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path fill-rule="evenodd" d="M1 2h10v8H1zm1 1v6h8V3z"/><path d="M3 8l2-3 1 2 1-1 2 2zM7 4h1v1H7z"/></svg><b>Screenshots</b><span>Pictures of all three mods, taken in the game.</span></a>
         </div>
@@ -146,7 +150,7 @@
       <article class="mod" style="--m: var(--shop)">
         <div class="mod-text">
           <h2><img src="/assets/tex/shopfront/logo.png" alt="" width="40" height="40"> Shopfront</h2>
-          <p class="ver">Version <b data-ver="shopfront">1.20.0</b>, for Minecraft 1.21.1. Needs Lightman's Currency 2.3.</p>
+          <p class="ver">Version <b data-ver="shopfront">1.20.0</b>, for Minecraft 1.21.1. Needs Lightman's Currency 2.3.<span class="dl" data-dl="shopfront" hidden></span></p>
           <p>An add-on for Lightman's Currency where the shop is something you build. Counters, shelves and stalls are real traders. Players rent plots in a Market dimension, hire staff and put up billboards, and villages grow market halls with merchants who buy and sell for coins.</p>
           <ul class="feats" aria-label="Highlights"><li>Shop furniture</li><li>Market dimension</li><li>Staff and salaries</li><li>Village markets</li><li>Shop reviews</li></ul>
           <p class="go"><a class="btn" href="/shopfront">Read the guide</a> <a href="https://www.curseforge.com/minecraft/mc-mods/shopfront" target="_blank" rel="noopener">Download on CurseForge</a> <a href="https://youtu.be/WCR0-hhxZLk" target="_blank" rel="noopener" data-video="WCR0-hhxZLk" data-title="The Shopfront trailer">Watch the trailer</a></p>
@@ -157,7 +161,7 @@
       <article class="mod flip" style="--m: var(--hall)">
         <div class="mod-text">
           <h2><img src="/assets/tex/townhall/logo.png" alt="" width="40" height="40"> Townhall</h2>
-          <p class="ver">Version <b data-ver="townhall">1.4.0</b>, for Minecraft 1.21.1. Lightman's Currency and Flan are optional.</p>
+          <p class="ver">Version <b data-ver="townhall">1.4.0</b>, for Minecraft 1.21.1. Lightman's Currency and Flan are optional.<span class="dl" data-dl="townhall" hidden></span></p>
           <p>The things every server ends up needing, in one mod. Voting with its own Votifier listener, crates with a reel that spins, homes, warps, <code>/tpa</code>, kits and moderation. Every command has a LuckPerms node, and settings change from this site without a restart.</p>
           <ul class="feats" aria-label="Highlights"><li>Voting</li><li>Spinning crates</li><li>Daily rewards</li><li>Homes and warps</li><li>LuckPerms nodes</li></ul>
           <p class="go"><a class="btn" href="/townhall">Read the guide</a> <a href="https://www.curseforge.com/minecraft/mc-mods/townhall" target="_blank" rel="noopener">Download on CurseForge</a> <a href="https://youtu.be/6ERnXGMHoFU" target="_blank" rel="noopener" data-video="6ERnXGMHoFU" data-title="The Townhall trailer">Watch the trailer</a></p>
@@ -168,7 +172,7 @@
       <article class="mod" style="--m: var(--charter)">
         <div class="mod-text">
           <h2><img src="/images/charter/logo.png" alt="" width="40" height="40"> Charter</h2>
-          <p class="ver">Version <b data-ver="charter">1.1.0</b>, for Minecraft 1.21.1. Lightman's Currency is optional.</p>
+          <p class="ver">Version <b data-ver="charter">1.1.0</b>, for Minecraft 1.21.1. Lightman's Currency is optional.<span class="dl" data-dl="charter" hidden></span></p>
           <p>Towns and nations the way Towny does them: claim land, hand out ranks, set the rules, go to war. Players who'd rather not join a town get claims of their own, so you can drop Flan. And there's a post office, with a postman who walks your mail up to your post box.</p>
           <ul class="feats" aria-label="Highlights"><li>Towns and nations</li><li>Personal claims</li><li>Sieges</li><li>Post office</li><li>Map support</li></ul>
           <p class="go"><a class="btn" href="/charter">Read the guide</a> <a href="https://www.curseforge.com/minecraft/mc-mods/charter-towns-nations-claims-mail" target="_blank" rel="noopener">Download on CurseForge</a> <a href="https://youtu.be/pphCfeWQfTs" target="_blank" rel="noopener" data-video="pphCfeWQfTs" data-title="The Charter trailer">Watch the trailer</a></p>
@@ -364,6 +368,14 @@
       <h1>Updates</h1>
       <p>Every release of the three mods, newest first. Follow the <a href="/updates.xml">RSS feed</a> to hear about new ones, or point a Discord feed bot at it. Older releases from before I kept dates are at the bottom.</p>
     </div>
+    <details class="since" id="since">
+      <summary>What's new since my version?</summary>
+      <div class="since-pick">
+        <label class="rw-f"><span>Mod</span><select class="txt" id="since-mod"><option value="shopfront">Shopfront</option><option value="townhall">Townhall</option><option value="charter">Charter</option></select></label>
+        <label class="rw-f"><span>The version you have</span><select class="txt" id="since-ver"></select></label>
+      </div>
+      <div id="since-out" aria-live="polite"></div>
+    </details>
     <div class="rel-filter">
       <div class="seg" role="radiogroup" aria-label="Mod">
         <button role="radio" aria-checked="true" data-rel="all">All</button>
@@ -373,6 +385,88 @@
       </div>
     </div>
     <div class="releases" id="releases"></div>
+  </section>
+
+  <section id="view-rewards" class="view" hidden>
+    <div class="page-head">
+      <h1>Reward files</h1>
+      <p>Set up Townhall's vote rewards, daily rewards and crates without writing JSON. Start from Townhall's defaults or load your own file, change what you like, then download it into your server's <code>config/townhall/</code> folder and run <code>/townhall reload</code>. Your work stays in this browser.</p>
+    </div>
+    <div class="cfg rw">
+      <div class="cfg-files" role="tablist" id="rw-tabs" aria-label="File">
+        <button role="tab" data-file="votes" aria-selected="true">votes.json</button>
+        <button role="tab" data-file="daily" aria-selected="false">daily.json</button>
+        <button role="tab" data-file="crate" aria-selected="false">Crates</button>
+      </div>
+      <div class="cfg-tools rw-tools">
+        <span class="rw-crate-pick" id="rw-crate-pick" hidden>
+          <label class="rw-f inline"><span>Crate</span><select class="txt" id="rw-crate"></select></label>
+          <button class="btn" type="button" id="rw-new-crate">New crate</button>
+          <button class="btn ghost" type="button" id="rw-del-crate">Remove</button>
+        </span>
+        <label class="btn file-btn">Open my file<input type="file" id="rw-import" accept=".json,application/json"></label>
+        <button class="btn" type="button" id="rw-paste">Paste my file</button>
+        <button class="btn ghost" type="button" id="rw-reset">Back to default</button>
+      </div>
+      <div class="cfg-pastebox" id="rw-pastebox" hidden><textarea rows="8" aria-label="Paste votes.json, daily.json or a crate file"></textarea><button class="btn" type="button" id="rw-paste-go">Load it</button></div>
+      <div class="rw-grid">
+        <form class="rw-form" id="rw-form" onsubmit="return false"><p class="empty">Loading Townhall's files…</p></form>
+        <aside class="cfg-out rw-out" aria-label="The file">
+          <div class="cfg-out-head"><span id="rw-path">config/townhall/votes.json</span><button class="btn" type="button" id="rw-copy">Copy</button><button class="btn" type="button" id="rw-download">Download</button></div>
+          <ul class="cfg-checks" id="rw-checks" hidden></ul>
+          <pre class="cfg-preview" id="rw-preview" tabindex="0" role="region" aria-label="The file's text"></pre>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-setup" class="view" hidden>
+    <div class="page-head">
+      <h1>Server setup</h1>
+      <p>Tick what you want on your server to see which of the three mods you need and what else they need. Then work down the checklist.</p>
+    </div>
+    <h2 class="setup-h">What do you want on your server?</h2>
+    <div class="setup-wants" id="setup-wants"></div>
+    <div class="setup-result" id="setup-result" aria-live="polite"></div>
+    <div class="setup-head"><h2 class="setup-h">Checklist</h2><button class="btn ghost" type="button" id="setup-clear">Untick everything</button></div>
+    <p class="setup-note" id="setup-steps-note"></p>
+    <div class="setup-steps" id="setup-steps"></div>
+  </section>
+
+  <section id="view-permissions" class="view" hidden>
+    <div class="page-head">
+      <h1>Permission nodes</h1>
+      <p>Every Townhall permission node with who has it by default. Click a node to copy it, or switch to LuckPerms commands to copy the whole command. <a href="/townhall/permissions">How permissions work</a>.</p>
+    </div>
+    <div class="finder perm-tools">
+      <input id="perm-q" type="search" placeholder="Search nodes, like home or vanish" aria-label="Search permission nodes" autocomplete="off">
+      <div class="seg" role="radiogroup" aria-label="Default" id="perm-who">
+        <button role="radio" aria-checked="true" data-who="all">All</button>
+        <button role="radio" aria-checked="false" data-who="everyone">Everyone</button>
+        <button role="radio" aria-checked="false" data-who="op">Operators</button>
+      </div>
+      <div class="seg" role="radiogroup" aria-label="Copy as" id="perm-as">
+        <button role="radio" aria-checked="true" data-as="node">Copy nodes</button>
+        <button role="radio" aria-checked="false" data-as="lp">Copy LuckPerms commands</button>
+      </div>
+      <label class="rw-f inline" id="perm-group-row" hidden><span>LuckPerms group</span><input class="txt" id="perm-group" value="default" spellcheck="false"></label>
+      <button class="btn" type="button" id="perm-copy-all">Copy all shown</button>
+    </div>
+    <p class="perm-count" id="perm-count" aria-live="polite"></p>
+    <div class="perm-list" id="perm-list"><p class="empty">Loading nodes…</p></div>
+  </section>
+
+  <section id="view-blocks" class="view" hidden>
+    <div class="page-head">
+      <h1>Shopfront blocks</h1>
+      <p>Every piece of Shopfront furniture and decoration. Most come in several woods, stones or colours. Pictures are drawn from the mod's own models, with plain colours standing in for the wood and stone.</p>
+    </div>
+    <div class="finder">
+      <input id="blk-q" type="search" placeholder="Search blocks, like counter or sign" aria-label="Search blocks" autocomplete="off">
+      <div class="seg blk-kinds" role="radiogroup" aria-label="Kind" id="blk-kinds"></div>
+    </div>
+    <p class="perm-count" id="blk-count" aria-live="polite"></p>
+    <div class="blk-grid" id="blk-grid"><p class="empty">Loading blocks…</p></div>
   </section>
 
   <section id="view-servers" class="view" hidden>
@@ -503,6 +597,10 @@
       <h2>Tools</h2>
       <a href="/commands">Command finder</a>
       <a href="/config">Config editor</a>
+      <a href="/rewards">Reward files</a>
+      <a href="/setup">Server setup</a>
+      <a href="/permissions">Permission nodes</a>
+      <a href="/blocks">Shopfront blocks</a>
       <a href="/charter/costs">Cost calculator</a>
       <a href="/servers">Servers and modpacks</a>
       <a href="/screens">Screenshots</a>
@@ -519,6 +617,7 @@
       <a href="/updates.xml">Updates as RSS</a>
       <a href="https://shockbyte.com/partner/voidpulse" target="_blank" rel="noopener">Hosting partner: Shockbyte</a>
       <a href="https://github.com/voidpulsaryt/Voidpulsar-Mod-Wiki" target="_blank" rel="noopener">This site on GitHub</a>
+      <a href="/es" hreflang="es" lang="es">Leer en español</a>
     </div>
   </nav>
   <div class="accent">
@@ -545,6 +644,8 @@
 <script src="/assets/js/guide.js"></script>
 <script src="/assets/js/config-editor.js"></script>
 <script src="/assets/js/calculator.js"></script>
+<script src="/assets/js/rewards.js"></script>
+<script src="/assets/js/tools.js"></script>
 <script src="/assets/js/app.js"></script>
 <script src="/assets/js/flair.js"></script>
 </body>

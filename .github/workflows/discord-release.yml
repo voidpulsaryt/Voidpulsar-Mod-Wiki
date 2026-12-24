@@ -1,0 +1,29 @@
+# Posts each new mod version to Discord when its changelog gets a new "## Name x.y.z" section.
+#
+# Set it up once: in Discord, Server Settings > Integrations > Webhooks > New Webhook, pick the
+# announcements channel and copy the URL. Then in GitHub, this repo's Settings > Secrets and
+# variables > Actions > New repository secret, named DISCORD_WEBHOOK, with that URL.
+# Without the secret this does nothing.
+
+name: Discord release posts
+
+on:
+  push:
+    branches: [main]
+    paths: ["shopfront/changelog.md", "townhall/changelog.md", "charter/changelog.md"]
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Post new versions
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          BEFORE: ${{ github.event.before }}
+        run: node tools/discord-release.mjs
