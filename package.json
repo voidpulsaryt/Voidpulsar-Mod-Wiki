@@ -1,0 +1,13 @@
+{
+  "name": "voidpulse-wiki",
+  "private": true,
+  "description": "Guides for Shopfront, Townhall and Charter. Static pages built from src/ and the guides' Markdown.",
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -p . --watch",
+    "site": "tsc -p . && node tools/build.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

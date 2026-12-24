@@ -37,34 +37,46 @@ Questions, bug reports and ideas go on the [Discord](https://discord.com/invite/
 
 ## How the site is put together
 
-It's plain HTML, CSS and JavaScript, served by Vercel straight from this repo. There's no framework.
+It's plain HTML and CSS, with the scripts written in TypeScript and compiled to plain JavaScript. Vercel serves it straight from this repo. There's no framework.
 
 ```
 charter/, shopfront/, townhall/   the guides, as Markdown, plus the HTML pages built from them
 assets/css/site.css               all the styling
-assets/js/data.js                 guide page lists, every command, the screenshots, links and versions
-assets/js/guide.js                turns a guide's Markdown into a page (shared by the browser and the build)
-assets/js/app.js                  page switching, search, the command finder and the gallery
-assets/js/config-editor.js        the /config page
-assets/js/calculator.js           the Charter cost calculator on /charter/costs
-assets/js/flair.js                the splash line, hero particles, reading bar, tooltips and picture zoom
+src/types.d.ts                    the shapes the scripts share: guides, commands, releases, listings
+src/data.ts                       guide page lists, every command, the screenshots, servers and modpacks, links and versions
+src/guide.ts                      turns a guide's Markdown into a page (shared by the browser and the build)
+src/app.ts                        page switching, search, the command finder, the gallery and the server list
+src/config-editor.ts              the /config page
+src/calculator.ts                 the Charter cost calculator on /charter/costs
+src/flair.ts                      the splash line, hero particles, reading bar, tooltips and picture zoom
+assets/js/                        the compiled scripts the pages load (built from src/, don't edit)
 assets/data/                      configs.json for the editor, search.json (built)
 images/                           screenshots; images/curseforge/ is used by the CurseForge pages, so don't move it
 tools/page.html                   the page every address starts from
-tools/build.mjs                   builds the HTML pages, search index and sitemap
+tools/build.mjs                   compiles src/, builds the HTML pages, search index and sitemap
 tools/config-schema.py            makes configs.json from the mods' .toml files
 tools/og-images.py                draws the link-preview images and icons
 updates.xml                       RSS feed of every release (built)
 update/<modid>.json               NeoForge update-checker files (built)
 ```
 
-After changing a guide, `tools/page.html` or `assets/js/data.js`, rebuild and commit the result:
+The first time, install TypeScript:
 
 ```
-node tools/build.mjs
+npm install
 ```
 
-Every address, like `/townhall/crates`, gets a real HTML file, so search engines and Discord previews can read it without running any JavaScript. The site's address is `SITE.url` in `assets/js/data.js`.
+After changing a guide, `tools/page.html` or anything in `src/`, rebuild and commit the result:
+
+```
+npm run site
+```
+
+That compiles the TypeScript and builds every page. Every address, like `/townhall/crates`, gets a real HTML file, so search engines and Discord previews can read it without running any JavaScript. The site's address is `SITE.url` in `src/data.ts`.
+
+## Adding a server or modpack
+
+`LISTINGS` in `src/data.ts` is the list on [/servers](https://voidpulsar-wiki.vercel.app/servers). Copy an entry, fill it in (the fields are explained in `src/types.d.ts`), then run `npm run site`. Servers with an address show whether they're online, using the free [mcsrvstat.us](https://mcsrvstat.us) service.
 
 ## Releasing a new version
 

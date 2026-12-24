@@ -1,283 +1,302 @@
 "use strict";
-
 // Small touches: the splash line, the hero's rising specks, the reading bar, tooltips,
 // pixel bursts on buttons and full-size guide pictures. None of it is needed to use the site.
-
 (() => {
-  const $ = (s, el = document) => el.querySelector(s);
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const now = new Date();
-  // From December to Twelfth Night the specks turn to snow
-  const wintry = now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6);
-  const christmas = now.getMonth() === 11 && now.getDate() >= 24 && now.getDate() <= 26;
-
-  /* Splash line */
-
-  const SPLASHES = [
-    "Now with sieges!", "Check your mail!", "Rent is due on Friday!", "Claim your daily reward!",
-    "Five stars, would trade again!", "The postman is on his way!", "Vote party soon!", "Spin the crate!",
-    "Taxes fund the town bank!", "Made for NeoForge 1.21.1!", "Pays in Lightman's Currency!", "Hire a shopkeeper!",
-    "Claim it before someone else does!", "All three work together!", "Ask on Discord!", "Every block hand-placed!",
-  ];
-  const splash = $("#splash");
-  if (wintry) SPLASHES.push("Let it snow!", "Warm up by the furnace!");
-  let lastSplash = -1;
-  function newSplash(first) {
-    let i;
-    do i = Math.floor(Math.random() * SPLASHES.length); while (i === lastSplash);
-    lastSplash = i;
-    splash.firstChild.textContent = first === true && christmas ? "Merry Christmas!" : SPLASHES[i];
-    splash.classList.remove("new");
-    void splash.offsetWidth;
-    splash.classList.add("new");
-  }
-  if (splash) {
-    newSplash(true);
-    splash.addEventListener("click", newSplash);
-    splash.addEventListener("animationend", () => splash.classList.remove("new"));
-  }
-
-  /* Specks rising through the hero */
-
-  const canvas = $("#motes");
-  if (canvas && !calm) {
-    const ctx = canvas.getContext("2d");
-    const COLOURS = wintry ? ["#ffffff", "#e8f2ff", "#cfe0ff", "#e2c2ff"] : ["#b56cff", "#e2c2ff", "#7d3cff", "#cf9bff"];
-    let motes = [], w = 0, h = 0, px = 1, running = false, last = 0;
-
-    const spawn = (anywhere) => ({
-      x: Math.random() * w,
-      y: anywhere ? Math.random() * h : wintry ? -4 : h + 4,
-      size: (Math.random() < 0.25 ? 3 : 2) * px * (wintry ? 1.5 : 1),
-      speed: (wintry ? -(14 + Math.random() * 22) : 8 + Math.random() * 18) * px,
-      drift: (Math.random() - 0.5) * (wintry ? 14 : 6) * px,
-      life: 0,
-      colour: COLOURS[Math.floor(Math.random() * COLOURS.length)],
+    const $ = (s, el = document) => el.querySelector(s);
+    /** the element an event happened on, so .closest() can be used on it */
+    const at = (e) => e.target;
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const now = new Date();
+    // From December to Twelfth Night the specks turn to snow
+    const wintry = now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6);
+    const christmas = now.getMonth() === 11 && now.getDate() >= 24 && now.getDate() <= 26;
+    /* Splash line */
+    const SPLASHES = [
+        "Now with sieges!", "Check your mail!", "Rent is due on Friday!", "Claim your daily reward!",
+        "Five stars, would trade again!", "The postman is on his way!", "Vote party soon!", "Spin the crate!",
+        "Taxes fund the town bank!", "Made for NeoForge 1.21.1!", "Pays in Lightman's Currency!", "Hire a shopkeeper!",
+        "Claim it before someone else does!", "All three work together!", "Ask on Discord!", "Every block hand-placed!",
+    ];
+    const splash = $("#splash");
+    if (wintry)
+        SPLASHES.push("Let it snow!", "Warm up by the furnace!");
+    let lastSplash = -1;
+    function newSplash(first) {
+        let i;
+        do
+            i = Math.floor(Math.random() * SPLASHES.length);
+        while (i === lastSplash);
+        lastSplash = i;
+        splash.firstChild.textContent = first === true && christmas ? "Merry Christmas!" : SPLASHES[i];
+        splash.classList.remove("new");
+        void splash.offsetWidth;
+        splash.classList.add("new");
+    }
+    if (splash) {
+        newSplash(true);
+        splash.addEventListener("click", newSplash);
+        splash.addEventListener("animationend", () => splash.classList.remove("new"));
+    }
+    /* Specks rising through the hero */
+    const canvas = $("#motes");
+    if (canvas && !calm) {
+        const cv = canvas;
+        const ctx = cv.getContext("2d");
+        const COLOURS = wintry ? ["#ffffff", "#e8f2ff", "#cfe0ff", "#e2c2ff"] : ["#b56cff", "#e2c2ff", "#7d3cff", "#cf9bff"];
+        let motes = [], w = 0, h = 0, px = 1, running = false, last = 0;
+        const spawn = (anywhere) => ({
+            x: Math.random() * w,
+            y: anywhere ? Math.random() * h : wintry ? -4 : h + 4,
+            size: (Math.random() < 0.25 ? 3 : 2) * px * (wintry ? 1.5 : 1),
+            speed: (wintry ? -(14 + Math.random() * 22) : 8 + Math.random() * 18) * px,
+            drift: (Math.random() - 0.5) * (wintry ? 14 : 6) * px,
+            life: 0,
+            colour: COLOURS[Math.floor(Math.random() * COLOURS.length)],
+        });
+        function resize() {
+            px = Math.min(devicePixelRatio || 1, 2);
+            w = cv.width = Math.round(cv.clientWidth * px);
+            h = cv.height = Math.round(cv.clientHeight * px);
+            const count = Math.round(Math.min(wintry ? 70 : 46, cv.clientWidth / (wintry ? 20 : 30)));
+            motes = Array.from({ length: count }, () => spawn(true));
+        }
+        function frame(t) {
+            if (!running)
+                return;
+            // the first frame's timestamp can be a touch earlier than "last", so never step backwards
+            const dt = Math.max(0, Math.min(0.05, (t - last) / 1000 || 0));
+            last = t;
+            ctx.clearRect(0, 0, w, h);
+            for (const m of motes) {
+                m.life += dt;
+                m.y -= m.speed * dt;
+                m.x += m.drift * dt;
+                // portal specks fade out near the top; snow sways and melts near the bottom
+                const fade = wintry
+                    ? Math.min(1, m.life * 1.5) * Math.min(1, (h - m.y) / (h * 0.15))
+                    : Math.min(1, m.life * 1.5) * Math.min(1, m.y / (h * 0.35));
+                if (wintry)
+                    m.x += Math.sin(m.life * 1.7 + m.size) * 0.4 * px;
+                if (fade <= 0 || m.y < -4 || m.y > h + 4)
+                    Object.assign(m, spawn(false));
+                ctx.globalAlpha = Math.max(0, fade) * (wintry ? 0.85 : 0.55 + 0.45 * Math.sin(m.life * 6 + m.x));
+                ctx.fillStyle = m.colour;
+                // snap to whole pixels so the specks stay square
+                ctx.fillRect(Math.round(m.x / px) * px, Math.round(m.y / px) * px, m.size, m.size);
+            }
+            requestAnimationFrame(frame);
+        }
+        function setRunning(on) {
+            if (on === running)
+                return;
+            running = on;
+            if (on) {
+                last = performance.now();
+                requestAnimationFrame(frame);
+            }
+        }
+        resize();
+        addEventListener("resize", resize);
+        let seen = true;
+        new IntersectionObserver(([e]) => { seen = e.isIntersecting; setRunning(seen && !document.hidden); }).observe(canvas);
+        document.addEventListener("visibilitychange", () => setRunning(seen && !document.hidden));
+        setRunning(true);
+    }
+    /* The hero takes turns showing each mod */
+    const cards = [...document.querySelectorAll(".hcard")];
+    const pics = [...document.querySelectorAll(".hero-img")];
+    if (cards.length && pics.length === 2) {
+        const TURN = 7000;
+        let shown = 0, front = 0, held = false;
+        let timer;
+        // load the other pictures once the page itself has finished, so the first view isn't slowed down
+        const preload = () => setTimeout(() => cards.forEach((c) => (new Image().src = c.dataset.bg)), 1200);
+        if (document.readyState === "complete")
+            preload();
+        else
+            addEventListener("load", preload);
+        function show(i) {
+            if (i === shown && pics[front].getAttribute("src") === cards[i].dataset.bg)
+                return;
+            shown = i;
+            const back = 1 - front;
+            pics[back].src = cards[i].dataset.bg;
+            pics[back].classList.add("on");
+            pics[front].classList.remove("on");
+            front = back;
+            cards.forEach((c, n) => c.classList.toggle("on", n === i));
+        }
+        function restart(c) {
+            // replay the card's fill strip from empty
+            c.classList.remove("on");
+            void c.offsetWidth;
+            c.classList.add("on");
+        }
+        function tick() {
+            if (held || document.hidden)
+                return;
+            show((shown + 1) % cards.length);
+        }
+        document.documentElement.style.setProperty("--turn", TURN / 1000 + "s");
+        if (!calm)
+            timer = setInterval(tick, TURN);
+        for (const [i, c] of cards.entries()) {
+            const hold = () => { held = true; show(i); };
+            const release = () => {
+                held = false;
+                if (timer) {
+                    clearInterval(timer);
+                    timer = setInterval(tick, TURN);
+                    restart(cards[shown]);
+                }
+            };
+            c.addEventListener("pointerenter", hold);
+            c.addEventListener("focus", hold);
+            c.addEventListener("pointerleave", release);
+            c.addEventListener("blur", release);
+        }
+    }
+    /* The works-with strip loops, so it needs a second copy to scroll into */
+    const works = $(".works ul");
+    if (works) {
+        for (const li of [...works.children]) {
+            const copy = li.cloneNode(true);
+            copy.setAttribute("aria-hidden", "true");
+            works.append(copy);
+        }
+    }
+    /* The partner code copies when clicked */
+    // one listener for the whole page, so buttons drawn later (server addresses) copy too
+    document.addEventListener("click", async (e) => {
+        const b = at(e).closest("[data-copy]");
+        if (!b || b.closest("#view-config"))
+            return; // the config editor has its own, with its own message
+        const text = b.dataset.copy;
+        try {
+            await navigator.clipboard.writeText(text);
+            window.vpToast?.(text, "Copied to clipboard");
+        }
+        catch {
+            window.vpToast?.(text, "Select it to copy");
+        }
     });
-
-    function resize() {
-      px = Math.min(devicePixelRatio || 1, 2);
-      w = canvas.width = Math.round(canvas.clientWidth * px);
-      h = canvas.height = Math.round(canvas.clientHeight * px);
-      const count = Math.round(Math.min(wintry ? 70 : 46, canvas.clientWidth / (wintry ? 20 : 30)));
-      motes = Array.from({ length: count }, () => spawn(true));
+    /* Reading bar on guide pages */
+    const xp = $("#xp");
+    function readProgress() {
+        if (!xp)
+            return;
+        const docs = $("#view-docs");
+        const paper = docs && !docs.hidden ? $(".paper", docs) : null;
+        xp.hidden = !paper;
+        if (!paper)
+            return;
+        const top = paper.getBoundingClientRect().top + scrollY;
+        const span = paper.offsetHeight - innerHeight + 120;
+        const p = span > 0 ? (scrollY - top + 120) / span : 1;
+        xp.style.setProperty("--p", Math.max(0, Math.min(1, p)).toFixed(3));
     }
-
-    function frame(t) {
-      if (!running) return;
-      // the first frame's timestamp can be a touch earlier than "last", so never step backwards
-      const dt = Math.max(0, Math.min(0.05, (t - last) / 1000 || 0));
-      last = t;
-      ctx.clearRect(0, 0, w, h);
-      for (const m of motes) {
-        m.life += dt;
-        m.y -= m.speed * dt;
-        m.x += m.drift * dt;
-        // portal specks fade out near the top; snow sways and melts near the bottom
-        const fade = wintry
-          ? Math.min(1, m.life * 1.5) * Math.min(1, (h - m.y) / (h * 0.15))
-          : Math.min(1, m.life * 1.5) * Math.min(1, m.y / (h * 0.35));
-        if (wintry) m.x += Math.sin(m.life * 1.7 + m.size) * 0.4 * px;
-        if (fade <= 0 || m.y < -4 || m.y > h + 4) Object.assign(m, spawn(false));
-        ctx.globalAlpha = Math.max(0, fade) * (wintry ? 0.85 : 0.55 + 0.45 * Math.sin(m.life * 6 + m.x));
-        ctx.fillStyle = m.colour;
-        // snap to whole pixels so the specks stay square
-        ctx.fillRect(Math.round(m.x / px) * px, Math.round(m.y / px) * px, m.size, m.size);
-      }
-      requestAnimationFrame(frame);
+    if (xp) {
+        addEventListener("scroll", readProgress, { passive: true });
+        addEventListener("resize", readProgress);
+        // pages change without a reload, so check again when the main area changes
+        new MutationObserver(readProgress).observe($("#main"), { subtree: true, attributes: true, attributeFilter: ["hidden"], childList: true });
+        readProgress();
     }
-
-    function setRunning(on) {
-      if (on === running) return;
-      running = on;
-      if (on) { last = performance.now(); requestAnimationFrame(frame); }
+    /* Back to the top, once you're well down a long page */
+    const up = $("#to-top");
+    if (up) {
+        const check = () => { up.hidden = scrollY < 1400; };
+        addEventListener("scroll", check, { passive: true });
+        up.addEventListener("click", () => { scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); $("#main")?.focus({ preventScroll: true }); });
+        check();
     }
-
-    resize();
-    addEventListener("resize", resize);
-    let seen = true;
-    new IntersectionObserver(([e]) => { seen = e.isIntersecting; setRunning(seen && !document.hidden); }).observe(canvas);
-    document.addEventListener("visibilitychange", () => setRunning(seen && !document.hidden));
-    setRunning(true);
-  }
-
-  /* The hero takes turns showing each mod */
-
-  const cards = [...document.querySelectorAll(".hcard")];
-  const pics = [...document.querySelectorAll(".hero-img")];
-  if (cards.length && pics.length === 2) {
-    const TURN = 7000;
-    let at = 0, front = 0, timer = null, held = false;
-    // load the other pictures once the page itself has finished, so the first view isn't slowed down
-    const preload = () => setTimeout(() => cards.forEach((c) => (new Image().src = c.dataset.bg)), 1200);
-    if (document.readyState === "complete") preload(); else addEventListener("load", preload);
-    function show(i) {
-      if (i === at && pics[front].getAttribute("src") === cards[i].dataset.bg) return;
-      at = i;
-      const back = 1 - front;
-      pics[back].src = cards[i].dataset.bg;
-      pics[back].classList.add("on");
-      pics[front].classList.remove("on");
-      front = back;
-      cards.forEach((c, n) => c.classList.toggle("on", n === i));
+    /* Tooltips: data-tip="Title|line" */
+    const tip = $("#tip");
+    if (tip && finePointer) {
+        let on = null;
+        const place = (e) => {
+            const r = tip.getBoundingClientRect();
+            let x = e.clientX + 14, y = e.clientY - r.height - 10;
+            if (x + r.width > innerWidth - 8)
+                x = e.clientX - r.width - 14;
+            if (y < 8)
+                y = e.clientY + 18;
+            tip.style.left = x + "px";
+            tip.style.top = y + "px";
+        };
+        document.addEventListener("pointerover", (e) => {
+            const el = at(e).closest("[data-tip]");
+            if (el === on)
+                return;
+            on = el;
+            if (!el) {
+                tip.hidden = true;
+                return;
+            }
+            const [title, line] = el.dataset.tip.split("|");
+            tip.innerHTML = "";
+            const b = document.createElement("b");
+            b.textContent = title;
+            tip.append(b);
+            if (line)
+                tip.append(line);
+            const m = el.closest("[style*='--m']");
+            if (m) {
+                tip.dataset.m = "";
+                tip.style.setProperty("--m", getComputedStyle(m).getPropertyValue("--m"));
+            }
+            else
+                delete tip.dataset.m;
+            tip.hidden = false;
+            place(e);
+        });
+        document.addEventListener("pointermove", (e) => on && place(e));
+        document.addEventListener("scroll", () => { on = null; tip.hidden = true; }, { passive: true });
     }
-    function restart(c) {
-      // replay the card's fill strip from empty
-      c.classList.remove("on"); void c.offsetWidth; c.classList.add("on");
+    // The home page's pictures say where they lead.
+    for (const a of document.querySelectorAll(".mod-pic")) {
+        const mod = a.closest(".mod");
+        const name = mod.querySelector("h2").textContent.trim();
+        const ver = mod.querySelector("[data-ver]");
+        a.dataset.tip = `${name}|Open the guide${ver ? ". Version " + ver.textContent : ""}`;
     }
-    function tick() {
-      if (held || document.hidden) return;
-      show((at + 1) % cards.length);
+    /* Pixel bursts on buttons */
+    if (!calm) {
+        document.addEventListener("pointerdown", (e) => {
+            const b = at(e).closest(".btn, .seg button, .mc-toggle");
+            if (!b || b.disabled)
+                return;
+            const colour = getComputedStyle(b).getPropertyValue("--m").trim() || (b.matches(".discord") ? "#aab1ff" : "#e2c2ff");
+            for (let i = 0; i < 8; i++) {
+                const s = document.createElement("i");
+                const a = (i / 8) * Math.PI * 2 + Math.random() * 0.4;
+                const d = 18 + Math.random() * 16;
+                s.className = "burst";
+                s.style.left = e.clientX - 3 + "px";
+                s.style.top = e.clientY - 3 + "px";
+                s.style.setProperty("--x", Math.round(Math.cos(a) * d / 3) * 3 + "px");
+                s.style.setProperty("--y", Math.round(Math.sin(a) * d / 3) * 3 + "px");
+                s.style.setProperty("--c", colour);
+                s.addEventListener("animationend", () => s.remove());
+                document.body.append(s);
+            }
+        });
     }
-    document.documentElement.style.setProperty("--turn", TURN / 1000 + "s");
-    if (!calm) timer = setInterval(tick, TURN);
-    for (const [i, c] of cards.entries()) {
-      const hold = () => { held = true; show(i); };
-      const release = () => {
-        held = false;
-        if (timer) { clearInterval(timer); timer = setInterval(tick, TURN); restart(cards[at]); }
-      };
-      c.addEventListener("pointerenter", hold);
-      c.addEventListener("focus", hold);
-      c.addEventListener("pointerleave", release);
-      c.addEventListener("blur", release);
+    /* Guide pictures open full size */
+    const zoom = $("#zoom");
+    if (zoom) {
+        document.addEventListener("click", (e) => {
+            const img = at(e).closest(".paper img");
+            if (!img || img.closest("a"))
+                return;
+            const big = $("#zoom-img"), cap = $("#zoom-cap");
+            big.src = img.currentSrc || img.src;
+            big.alt = img.alt;
+            cap.textContent = img.alt;
+            cap.hidden = !img.alt;
+            zoom.showModal();
+        });
+        zoom.addEventListener("click", () => zoom.close());
     }
-  }
-
-  /* The works-with strip loops, so it needs a second copy to scroll into */
-
-  const works = $(".works ul");
-  if (works) {
-    for (const li of [...works.children]) {
-      const copy = li.cloneNode(true);
-      copy.setAttribute("aria-hidden", "true");
-      works.append(copy);
-    }
-  }
-
-  /* The partner code copies when clicked */
-
-  for (const b of document.querySelectorAll("[data-copy]")) {
-    b.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(b.dataset.copy);
-        window.vpToast?.(b.dataset.copy, "Copied to clipboard");
-      } catch {
-        window.vpToast?.(b.dataset.copy, "Select it to copy");
-      }
-    });
-  }
-
-  /* Reading bar on guide pages */
-
-  const xp = $("#xp");
-  function readProgress() {
-    const docs = $("#view-docs");
-    const paper = docs && !docs.hidden && $(".paper", docs);
-    xp.hidden = !paper;
-    if (!paper) return;
-    const top = paper.getBoundingClientRect().top + scrollY;
-    const span = paper.offsetHeight - innerHeight + 120;
-    const p = span > 0 ? (scrollY - top + 120) / span : 1;
-    xp.style.setProperty("--p", Math.max(0, Math.min(1, p)).toFixed(3));
-  }
-  if (xp) {
-    addEventListener("scroll", readProgress, { passive: true });
-    addEventListener("resize", readProgress);
-    // pages change without a reload, so check again when the main area changes
-    new MutationObserver(readProgress).observe($("#main"), { subtree: true, attributes: true, attributeFilter: ["hidden"], childList: true });
-    readProgress();
-  }
-
-  /* Back to the top, once you're well down a long page */
-
-  const up = $("#to-top");
-  if (up) {
-    const check = () => { up.hidden = scrollY < 1400; };
-    addEventListener("scroll", check, { passive: true });
-    up.addEventListener("click", () => { scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); $("#main").focus({ preventScroll: true }); });
-    check();
-  }
-
-  /* Tooltips: data-tip="Title|line" */
-
-  const tip = $("#tip");
-  if (tip && finePointer) {
-    let on = null;
-    const place = (e) => {
-      const r = tip.getBoundingClientRect();
-      let x = e.clientX + 14, y = e.clientY - r.height - 10;
-      if (x + r.width > innerWidth - 8) x = e.clientX - r.width - 14;
-      if (y < 8) y = e.clientY + 18;
-      tip.style.left = x + "px";
-      tip.style.top = y + "px";
-    };
-    document.addEventListener("pointerover", (e) => {
-      const el = e.target.closest("[data-tip]");
-      if (el === on) return;
-      on = el;
-      if (!el) { tip.hidden = true; return; }
-      const [title, line] = el.dataset.tip.split("|");
-      tip.innerHTML = "";
-      const b = document.createElement("b");
-      b.textContent = title;
-      tip.append(b);
-      if (line) tip.append(line);
-      const m = el.closest("[style*='--m']");
-      if (m) { tip.dataset.m = ""; tip.style.setProperty("--m", getComputedStyle(m).getPropertyValue("--m")); }
-      else delete tip.dataset.m;
-      tip.hidden = false;
-      place(e);
-    });
-    document.addEventListener("pointermove", (e) => on && place(e));
-    document.addEventListener("scroll", () => { on = null; tip.hidden = true; }, { passive: true });
-  }
-
-  // The home page's pictures say where they lead.
-  for (const a of document.querySelectorAll(".mod-pic")) {
-    const mod = a.closest(".mod");
-    const name = mod.querySelector("h2").textContent.trim();
-    const ver = mod.querySelector("[data-ver]");
-    a.dataset.tip = `${name}|Open the guide${ver ? ". Version " + ver.textContent : ""}`;
-  }
-
-  /* Pixel bursts on buttons */
-
-  if (!calm) {
-    document.addEventListener("pointerdown", (e) => {
-      const b = e.target.closest(".btn, .seg button, .mc-toggle");
-      if (!b || b.disabled) return;
-      const colour = getComputedStyle(b).getPropertyValue("--m").trim() || (b.matches(".discord") ? "#aab1ff" : "#e2c2ff");
-      for (let i = 0; i < 8; i++) {
-        const s = document.createElement("i");
-        const a = (i / 8) * Math.PI * 2 + Math.random() * 0.4;
-        const d = 18 + Math.random() * 16;
-        s.className = "burst";
-        s.style.left = e.clientX - 3 + "px";
-        s.style.top = e.clientY - 3 + "px";
-        s.style.setProperty("--x", Math.round(Math.cos(a) * d / 3) * 3 + "px");
-        s.style.setProperty("--y", Math.round(Math.sin(a) * d / 3) * 3 + "px");
-        s.style.setProperty("--c", colour);
-        s.addEventListener("animationend", () => s.remove());
-        document.body.append(s);
-      }
-    });
-  }
-
-  /* Guide pictures open full size */
-
-  const zoom = $("#zoom");
-  if (zoom) {
-    document.addEventListener("click", (e) => {
-      const img = e.target.closest(".paper img");
-      if (!img || img.closest("a")) return;
-      $("#zoom-img").src = img.currentSrc || img.src;
-      $("#zoom-img").alt = img.alt;
-      $("#zoom-cap").textContent = img.alt;
-      $("#zoom-cap").hidden = !img.alt;
-      zoom.showModal();
-    });
-    zoom.addEventListener("click", () => zoom.close());
-  }
 })();

@@ -3,7 +3,8 @@
 // Writes a real HTML file for every address on the site (index.html, charter/towns.html, ...) from
 // tools/page.html and the guides' Markdown. The site works without this, but search engines and
 // Discord link previews only see what's in the HTML. Also writes the search index and sitemap.
-// Run it after changing a guide, page.html or anything in assets/js/data.js.
+// Run it after changing a guide, page.html or anything in src/ (npm run site does both steps).
+// The scripts are written in TypeScript in src/ and compiled into assets/js/ first.
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { execSync } from "node:child_process";
@@ -14,6 +15,10 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (f) => readFileSync(join(ROOT, f), "utf8");
+
+// Compile src/*.ts into assets/js/ so the pages are built from the current code.
+if (existsSync(join(ROOT, "node_modules/typescript"))) execSync("npx tsc -p .", { cwd: ROOT, stdio: "inherit" });
+else console.warn("TypeScript isn't installed (run npm install), so assets/js/ is used as it is.");
 
 require(join(ROOT, "assets/js/data.js"));
 require(join(ROOT, "assets/js/guide.js"));
@@ -158,9 +163,9 @@ for (const [mod, list] of Object.entries(releasesByMod)) {
     SITE.versions[mod] = list[0].version;
   }
 }
-const dataFile = read("assets/js/data.js");
+// The newest version of each mod goes into the source and its compiled copy, so neither falls behind.
 const versionsLine = `versions: ${JSON.stringify(SITE.versions).replace(/,/g, ", ").replace(/:/g, ": ")},`;
-writeFileSync(join(ROOT, "assets/js/data.js"), dataFile.replace(/versions: \{[^}]*\},/, versionsLine));
+for (const f of ["src/data.ts", "assets/js/data.js"]) writeFileSync(join(ROOT, f), read(f).replace(/versions: \{[^}]*\},/, versionsLine));
 
 pages.push({
   path: "/updates", file: "updates.html", view: "updates", image: home, title: "Updates: voidpulse",
@@ -186,6 +191,10 @@ pages.push(
   {
     path: "/screens", file: "screens.html", view: "screens", image: home, title: "Screenshots: voidpulse",
     description: `${SHOTS.length} in-game screenshots of Shopfront, Townhall and Charter: crates, the Shop Terminal, the Market, towns, the land map and the post office.`,
+  },
+  {
+    path: "/servers", file: "servers.html", view: "servers", image: home, title: "Servers and modpacks: voidpulse",
+    description: "Minecraft servers and modpacks that run Shopfront, Townhall or Charter, with live server status. Running one? Ask on Discord to be added.",
   },
 );
 
@@ -287,6 +296,9 @@ function render(p) {
   h = h.replace('<ul class="news" id="news"></ul>', `<ul class="news" id="news">${Object.values(releasesByMod).map((l) => VP.newsHTML(l[0])).join("")}</ul>`);
   if (p.view === "updates") {
     h = h.replace('<div class="releases" id="releases"></div>', `<div class="releases" id="releases">${releases.map(VP.releaseHTML).join("")}</div>`);
+  }
+  if (p.view === "servers") {
+    h = h.replace('<div class="listings" id="listings"></div>', `<div class="listings" id="listings">${VP.LISTINGS.map(VP.listingHTML).join("")}</div>`);
   }
   if (p.view === "screens") {
     h = h.replace('<div class="shots" id="shots"></div>', `<div class="shots" id="shots">${SHOTS.map(VP.shotHTML).join("")}</div>`);

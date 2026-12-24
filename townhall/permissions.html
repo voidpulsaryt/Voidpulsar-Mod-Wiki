@@ -51,6 +51,7 @@
       <a href="/charter">Charter</a>
       <a href="/commands">Commands</a>
       <a href="/config">Config<span class="lg"> editor</span></a>
+      <a href="/servers">Servers</a>
       <a href="/screens">Screenshots</a>
       <a href="/updates">Updates</a>
     </nav>
@@ -205,6 +206,8 @@
           <dd>Every setting of all three mods, with switches and sliders. Open it from <code>/townhall editor</code>, <code>/shopfront editor</code> or <code>/charter editor</code> and changes apply without a restart.</dd>
           <dt><a href="/commands">Command finder</a></dt>
           <dd>All <span data-count="cmds">158</span> commands. Search, then click one to copy it.</dd>
+          <dt><a href="/servers">Servers and modpacks</a></dt>
+          <dd>Places to play with the mods, with live server status.</dd>
           <dt><a href="/screens">Screenshots</a></dt>
           <dd><span data-count="shots">61</span> pictures taken in the game.</dd>
         </dl>
@@ -292,6 +295,28 @@
       </div>
     </div>
     <div class="releases" id="releases"></div>
+  </section>
+
+  <section id="view-servers" class="view" hidden>
+    <div class="page-head">
+      <h1>Servers and modpacks</h1>
+      <p>Places to play with Shopfront, Townhall or Charter. Servers with an address show whether they're online right now.</p>
+    </div>
+    <div class="rel-filter">
+      <div class="seg" role="radiogroup" aria-label="Show">
+        <button role="radio" aria-checked="true" data-list="all">All</button>
+        <button role="radio" aria-checked="false" data-list="server">Servers</button>
+        <button role="radio" aria-checked="false" data-list="modpack">Modpacks</button>
+      </div>
+    </div>
+    <div class="listings" id="listings"></div>
+    <aside class="add-yours">
+      <div>
+        <h2>Running one?</h2>
+        <p>If your server or modpack uses any of the three mods, post it in the Discord with its name, address or CurseForge link, and which mods it runs. I'll add it here.</p>
+      </div>
+      <a class="btn big discord" href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-discord"/></svg>Post it on Discord</a>
+    </aside>
   </section>
 
   <section id="view-screens" class="view" hidden>
