@@ -22,6 +22,8 @@
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://api.mcsrvstat.us" crossorigin>
+<link rel="preconnect" href="https://media.forgecdn.net">
 <link rel="alternate" type="application/rss+xml" title="voidpulse mod updates" href="/updates.xml">
 <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/jersey-10-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -240,7 +242,7 @@
       <section aria-labelledby="together-h">
         <h2 id="together-h">Using them together</h2>
         <p>With Lightman's Currency installed, all three use the same bank accounts. A Townhall vote can pay a Shopfront plot's rent, and Shopfront's shops stay open to visitors inside Charter towns.</p>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="What each mod needs">
           <table class="install">
             <thead><tr><th scope="col"><span class="sr">Requirement</span></th><th scope="col"><span class="mini-slot"><img src="/assets/tex/shopfront/logo.png" alt="" width="16" height="16"></span>Shopfront</th><th scope="col"><span class="mini-slot"><img src="/assets/tex/townhall/logo.png" alt="" width="16" height="16"></span>Townhall</th><th scope="col"><span class="mini-slot"><img src="/images/charter/logo.png" alt="" width="16" height="16"></span>Charter</th></tr></thead>
             <tbody>
@@ -429,7 +431,7 @@
 <p>In single player you can also change them in game: open <strong>Mods</strong>, pick Shopfront and press <strong>Config</strong>. On a server, use the files or the <a href="/config">config editor</a>.</p>
 <h2 id="lcshopfront-servertoml">lcshopfront-server.toml <a class="hlink" href="#lcshopfront-servertoml" aria-label="Link to this section">#</a></h2>
 <p>The Market and running shops. Per world (in <code>serverconfig</code>) unless you copy it to <code>defaultconfigs</code>.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
 <thead>
 <tr>
 <th>Section</th>
@@ -476,7 +478,7 @@
 <p>Prices are typed the way Lightman&#39;s Currency shows them (<code>5g</code>, <code>2g 5i</code>) or in LC&#39;s config format (<code>10-lightmanscurrency:coin_gold</code>).</p>
 <h2 id="lcshopfront-commercetoml">lcshopfront-commerce.toml <a class="hlink" href="#lcshopfront-commercetoml" aria-label="Link to this section">#</a></h2>
 <p>Item values, the Shop Terminal and villager supply requests.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
 <thead>
 <tr>
 <th>Section</th>
@@ -596,7 +598,7 @@
 </tbody></table></div>
 <h2 id="lcshopfront-commontoml">lcshopfront-common.toml <a class="hlink" href="#lcshopfront-commontoml" aria-label="Link to this section">#</a></h2>
 <p>Village markets. This is a common config because the buildings are added while the world loads.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
 <thead>
 <tr>
 <th>Setting</th>
@@ -641,7 +643,7 @@
 </tr>
 </tbody></table></div>
 <p>The <code>cobblemon</code> section is only used when <a href="/shopfront/mod-support#cobblemon">Cobblemon</a> is installed:</p>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
 <thead>
 <tr>
 <th>Setting</th>

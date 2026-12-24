@@ -55,7 +55,8 @@
       const to = siteLink(href, mod);
       return to ? `<a href="${to}"` : m;
     });
-    html = html.replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, "</table></div>");
+    // tables can scroll sideways on phones, so they can take keyboard focus too
+    html = html.replace(/<table>/g, '<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>').replace(/<\/table>/g, "</table></div>");
     // a download link on a line of its own becomes a button
     html = html.replace(/<p><strong>(<a href="https:\/\/www\.curseforge\.com[^"]*" target="_blank" rel="noopener")>([^<]*)<\/a><\/strong><\/p>/g,
       '<p class="dl">$1 class="btn big">$2</a></p>');

@@ -570,8 +570,27 @@
   $("#respawn").addEventListener("click", () => (moves > 0 ? history.back() : go("/")));
   document.addEventListener("animationend", (e) => at(e).classList?.contains("view") && at(e).classList.remove("enter"));
 
+  // Filter buttons show how many each one has: commands, screenshots and servers.
+  function countFilters() {
+    const counts: [string, (v: string) => number][] = [
+      ["data-mod", (v) => (v === "all" ? CMDS.length : CMDS.filter(([m]) => m === v).length)],
+      ["data-shots", (v) => (v === "all" ? SHOTS.length : SHOTS.filter(([m]) => m === v).length)],
+      ["data-list", (v) => (v === "all" ? VP.LISTINGS.length : VP.LISTINGS.filter((l) => l.kind === v).length)],
+    ];
+    for (const [attr, count] of counts) {
+      for (const b of $$(`.seg button[${attr}]`)) {
+        if (b.querySelector(".n")) continue;
+        const n = document.createElement("span");
+        n.className = "n";
+        n.textContent = String(count(b.getAttribute(attr) ?? "all"));
+        b.append(n);
+      }
+    }
+  }
+
   setUpSearch();
   setUpPhone();
+  countFilters();
   homeServers();
   route();
 })();

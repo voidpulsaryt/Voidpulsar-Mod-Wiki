@@ -173,12 +173,21 @@ pages.push({
 });
 
 
+// The home page's own questions (the <details> in page.html), for search results that show answers.
+function homeFaqLD() {
+  const qs = [...read("tools/page.html").matchAll(/<details>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/g)];
+  return {
+    "@type": "FAQPage",
+    mainEntity: qs.map(([, q, a]) => ({ "@type": "Question", name: stripTags(q).trim(), acceptedAnswer: { "@type": "Answer", text: stripTags(a).replace(/\s+/g, " ").trim() } })),
+  };
+}
+
 pages.push(
   {
     path: "/", file: "index.html", view: "home", image: home,
     title: "voidpulse: guides for Shopfront, Townhall and Charter",
     description: "Guides for Shopfront, Townhall and Charter, NeoForge 1.21.1 mods for Minecraft servers: shops and a Market for Lightman's Currency, voting, crates and server commands, and towns, nations and mail.",
-    ld: [{ "@type": "WebSite", "@id": SITE.url + "/#site", name: SITE.name, url: SITE.url + "/" }, ...Object.keys(GUIDES).map(modLD)],
+    ld: [{ "@type": "WebSite", "@id": SITE.url + "/#site", name: SITE.name, url: SITE.url + "/" }, ...Object.keys(GUIDES).map(modLD), homeFaqLD()],
   },
   {
     path: "/commands", file: "commands.html", view: "commands", image: home, title: "Find a command: voidpulse",

@@ -270,7 +270,7 @@
     }
 
     const nation = r.nation ? `
-<h3>The nation</h3>
+<h2>The nation</h2>
 <p class="calc-sub">${esc(r.nation.level?.name || "Land")}. Every member town gets ${r.nation.level?.bonus || 0} bonus chunks.</p>
 <table class="calc-t">
   ${line("Tax from member towns", r.nation.income)}
@@ -280,7 +280,7 @@
 <p class="calc-sub">Founding the nation costs ${both(r.nation.founding)}, from the capital's bank.</p>` : "";
 
     return `${warn}
-<h3>Each day</h3>
+<h2>Each day</h2>
 <p class="calc-sub">A ${esc(r.level.name)} led by its ${esc(r.level.title)}. One day is ${r.dayHours} real hour${r.dayHours === 1 ? "" : "s"}.</p>
 <table class="calc-t">
   ${line(`Tax from ${r.payers} resident${r.payers === 1 ? "" : "s"} (${coins(r.taxEach)} each)`, r.residentTax)}
@@ -290,9 +290,9 @@
   ${line("Left over", r.net, "total")}
 </table>
 ${runway}
-<h3>Land</h3>
+<h2>Land</h2>
 <p>This town may claim <b>${r.allowance}</b> chunks and has ${r.chunks}.${r.inNation ? ` That includes ${r.natLevel?.bonus || 0} from the nation's level.` : ""}</p>
-<h3>Getting started</h3>
+<h2>Getting started</h2>
 <p>Founding it and claiming this much land costs ${both(r.setup)} in all.</p>
 ${nation}`;
   }
