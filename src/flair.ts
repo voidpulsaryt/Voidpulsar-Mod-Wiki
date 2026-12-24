@@ -46,7 +46,15 @@
   if (canvas && !calm) {
     const cv = canvas;
     const ctx = cv.getContext("2d")!;
-    const COLOURS = wintry ? ["#ffffff", "#e8f2ff", "#cfe0ff", "#e2c2ff"] : ["#b56cff", "#e2c2ff", "#7d3cff", "#cf9bff"];
+    // portal specks take the site's accent colour (see the footer's colour picker); snow stays white
+    const accent = () => {
+      const css = getComputedStyle(document.documentElement);
+      const pulse = css.getPropertyValue("--pulse").trim(), halo = css.getPropertyValue("--halo").trim();
+      return [pulse, halo, css.getPropertyValue("--tip-a").trim(), halo];
+    };
+    let COLOURS = wintry ? ["#ffffff", "#e8f2ff", "#cfe0ff", "#e2c2ff"] : accent();
+    if (!wintry) new MutationObserver(() => { COLOURS = accent(); motes.forEach((m, i) => (m.colour = COLOURS[i % COLOURS.length])); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ["data-accent"] });
     interface Mote { x: number; y: number; size: number; speed: number; drift: number; life: number; colour: string }
     let motes: Mote[] = [], w = 0, h = 0, px = 1, running = false, last = 0;
 
@@ -165,6 +173,7 @@
         t.classList.toggle("on", n === i);
         t.setAttribute("aria-selected", String(n === i));
       });
+      showTabs.forEach((t, n) => (t.tabIndex = n === i ? 0 : -1));
       showImg.src = showTabs[i].dataset.pic!;
       showImg.alt = showTabs[i].dataset.alt!;
       showImg.classList.remove("swap"); void showImg.offsetWidth; showImg.classList.add("swap");
@@ -172,6 +181,15 @@
     const play = () => { clearInterval(timer); if (!calm) timer = setInterval(() => !document.hidden && pick((current + 1) % showTabs.length), TURN); };
     // a picked screen stays until the visitor moves on
     showTabs.forEach((t, i) => t.addEventListener("click", () => { pick(i); grid.classList.add("held"); clearInterval(timer); }));
+    // arrow keys move between the screens, as in any set of tabs
+    showTabs[0].parentElement!.addEventListener("keydown", (e) => {
+      const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const i = (current + step + showTabs.length) % showTabs.length;
+      pick(i); grid.classList.add("held"); clearInterval(timer); showTabs[i].focus();
+    });
+    showTabs.forEach((t, i) => (t.tabIndex = i === 0 ? 0 : -1));
     grid.addEventListener("pointerenter", () => { grid.classList.add("held"); clearInterval(timer); });
     grid.addEventListener("pointerleave", () => { grid.classList.remove("held"); pick(current); play(); });
     // only start once the section has been scrolled to, so it begins at the first screen

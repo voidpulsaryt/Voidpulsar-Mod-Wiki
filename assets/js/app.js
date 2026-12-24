@@ -86,6 +86,29 @@
             return (pageCache[key] = html);
         }
     }
+    // Guide pages someone has opened get a tick in the sidebar. Kept in this browser only.
+    function markRead(mod, page) {
+        let read = [];
+        try {
+            read = JSON.parse(localStorage.getItem("vp-read") || "[]");
+        }
+        catch { /* storage off: no ticks */ }
+        const key = `${mod}/${page}`;
+        if (!read.includes(key)) {
+            read.push(key);
+            try {
+                localStorage.setItem("vp-read", JSON.stringify(read));
+            }
+            catch { /* fine */ }
+        }
+        for (const a of $$(".side-list > ul > li > a")) {
+            const parts = new URL(a.href).pathname.split("/").filter(Boolean);
+            if (read.includes(`${parts[0]}/${parts[1] || "index"}`)) {
+                a.classList.add("read");
+                a.title = "You've read this page";
+            }
+        }
+    }
     async function showGuide(mod, page, anchor) {
         const key = `${mod}/${page}`;
         const paper = $("#paper");
@@ -106,6 +129,7 @@
             paper.dataset.route = key;
         }
         $("#side").innerHTML = VP.sideHTML(mod, page, VP.sectionsOf(paper.innerHTML));
+        markRead(mod, page);
         addCopyButtons(paper);
         const calc = $("#charter-calc", paper);
         if (calc)
@@ -427,19 +451,19 @@
             let score = 0;
             for (const w of words)
                 score += (head.includes(w) ? 8 : 0) + (title.includes(w) ? 3 : 0) + Math.min(5, body.split(w).length - 1);
-            found.push({ score, href: VP.guidePath(e.m, e.p) + (e.a ? "#" + e.a : ""), title: esc(e.h), where: `${GUIDES[e.m][0]}: ${e.t}`, text: snippet(e.x, words) });
+            found.push({ score, href: VP.guidePath(e.m, e.p) + (e.a ? "#" + e.a : ""), title: esc(e.h), where: `${VP.slotHTML(e.m)}${esc(GUIDES[e.m][0])}: ${esc(e.t)}`, text: snippet(e.x, words) });
         }
         for (const [mod, c, what] of CMDS) {
             if (!words.every((w) => `${c} ${what}`.toLowerCase().includes(w)))
                 continue;
             const score = words.reduce((n, w) => n + (c.toLowerCase().includes(w) ? 9 : 2), 0);
-            found.push({ score, href: `/commands?q=${encodeURIComponent(c.split(" ")[0])}`, title: `<code>${esc(c)}</code>`, where: `${mod} command`, text: esc(what) });
+            found.push({ score, href: `/commands?q=${encodeURIComponent(c.split(" ")[0])}`, title: `<code>${esc(c)}</code>`, where: `${VP.slotHTML(mod)}${mod} command`, text: esc(what) });
         }
         hits = found.sort((a, b) => b.score - a.score).slice(0, 14);
         hitAt = 0;
         hint.hidden = hits.length > 0;
         hint.textContent = hits.length ? "" : `Nothing found for "${q}". Fewer or shorter words might help.`;
-        out.innerHTML = hits.map((h, i) => `<li role="option" id="hit-${i}" aria-selected="${i === 0}"><a href="${h.href}"><span class="where">${esc(h.where)}</span><b>${h.title}</b><span class="text">${h.text}</span></a></li>`).join("");
+        out.innerHTML = hits.map((h, i) => `<li role="option" id="hit-${i}" aria-selected="${i === 0}"><a href="${h.href}"><span class="where">${h.where}</span><b>${h.title}</b><span class="text">${h.text}</span></a></li>`).join("");
         $("#search-q").setAttribute("aria-activedescendant", hits.length ? "hit-0" : "");
     }
     function moveHit(by) {
