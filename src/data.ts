@@ -294,6 +294,17 @@
   // the fields are described in src/types.d.ts. Leave mods empty if you don't know which they run.
   const LISTINGS: Listing[] = [
     {
+      kind: "server",
+      name: "GloveCraft Tensura Life",
+      by: "AlloyTheHeroStudios",
+      about: "The server for the GloveCraft Tensura Life modpack. Install the modpack, then join with this address.",
+      mods: [],
+      version: "1.21.1 NeoForge",
+      address: "51.79.46.245:27018",
+      link: "https://www.curseforge.com/minecraft/modpacks/glovecrafttensuralife",
+      icon: "https://media.forgecdn.net/avatars/thumbnails/2286/221/256/256/639324387363647560.png",
+    },
+    {
       kind: "modpack",
       name: "GloveCraft Tensura Life",
       by: "AlloyTheHeroStudios",

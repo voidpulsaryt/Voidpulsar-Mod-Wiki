@@ -161,7 +161,7 @@ ${r.parts.length ? `<p class="parts">In this release: ${r.parts.map(esc).join(",
       ? `<button class="address" type="button" data-copy="${esc(l.address)}" data-tip="Click to copy|Paste it into Add Server">${esc(l.address)}</button><span class="status" data-address="${esc(l.address)}">Checking...</span>`
       : "";
     const link = l.link
-      ? `<a class="btn" href="${esc(l.link)}" target="_blank" rel="noopener">${/curseforge\.com/.test(l.link) ? "View on CurseForge" : "Visit"}</a>`
+      ? `<a class="btn" href="${esc(l.link)}" target="_blank" rel="noopener">${!/curseforge\.com/.test(l.link) ? "Visit" : l.kind === "server" ? "Get the modpack" : "View on CurseForge"}</a>`
       : "";
     return `<article class="listing" data-kind="${l.kind}" data-i="${i}">
 <div class="listing-icon">${icon}</div>
