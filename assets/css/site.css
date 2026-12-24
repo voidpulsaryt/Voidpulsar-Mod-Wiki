@@ -831,6 +831,8 @@ code { font-size: .88em; }
 .xp::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(5.555% - 2px), #000 calc(5.555% - 2px) 5.555%); }
 
 /* Pixels that burst from a pressed button */
+/* while the phone menu is open the page behind it stays still */
+html.menu-open { overflow: hidden; }
 .burst { position: fixed; z-index: 80; width: 6px; height: 6px; pointer-events: none; background: var(--c, var(--halo)); animation: burst .5s steps(8) forwards; }
 @keyframes burst { to { transform: translate(var(--x), var(--y)); opacity: 0; } }
 
@@ -929,7 +931,12 @@ code { font-size: .88em; }
   .menu-btn .bars::before { top: -5px; }
   .menu-btn .bars::after { top: 5px; }
   .menu-btn[aria-expanded="true"] { border-color: var(--halo); }
-  .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 40; padding: 8px clamp(14px, 4vw, 24px) 18px; border-bottom: 1px solid var(--line); background: var(--void); }
+  /* the menu can be taller than the screen, and the bar it hangs from never scrolls away, so it scrolls itself */
+  .menu {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 40; padding: 8px clamp(14px, 4vw, 24px) calc(18px + env(safe-area-inset-bottom));
+    max-height: calc(100vh - 100%); max-height: calc(100dvh - 65px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+    border-bottom: 1px solid var(--line); background: var(--void);
+  }
   .menu.open { display: block; }
   .menu .links { flex-direction: column; gap: 0; margin: 0 0 14px; }
   .menu .links a { padding: 11px 4px; border-bottom: 1px solid var(--line); font-size: 23px; }

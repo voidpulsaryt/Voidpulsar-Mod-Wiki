@@ -530,12 +530,15 @@
   function closeMenu() {
     $("#site-menu").classList.remove("open");
     $("#menu-btn").setAttribute("aria-expanded", "false");
+    document.documentElement.classList.remove("menu-open");
   }
 
   function setUpPhone() {
     const btn = $("#menu-btn"), menu = $("#site-menu"), side = $("#side");
     btn.addEventListener("click", () => {
       const open = menu.classList.toggle("open");
+      document.documentElement.classList.toggle("menu-open", open);
+      if (open) menu.scrollTop = 0;
       btn.setAttribute("aria-expanded", String(open));
       if (open) $("a", menu).focus();
     });
