@@ -20,7 +20,7 @@
     "Now with sieges!", "Check your mail!", "Rent is due on Friday!", "Claim your daily reward!",
     "Five stars, would trade again!", "The postman is on his way!", "Vote party soon!", "Spin the crate!",
     "Taxes fund the town bank!", "Made for NeoForge 1.21.1!", "Pays in Lightman's Currency!", "Hire a shopkeeper!",
-    "Claim it before someone else does!", "All three work together!", "Ask on Discord!", "Every block hand-placed!",
+    "Claim it before someone else does!", "All three work together!", "There can only be one Void!", "Ask on Discord!", "Every block hand-placed!",
   ];
   const splash = $("#splash");
   if (wintry) SPLASHES.push("Let it snow!", "Warm up by the furnace!");

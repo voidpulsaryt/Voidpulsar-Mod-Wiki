@@ -8,6 +8,7 @@ cards={
  "shopfront":("Shopfront","Shops, a Market and market towns for Lightman's Currency","images/shopfront/market-town-stone.webp","#ffc21a"),
  "townhall":("Townhall","Votes, crates and server commands for NeoForge","images/townhall/00-six-crate-models.webp","#5fd6c5"),
  "charter":("Charter","Towns, nations, claims and mail for NeoForge","images/charter/walking-into-a-town.webp","#ff8f7a"),
+ "voidsovereign":("Void Sovereign","A one-of-a-kind race for Tensura: Reincarnated","images/voidsovereign/the-avatar.webp","#ff5fc8"),
 }
 css=f"""@font-face{{font-family:U;src:url(file://{W}/assets/fonts/jersey-10-latin-400-normal.woff2)}}
 @font-face{{font-family:A;src:url(file://{W}/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2)}}

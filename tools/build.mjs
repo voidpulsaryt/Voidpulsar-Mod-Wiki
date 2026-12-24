@@ -78,6 +78,7 @@ const ABOUT = {
   shopfront: "An add-on for Lightman's Currency: shop furniture that trades, a rentable Market dimension, staff, billboards, village markets and a server Shop Terminal.",
   townhall: "Voting with a built-in Votifier listener, crates with a spinning reel, homes, warps, teleport requests, kits and moderation for NeoForge servers.",
   charter: "Towny-style towns and nations, plots, personal claims that replace Flan, and a postal service with a postman, for NeoForge.",
+  voidsovereign: "An add-on for Tensura: Reincarnated: a race only one player per server can hold, with a domain expansion, a guardian colossus, a dimension and 3D weapons and armor.",
 };
 
 const modLD = (mod) => ({
@@ -89,8 +90,7 @@ const modLD = (mod) => ({
   operatingSystem: "Minecraft Java Edition 1.21.1 with NeoForge",
   softwareVersion: SITE.versions[mod],
   url: `${SITE.url}/${mod}`,
-  downloadUrl: SITE.curseforge[mod],
-  sameAs: [SITE.curseforge[mod]],
+  ...(SITE.curseforge[mod] ? { downloadUrl: SITE.curseforge[mod], sameAs: [SITE.curseforge[mod]] } : {}),
   description: ABOUT[mod],
   author: { "@type": "Person", name: "voidpulse" },
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
@@ -123,7 +123,7 @@ const home = "/assets/og/home.png";
 
 /* Releases, read from the changelogs */
 
-const MOD_IDS = { shopfront: "lcshopfront", townhall: "townhall", charter: "charter" };
+const MOD_IDS = { shopfront: "lcshopfront", townhall: "townhall", charter: "charter", voidsovereign: "voidsovereign" };
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 function readReleases(mod) {
@@ -132,7 +132,7 @@ function readReleases(mod) {
   return sections.map((sec) => {
     const [head, ...rest] = sec.split("\n");
     const body = rest.join("\n").replace(/\n---\n\n\*\*Need help[\s\S]*$/, "");
-    const m = head.match(/^(?:\w+ )?(\d+\.\d+\.\d+)(?::\s*(.+))?$/);
+    const m = head.match(/^(?:[\w ]+ )?(\d+\.\d+\.\d+)(?::\s*(.+))?$/);
     if (!m) throw new Error(`${mod}/changelog.md: can't read the heading "## ${head}"`);
     const when = body.match(/^Released (\d{1,2}) (\w+) (\d{4})\.$/m);
     let date = null;
@@ -170,7 +170,7 @@ for (const f of ["src/data.ts", "assets/js/data.js"]) writeFileSync(join(ROOT, f
 
 pages.push({
   path: "/updates", file: "updates.html", view: "updates", image: home, title: "Updates: voidpulse",
-  description: `Every release of Shopfront, Townhall and Charter, newest first. The latest are Shopfront ${SITE.versions.shopfront}, Townhall ${SITE.versions.townhall} and Charter ${SITE.versions.charter}.`,
+  description: `Every release of Shopfront, Townhall, Charter and Void Sovereign, newest first. The latest are Shopfront ${SITE.versions.shopfront}, Townhall ${SITE.versions.townhall}, Charter ${SITE.versions.charter} and Void Sovereign ${SITE.versions.voidsovereign}.`,
 });
 
 
@@ -186,13 +186,13 @@ function homeFaqLD() {
 pages.push(
   {
     path: "/", file: "index.html", view: "home", image: home,
-    title: "voidpulse: guides for Shopfront, Townhall and Charter",
-    description: "Guides for Shopfront, Townhall and Charter, NeoForge 1.21.1 mods for Minecraft servers: shops and a Market for Lightman's Currency, voting, crates and server commands, and towns, nations and mail.",
+    title: "voidpulse: guides for Shopfront, Townhall, Charter and Void Sovereign",
+    description: "Guides for voidpulse's NeoForge 1.21.1 mods: Shopfront for shops, Townhall for votes and crates, Charter for towns and mail, and Void Sovereign, a race for Tensura: Reincarnated.",
     ld: [{ "@type": "WebSite", "@id": SITE.url + "/#site", name: SITE.name, url: SITE.url + "/" }, ...Object.keys(GUIDES).map(modLD), homeFaqLD()],
   },
   {
     path: "/commands", file: "commands.html", view: "commands", image: home, title: "Find a command: voidpulse",
-    description: `All ${CMDS.length} Shopfront, Townhall and Charter commands in one searchable list, with what each one does. Click a command to copy it.`,
+    description: `All ${CMDS.length} Shopfront, Townhall, Charter and Void Sovereign commands in one searchable list, with what each one does. Click a command to copy it.`,
   },
   {
     path: "/config", file: "config.html", view: "config", image: home, title: "Config editor: voidpulse",
@@ -200,7 +200,7 @@ pages.push(
   },
   {
     path: "/screens", file: "screens.html", view: "screens", image: home, title: "Screenshots: voidpulse",
-    description: `${SHOTS.length} in-game screenshots of Shopfront, Townhall and Charter: crates, the Shop Terminal, the Market, towns, the land map and the post office.`,
+    description: `${SHOTS.length} in-game screenshots of Shopfront, Townhall, Charter and Void Sovereign: crates, the Market, towns, the post office, the Avatar and the Throne of Nothingness.`,
   },
   {
     path: "/rewards", file: "rewards.html", view: "rewards", image: home, title: "Reward files: voidpulse",
@@ -220,7 +220,7 @@ pages.push(
   },
   {
     path: "/servers", file: "servers.html", view: "servers", image: home, title: "Servers and modpacks: voidpulse",
-    description: "Minecraft servers and modpacks that run Shopfront, Townhall or Charter, with live server status. Running one? Ask on Discord to be added.",
+    description: "Minecraft servers and modpacks that run Shopfront, Townhall, Charter or Void Sovereign, with live server status. Running one? Ask on Discord to be added.",
   },
 );
 
@@ -373,7 +373,7 @@ writeFileSync(join(ROOT, "updates.xml"), `<?xml version="1.0" encoding="UTF-8"?>
   <title>voidpulse mod updates</title>
   <link>${SITE.url}/updates</link>
   <atom:link href="${SITE.url}/updates.xml" rel="self" type="application/rss+xml"/>
-  <description>New versions of Shopfront, Townhall and Charter.</description>
+  <description>New versions of Shopfront, Townhall, Charter and Void Sovereign.</description>
   <language>en</language>
 ${items.join("\n")}
 </channel>
@@ -387,7 +387,7 @@ for (const [mod, list] of Object.entries(releasesByMod)) {
   const notes = {};
   for (const r of list) notes[r.version] = `${r.title ? r.title + ". " : ""}${stripTags(r.intro)}`.trim() || `${r.name} ${r.version}`;
   const json = {
-    homepage: SITE.curseforge[mod],
+    homepage: SITE.curseforge[mod] || `${SITE.url}/${mod}`,
     promos: { "1.21.1-latest": list[0].version, "1.21.1-recommended": list[0].version },
     "1.21.1": notes,
   };

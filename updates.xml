@@ -4,8 +4,16 @@
   <title>voidpulse mod updates</title>
   <link>https://www.voidpulsemods.dev/updates</link>
   <atom:link href="https://www.voidpulsemods.dev/updates.xml" rel="self" type="application/rss+xml"/>
-  <description>New versions of Shopfront, Townhall and Charter.</description>
+  <description>New versions of Shopfront, Townhall, Charter and Void Sovereign.</description>
   <language>en</language>
+  <item>
+    <title>Void Sovereign 3.1.0: First public release</title>
+    <link>https://www.voidpulsemods.dev/voidsovereign/changelog#void-sovereign-310-first-public-release</link>
+    <guid isPermaLink="true">https://www.voidpulsemods.dev/voidsovereign/changelog#void-sovereign-310-first-public-release</guid>
+    <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+    <category>Void Sovereign</category>
+    <description>&lt;p&gt;The first version for everyone. Earlier versions were a private datapack.&lt;/p&gt;&lt;p&gt;In this release: The race, Void arts, The Throne of Nothingness, Weapons and armor.&lt;/p&gt;</description>
+  </item>
   <item>
     <title>Shopfront 1.20.0: Reviews and Settings</title>
     <link>https://www.voidpulsemods.dev/shopfront/changelog#shopfront-1200-reviews-and-settings</link>

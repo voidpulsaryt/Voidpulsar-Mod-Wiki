@@ -243,7 +243,7 @@
 
     if (view === "missing") document.title = "Page not found: voidpulse";
     else if (PAGES[view]) document.title = `${PAGES[view]}: voidpulse`;
-    else document.title = "voidpulse: guides for Shopfront, Townhall and Charter";
+    else document.title = "voidpulse: guides for Shopfront, Townhall, Charter and Void Sovereign";
 
     if (view === "config") window.vpConfigEditor(anchor);
     if (view === "rewards") window.vpRewards();

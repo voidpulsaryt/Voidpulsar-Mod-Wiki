@@ -49,6 +49,21 @@
                 ["faq", "Questions and answers"],
                 ["changelog", "Changelog"],
             ]],
+        voidsovereign: ["Void Sovereign", [
+                ["index", "Overview"],
+                ["getting-started", "Getting started"],
+                ["race", "The race"],
+                ["one-void", "One Void per server"],
+                ["arts", "Void arts"],
+                ["domain", "Domain Expansion"],
+                ["avatar", "The Avatar"],
+                ["dimension", "Your dimension"],
+                ["arsenal", "Weapons and armor"],
+                ["commands", "Commands"],
+                ["configuration", "Configuration"],
+                ["faq", "Questions and answers"],
+                ["changelog", "Changelog"],
+            ]],
     };
     const CMDS = [
         ["Shopfront", "/market", "Travel to the Market Square"],
@@ -209,6 +224,9 @@
         ["Charter", "/charter allowance <player> <chunks>", "Give or take claim chunks (operator)"],
         ["Charter", "/charter importflan", "Turn every Flan claim into Charter land (operator)"],
         ["Charter", "/charter bypass", "Ignore protection yourself (operator)"],
+        ["Void Sovereign", "/voidsovereign holder", "See who the Void is"],
+        ["Void Sovereign", "/voidsovereign arsenal", "Get back the weapons and armor you've earned"],
+        ["Void Sovereign", "/voidsovereign release", "Take the race from its holder and open it again (operator)"],
     ];
     const SHOTS = [
         ["Shopfront", "shopfront/market-town.webp", "A market town", "A walled town with eight merchants' stalls, a well and benches you can sit on."],
@@ -272,6 +290,20 @@
         ["Charter", "charter/post-contracts.webp", "Courier contracts", "Carry a parcel to its recipient's post box and get paid."],
         ["Charter", "charter/xaeros-maps.webp", "On Xaero's maps", "Towns drawn on Xaero's World Map and Minimap."],
         ["Charter", "charter/journeymap.webp", "On JourneyMap", "Towns drawn on JourneyMap, with their names."],
+        ["Void Sovereign", "voidsovereign/the-avatar.webp", "The Avatar of Nothingness", "A colossus that guards the Void Sovereign and goes where they go."],
+        ["Void Sovereign", "voidsovereign/avatar-up-close.webp", "The Avatar up close", "It carries a greatsword and a black hole."],
+        ["Void Sovereign", "voidsovereign/the-throne.webp", "The Throne of Nothingness", "The Void's own dimension, under a black hole."],
+        ["Void Sovereign", "voidsovereign/on-the-throne.webp", "On the throne", "The seat at the top of the stairs."],
+        ["Void Sovereign", "voidsovereign/the-citadel.webp", "The citadel", "The throne's island, seen from below."],
+        ["Void Sovereign", "voidsovereign/domain-expansion.webp", "Domain Expansion", "Enemies inside can't leave, and can't be missed."],
+        ["Void Sovereign", "voidsovereign/sovereign-judgment.webp", "Sovereign Judgment", "Everyone standing in the circle is struck."],
+        ["Void Sovereign", "voidsovereign/void-ascendant.webp", "Void Ascendant", "The second form, with its first pair of wings."],
+        ["Void Sovereign", "voidsovereign/void-sovereign.webp", "Void Sovereign", "The last form, with three pairs of wings."],
+        ["Void Sovereign", "voidsovereign/regalia.webp", "The Regalia of Nothingness", "Four pieces of 3D armor that answer only to the Void."],
+        ["Void Sovereign", "voidsovereign/oblivion.webp", "Oblivion", "The Void Sovereign's greatsword."],
+        ["Void Sovereign", "voidsovereign/eventide.webp", "Eventide", "A scythe that heals you as it cuts."],
+        ["Void Sovereign", "voidsovereign/nullpiercer.webp", "Nullpiercer", "A spear you dash with."],
+        ["Void Sovereign", "voidsovereign/race-menu.webp", "In Tensura's race menu", "Voidborn, next to Tensura's own races."],
     ];
     const SITE = {
         url: "https://www.voidpulsemods.dev", // change this if the site moves, then rebuild
@@ -279,7 +311,7 @@
         repo: "https://github.com/voidpulsaryt/Voidpulsar-Mod-Wiki",
         discord: "https://discord.com/invite/tg8KJkvxUn",
         paypal: "https://paypal.me/KameronBENNETT672",
-        versions: {"shopfront": "1.20.0", "townhall": "1.4.0", "charter": "1.1.0"},
+        versions: {"shopfront": "1.20.0", "townhall": "1.4.0", "charter": "1.1.0", "voidsovereign": "3.1.0"},
         curseforge: {
             shopfront: "https://www.curseforge.com/minecraft/mc-mods/shopfront",
             townhall: "https://www.curseforge.com/minecraft/mc-mods/townhall",
@@ -295,7 +327,7 @@
             name: "GloveCraft Tensura Life",
             by: "AlloyTheHeroStudios",
             about: "The server for the GloveCraft Tensura Life modpack. Install the modpack, then join with this address.",
-            mods: ["Shopfront", "Townhall"],
+            mods: ["Shopfront", "Townhall", "Charter", "Void Sovereign"],
             version: "1.21.1 NeoForge",
             address: "51.79.46.245:27018",
             link: "https://www.curseforge.com/minecraft/modpacks/glovecrafttensuralife",

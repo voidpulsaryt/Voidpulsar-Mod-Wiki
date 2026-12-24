@@ -178,7 +178,7 @@
         <ol>${steps.map(([id, html]) => `<li><label><input type="checkbox" data-step="${m}.${id}"${setup.done[`${m}.${id}`] ? " checked" : ""}><span>${html}</span></label></li>`).join("")}</ol>
       </section>`;
         }).join("");
-        $("#setup-steps-note").textContent = mods.length ? "Your ticks stay in this browser." : "Showing all three mods. Tick what you want above to see only the ones you need.";
+        $("#setup-steps-note").textContent = mods.length ? "Your ticks stay in this browser." : "Showing Shopfront, Townhall and Charter. Tick what you want above to see only the ones you need.";
     }
     let setupReady = false;
     window.vpSetup = () => {
