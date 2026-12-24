@@ -24,7 +24,7 @@
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <link rel="alternate" type="application/rss+xml" title="voidpulse mod updates" href="/updates.xml">
 <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jersey-10-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body>
@@ -59,18 +59,50 @@
       <a class="btn donate" href="https://paypal.me/KameronBENNETT672" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-paypal"/></svg>Donate</a>
     </div>
   </div>
+  <div class="xp" id="xp" hidden><i></i></div>
 </header>
 
 <main id="main" tabindex="-1">
 
   <section id="view-home" class="view" hidden>
     <div class="hero">
-      <img class="hero-img" src="/images/shopfront/market-town.webp" alt="" width="1600" height="900" fetchpriority="high">
-      <div class="hero-text">
-        <h1>Shops, towns and crates for your server</h1>
-        <p>I'm voidpulse, and I make these three NeoForge 1.21.1 mods. Each one works by itself. Put them together and shops, votes, crates and town taxes all pay into the same Lightman's Currency bank account.</p>
+      <img class="hero-img on" src="/images/shopfront/market-town.webp" alt="" width="1600" height="900" fetchpriority="high">
+      <img class="hero-img" alt="" width="1600" height="900">
+      <canvas class="motes" id="motes" aria-hidden="true"></canvas>
+      <div class="hero-in">
+        <div class="hero-text">
+          <div class="hero-title">
+            <h1>Shops, towns and crates for your server</h1>
+            <button class="splash" id="splash" type="button" tabindex="-1" aria-hidden="true"><span></span></button>
+          </div>
+          <p>I'm voidpulse, and I make these three NeoForge 1.21.1 mods. Each one works by itself. Put them together and shops, votes, crates and town taxes all pay into the same Lightman's Currency bank account.</p>
+          <p class="hero-go">
+            <a class="btn big" href="#mods">See the mods</a>
+            <a class="btn big discord" href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-discord"/></svg>Join the Discord</a>
+          </p>
+        </div>
+        <ul class="hero-cards" aria-label="The mods">
+          <li><a class="hcard on" href="/shopfront" style="--m: var(--shop)" data-bg="/images/shopfront/market-town.webp">
+            <span class="slot"><img src="/assets/tex/shopfront/logo.png" alt="" width="32" height="32"></span>
+            <b>Shopfront</b><span>Shops you build, a Market and market towns</span><small>Version <b data-ver="shopfront">1.20.0</b></small>
+          </a></li>
+          <li><a class="hcard" href="/townhall" style="--m: var(--hall)" data-bg="/images/townhall/00-six-crate-models.webp">
+            <span class="slot"><img src="/assets/tex/townhall/logo.png" alt="" width="32" height="32"></span>
+            <b>Townhall</b><span>Votes, crates, daily rewards and server commands</span><small>Version <b data-ver="townhall">1.4.0</b></small>
+          </a></li>
+          <li><a class="hcard" href="/charter" style="--m: var(--charter)" data-bg="/images/charter/postman-on-the-way.webp">
+            <span class="slot"><img src="/images/charter/logo.png" alt="" width="32" height="32"></span>
+            <b>Charter</b><span>Towns, nations, claims, sieges and mail</span><small>Version <b data-ver="charter">1.1.0</b></small>
+          </a></li>
+        </ul>
       </div>
-      <svg class="pulse" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 H430 L452 50 L470 14 L494 72 L514 30 L530 50 H780 L792 50 L804 38 L816 60 L826 50 H1200" pathLength="1"/></svg>
+      <svg class="pulse" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 H430 V50 H450 V18 H470 V70 H492 V30 H512 V50 H780 V38 H798 V60 H814 V50 H1200" pathLength="1"/></svg>
+    </div>
+
+    <div class="works" aria-label="Works with">
+      <ul>
+        <li>Lightman's Currency</li><li>Flan</li><li>LuckPerms</li><li>Votifier</li><li>Cobblemon</li><li>Create</li><li>Xaero's World Map</li><li>JourneyMap</li><li>Chipped</li><li>Rechiseled</li><li>Biomes O' Plenty</li><li>Terralith</li><li>Structory</li>
+      </ul>
     </div>
 
     <section class="latest" aria-labelledby="latest-h">
@@ -79,7 +111,7 @@
       <a class="all" href="/updates">Every update</a>
     </section>
 
-    <div class="mods">
+    <div class="mods" id="mods">
       <article class="mod" style="--m: var(--shop)">
         <div class="mod-text">
           <h2><img src="/assets/tex/shopfront/logo.png" alt="" width="40" height="40"> Shopfront</h2>
@@ -110,6 +142,45 @@
         <a class="mod-pic" href="/charter" tabindex="-1"><img src="/images/charter/postman-on-the-way.webp" alt="Charter's postman walking up a village path to a post box" width="1280" height="800" loading="lazy"></a>
       </article>
     </div>
+
+    <section class="join" aria-label="Community and hosting">
+      <div class="join-discord">
+        <svg class="join-mark" aria-hidden="true"><use href="#i-discord"/></svg>
+        <h2>Come say hi on Discord</h2>
+        <p>Bug reports, questions and ideas all go here. It's the fastest way to reach me.</p>
+        <a class="btn big" href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener">Join the Discord</a>
+      </div>
+      <div class="join-host">
+        <h2>Need a server?</h2>
+        <p>Shockbyte is my hosting partner. Use this code for 25% off.</p>
+        <button class="code-chip" type="button" data-copy="VOIDPULSE" data-tip="Click to copy|Shockbyte partner code">VOIDPULSE</button>
+        <a class="btn" href="https://shockbyte.com/partner/voidpulse" target="_blank" rel="noopener">Get a server</a>
+      </div>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Questions</h2>
+      <details>
+        <summary>Do I need all three mods?</summary>
+        <p>No. Each one works on its own. Install the ones you want. With Lightman's Currency installed, the ones you pick share the same bank accounts.</p>
+      </details>
+      <details>
+        <summary>Do players need to install them too?</summary>
+        <p>Yes. Put them on the server and on every client, the same as most mods with blocks and screens.</p>
+      </details>
+      <details>
+        <summary>Which Minecraft version do they run on?</summary>
+        <p>Minecraft 1.21.1 with NeoForge 21.1.197 or newer.</p>
+      </details>
+      <details>
+        <summary>How do I change the settings?</summary>
+        <p>Use the <a href="/config">config editor</a>, or press Config next to the mod in the game's Mods list. Open the editor with <code>/townhall editor</code>, <code>/shopfront editor</code> or <code>/charter editor</code> and your changes apply without a restart.</p>
+      </details>
+      <details>
+        <summary>Where do I report a bug or suggest something?</summary>
+        <p>On <a href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener">Discord</a>. Say which mod and version you're on, and send the log if something crashed.</p>
+      </details>
+    </section>
 
     <div class="home-foot">
       <section aria-labelledby="together-h">
@@ -319,7 +390,9 @@
   <p class="fine">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
 </footer>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><img src="/assets/brand/voidpulse-96.png" alt=""><b></b><span></span></div>
+<div class="tip" id="tip" hidden></div>
+<dialog class="zoom" id="zoom" aria-label="Picture"><img id="zoom-img" alt=""><p id="zoom-cap"></p></dialog>
 
 <script src="/assets/js/vendor/marked.min.js"></script>
 <script src="/assets/js/data.js"></script>
@@ -327,5 +400,6 @@
 <script src="/assets/js/config-editor.js"></script>
 <script src="/assets/js/calculator.js"></script>
 <script src="/assets/js/app.js"></script>
+<script src="/assets/js/flair.js"></script>
 </body>
 </html>

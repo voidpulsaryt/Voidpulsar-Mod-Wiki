@@ -47,6 +47,7 @@ assets/js/guide.js                turns a guide's Markdown into a page (shared b
 assets/js/app.js                  page switching, search, the command finder and the gallery
 assets/js/config-editor.js        the /config page
 assets/js/calculator.js           the Charter cost calculator on /charter/costs
+assets/js/flair.js                the splash line, hero particles, reading bar, tooltips and picture zoom
 assets/data/                      configs.json for the editor, search.json (built)
 images/                           screenshots; images/curseforge/ is used by the CurseForge pages, so don't move it
 tools/page.html                   the page every address starts from

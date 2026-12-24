@@ -9,13 +9,13 @@ cards={
  "townhall":("Townhall","Votes, crates and server commands for NeoForge","images/townhall/00-six-crate-models.webp","#5fd6c5"),
  "charter":("Charter","Towns, nations, claims and mail for NeoForge","images/charter/walking-into-a-town.webp","#ff8f7a"),
 }
-css=f"""@font-face{{font-family:U;src:url(file://{W}/assets/fonts/unbounded-latin-800-normal.woff2)}}
+css=f"""@font-face{{font-family:U;src:url(file://{W}/assets/fonts/jersey-10-latin-400-normal.woff2)}}
 @font-face{{font-family:A;src:url(file://{W}/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2)}}
 @font-face{{font-family:J;src:url(file://{W}/assets/fonts/jetbrains-mono-latin-600-normal.woff2)}}
 body{{margin:0;width:1200px;height:630px;background:#07060d;color:#f4f2ff;display:grid;grid-template-columns:520px 1fr;align-items:center;overflow:hidden}}
 .l{{padding:0 0 0 64px}} .by{{display:flex;align-items:center;gap:14px;font:600 22px J;color:#e2c2ff;margin-bottom:26px}} .by img{{width:52px}}
-h1{{font:800 58px/1.03 U;margin:0 0 22px;letter-spacing:-1px}} p{{font:22px/1.45 A;color:#c9c6da;margin:0;max-width:430px}}
-.r{{position:relative;margin-right:56px}} .r img{{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}}
+h1{{font:400 84px/1 U;margin:0 0 22px;text-shadow:4px 4px 0 #2a1450}} p{{font:22px/1.45 A;color:#c9c6da;margin:0;max-width:430px}}
+.r{{position:relative;margin-right:56px}} .r img{{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border:6px solid #241e3c;outline:3px solid #000}}
 .bar{{position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--a)}}"""
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page(viewport={"width":1200,"height":630})

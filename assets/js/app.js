@@ -8,12 +8,15 @@
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let toastTimer;
-  function toast(text) {
+  // Pops in from the corner like an advancement. The yellow title line is optional.
+  function toast(text, title = "") {
     const t = $("#toast");
-    t.textContent = text;
+    $("b", t).textContent = title;
+    $("b", t).hidden = !title;
+    $("span", t).textContent = text;
     t.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
   }
   window.vpToast = toast;
 
@@ -55,7 +58,7 @@
     }
     $("#cmds").addEventListener("click", async (e) => {
       const b = e.target.closest(".cmd");
-      if (b) toast((await copy(b.dataset.c)) ? `Copied ${b.dataset.c}` : b.dataset.c);
+      if (b) (await copy(b.dataset.c)) ? toast(b.dataset.c, "Copied to clipboard") : toast(b.dataset.c, "Select it to copy");
     });
     showCommands();
   }
@@ -109,7 +112,23 @@
     scrollToAnchor(anchor);
   }
 
+  // Commands written inline in a guide copy when clicked.
+  function markCommands(root) {
+    for (const c of $$(":not(pre) > code", root)) {
+      if (!/^\/[a-z]/.test(c.textContent)) continue;
+      c.classList.add("cmd-copy");
+      c.dataset.tip = "Click to copy|" + c.textContent;
+    }
+  }
+  document.addEventListener("click", async (e) => {
+    const c = e.target.closest("code.cmd-copy");
+    if (!c) return;
+    const text = c.textContent;
+    (await copy(text)) ? toast(text, "Copied to clipboard") : toast(text, "Select it to copy");
+  });
+
   function addCopyButtons(root) {
+    markCommands(root);
     for (const pre of $$("pre", root)) {
       if ($(".copy", pre)) continue;
       const b = document.createElement("button");
