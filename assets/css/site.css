@@ -211,10 +211,18 @@ code { font-size: .88em; }
 .mod .ver b { color: var(--m); }
 .mod p { max-width: 58ch; }
 .mod code { padding: 1px 5px; background: #000000a6; color: var(--ink); }
-.go { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 22px 0 0; font-weight: 700; }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin: 22px 0 0; font-weight: 700; }
+.go .btn { background: color-mix(in srgb, var(--m) 26%, var(--stone)); color: #fff; text-decoration: none; }
+.go .btn:hover { background: color-mix(in srgb, var(--m) 40%, var(--stone)); border-color: var(--m); }
+/* a mod's highlights, as little pixel tags */
+.feats { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; padding: 0; list-style: none; }
+.feats li { padding: 3px 9px 4px; border: 2px solid #000; background: color-mix(in srgb, var(--m) 14%, #0e0c18); color: var(--ink); font: 400 18px/1 var(--head); box-shadow: inset 2px 2px 0 #ffffff14, inset -2px -2px 0 #00000059; }
 .go a { color: var(--m); text-decoration-color: color-mix(in srgb, var(--m) 40%, transparent); }
 .go a:hover { color: var(--ink); text-decoration-color: currentColor; }
-.mod-pic { display: block; }
+.mod-pic { position: relative; display: block; }
+/* a soft glow in the mod's colour behind its picture */
+.mod-pic::before { content: ""; position: absolute; inset: -16% -10%; z-index: -1; background: radial-gradient(farthest-side, color-mix(in srgb, var(--m) 38%, transparent) 55%, transparent); filter: blur(30px); }
+.mods > .mod { position: relative; isolation: isolate; }
 .mod-pic img {
   display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover;
   border: 4px solid var(--stone); outline: 2px solid #000; box-shadow: 0 24px 60px -24px #000;
@@ -269,12 +277,25 @@ code { font-size: .88em; }
 .install th, .install td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .install thead th { color: var(--muted); font-weight: 700; }
 .install tbody th { color: var(--muted); font-weight: 400; }
+.install thead th { white-space: nowrap; }
+.need { display: inline-block; padding: 2px 8px 3px; border: 2px solid #000; background: #ffffff12; color: var(--soft); font: 400 17px/1 var(--head); }
+.need.yes { background: color-mix(in srgb, var(--shop) 30%, #0e0c18); color: #fff; }
+.need.no { background: none; border-color: #ffffff1f; color: var(--muted); }
 .install td { color: var(--ink); }
-.tools { margin: 0; }
-.tools dt { margin-top: 18px; font-weight: 700; }
-.tools dt:first-child { margin-top: 0; }
-.tools dd { max-width: 50ch; margin: 2px 0 0; }
-.tools code { color: var(--ink); }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.tiles a {
+  display: block; height: 100%; padding: 14px 16px 16px; border: 2px solid #000; background: var(--panel); color: var(--soft); text-decoration: none;
+  box-shadow: inset 2px 2px 0 #ffffff14, inset -2px -2px 0 #00000059; transition: transform .15s steps(3);
+}
+.tiles a:hover { border-color: var(--halo); color: var(--ink); transform: translateY(-3px); }
+.tiles b { display: block; margin-bottom: 4px; color: var(--halo); font: 400 23px/1.1 var(--head); }
+.tiles span { font-size: 14.5px; line-height: 1.5; }
+/* where to play, on the home page */
+.play { max-width: var(--wide); margin: 0 auto; padding: 8px var(--gutter) 28px; }
+.play-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 14px; }
+.play h2 { margin: 0; color: var(--ink); font: 400 44px/1 var(--head); text-shadow: 3px 3px 0 #2a1450; }
+.play-head a { font-weight: 700; }
+.play .listings { max-width: none; padding: 0; }
 
 
 /* Page headings and the filter buttons */
@@ -766,6 +787,7 @@ code { font-size: .88em; }
   .hero { min-height: 560px; }
   .hero-in { grid-template-columns: 1fr; padding-top: 96px; }
   .join { grid-template-columns: 1fr; }
+  .tiles { grid-template-columns: 1fr; }
   .listing { grid-template-columns: 60px minmax(0, 1fr); align-items: start; }
   .listing-icon { width: 60px; height: 60px; }
   .listing-icon img { width: 48px; height: 48px; }
@@ -794,7 +816,7 @@ code { font-size: .88em; }
 
   .foot { grid-template-columns: 1fr; }
   .foot-links a { display: block; padding: 6px 0; }
-  .go a, .tools dt a { display: inline-block; padding: 6px 0; }
+  .go a:not(.btn) { display: inline-block; padding: 6px 0; }
 }
 
 @media (max-width: 800px) {

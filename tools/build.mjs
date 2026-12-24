@@ -297,6 +297,8 @@ function render(p) {
   if (p.view === "updates") {
     h = h.replace('<div class="releases" id="releases"></div>', `<div class="releases" id="releases">${releases.map(VP.releaseHTML).join("")}</div>`);
   }
+  // the home page's "Where to play" shows the servers (not modpacks), up to three
+  h = h.replace('<div class="listings" id="home-servers"></div>', `<div class="listings" id="home-servers">${VP.LISTINGS.map((l, i) => [l, i]).filter(([l]) => l.kind === "server").slice(0, 3).map(([l, i]) => VP.listingHTML(l, i)).join("")}</div>`);
   if (p.view === "servers") {
     h = h.replace('<div class="listings" id="listings"></div>', `<div class="listings" id="listings">${VP.LISTINGS.map(VP.listingHTML).join("")}</div>`);
   }

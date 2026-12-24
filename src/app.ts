@@ -369,6 +369,16 @@
       : "Offline right now";
   }
 
+  // The home page's "Where to play" cards are in the built page already; they only need their status.
+  function homeServers() {
+    const box = $("#home-servers");
+    if (!box.children.length) {
+      box.innerHTML = VP.LISTINGS.map((l, i) => [l, i] as const).filter(([l]) => l.kind === "server").slice(0, 3).map(([l, i]) => VP.listingHTML(l, i)).join("");
+    }
+    box.closest<HTMLElement>(".play")!.hidden = !box.children.length;
+    for (const el of $$("[data-address]", box)) checkServer(el);
+  }
+
   function setUpServers() {
     showListings();
     const filters = $$("[data-list]");
@@ -543,5 +553,6 @@
 
   setUpSearch();
   setUpPhone();
+  homeServers();
   route();
 })();
