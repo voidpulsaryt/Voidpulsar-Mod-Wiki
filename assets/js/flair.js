@@ -157,6 +157,60 @@
             c.addEventListener("blur", release);
         }
     }
+    /* See it in game: the screens take turns, or show the one picked */
+    const showTabs = [...document.querySelectorAll(".show-tab")];
+    const showImg = $("#show-pic img");
+    if (showTabs.length && showImg) {
+        const TURN = 6000;
+        const grid = showTabs[0].closest(".show-grid");
+        let current = 0, timer;
+        document.documentElement.style.setProperty("--show-turn", TURN / 1000 + "s");
+        const pick = (i) => {
+            current = i;
+            showTabs.forEach((t, n) => {
+                t.classList.toggle("on", n === i);
+                t.setAttribute("aria-selected", String(n === i));
+            });
+            showImg.src = showTabs[i].dataset.pic;
+            showImg.alt = showTabs[i].dataset.alt;
+            showImg.classList.remove("swap");
+            void showImg.offsetWidth;
+            showImg.classList.add("swap");
+        };
+        const play = () => { clearInterval(timer); if (!calm)
+            timer = setInterval(() => !document.hidden && pick((current + 1) % showTabs.length), TURN); };
+        // a picked screen stays until the visitor moves on
+        showTabs.forEach((t, i) => t.addEventListener("click", () => { pick(i); grid.classList.add("held"); clearInterval(timer); }));
+        grid.addEventListener("pointerenter", () => { grid.classList.add("held"); clearInterval(timer); });
+        grid.addEventListener("pointerleave", () => { grid.classList.remove("held"); pick(current); play(); });
+        // only start once the section has been scrolled to, so it begins at the first screen
+        new IntersectionObserver(([e], o) => { if (e.isIntersecting) {
+            o.disconnect();
+            pick(0);
+            play();
+        } }, { threshold: 0.4 }).observe(grid);
+        // load the other screens' pictures once the page is idle
+        addEventListener("load", () => setTimeout(() => showTabs.forEach((t) => (new Image().src = t.dataset.pic)), 2000));
+    }
+    /* The site's accent colour, picked in the footer and remembered */
+    const swatches = [...document.querySelectorAll("[data-accent-pick]")];
+    const markAccent = () => {
+        const now = document.documentElement.dataset.accent || "";
+        swatches.forEach((b) => b.setAttribute("aria-checked", String(b.dataset.accentPick === now)));
+    };
+    swatches.forEach((b) => b.addEventListener("click", () => {
+        const pickName = b.dataset.accentPick || "";
+        if (pickName)
+            document.documentElement.dataset.accent = pickName;
+        else
+            delete document.documentElement.dataset.accent;
+        try {
+            localStorage.setItem("vp-accent", pickName);
+        }
+        catch { /* not remembered, still applied */ }
+        markAccent();
+    }));
+    markAccent();
     /* The works-with strip loops, so it needs a second copy to scroll into */
     const works = $(".works ul");
     if (works) {

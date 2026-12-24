@@ -26,6 +26,7 @@
 <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/jersey-10-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var a=localStorage.getItem("vp-accent");if(a)document.documentElement.dataset.accent=a}catch(e){}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -146,6 +147,43 @@
         <a class="mod-pic" href="/charter" tabindex="-1"><img src="/images/charter/postman-on-the-way.webp" alt="Charter's postman walking up a village path to a post box" width="1280" height="800" loading="lazy"></a>
       </article>
     </div>
+
+    <section class="show" aria-labelledby="show-h">
+      <h2 id="show-h">See it in game</h2>
+      <p class="show-lead">A few of the screens players use every day. Pick one, or let them play through.</p>
+      <div class="show-grid">
+        <div class="show-list" role="tablist" aria-label="Screens">
+          <button class="show-tab on" role="tab" type="button" aria-selected="true" aria-controls="show-pic" style="--m: var(--shop)" data-pic="/images/shopfront/shop-terminal.webp" data-alt="Shop Terminal: Buy and sell anything that has a value, by category, with restocks.">
+            <span class="slot"><img src="/assets/tex/shopfront/logo.png" alt="" width="24" height="24"></span><b>Shop Terminal</b><span class="d">Buy and sell anything that has a value, by category, with restocks.</span>
+          </button>
+          <button class="show-tab" role="tab" type="button" aria-selected="false" aria-controls="show-pic" style="--m: var(--shop)" data-pic="/images/shopfront/dashboard.webp" data-alt="Merchant Dashboard: Every plot, visitor and restock alert in one screen.">
+            <span class="slot"><img src="/assets/tex/shopfront/logo.png" alt="" width="24" height="24"></span><b>Merchant Dashboard</b><span class="d">Every plot, visitor and restock alert in one screen.</span>
+          </button>
+          <button class="show-tab" role="tab" type="button" aria-selected="false" aria-controls="show-pic" style="--m: var(--hall)" data-pic="/images/townhall/03-crate-spinning.webp" data-alt="Crates: The reel spins and lands on the prize the server already picked.">
+            <span class="slot"><img src="/assets/tex/townhall/logo.png" alt="" width="24" height="24"></span><b>Crates</b><span class="d">The reel spins and lands on the prize the server already picked.</span>
+          </button>
+          <button class="show-tab" role="tab" type="button" aria-selected="false" aria-controls="show-pic" style="--m: var(--charter)" data-pic="/images/charter/town-overview.webp" data-alt="The town screen: Your town's level, land, bank, tax and upkeep.">
+            <span class="slot"><img src="/images/charter/logo.png" alt="" width="24" height="24"></span><b>The town screen</b><span class="d">Your town's level, land, bank, tax and upkeep.</span>
+          </button>
+          <button class="show-tab" role="tab" type="button" aria-selected="false" aria-controls="show-pic" style="--m: var(--charter)" data-pic="/images/charter/town-map.webp" data-alt="The land map: Towns, nations, allies, enemies and personal claims around you.">
+            <span class="slot"><img src="/images/charter/logo.png" alt="" width="24" height="24"></span><b>The land map</b><span class="d">Towns, nations, allies, enemies and personal claims around you.</span>
+          </button>
+        </div>
+        <figure class="show-pic" id="show-pic" role="tabpanel"><img src="/images/shopfront/shop-terminal.webp" alt="Shop Terminal: Buy and sell anything that has a value, by category, with restocks." width="1280" height="720" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <section class="feats-grid" aria-labelledby="fg-h">
+      <h2 id="fg-h">Made for servers</h2>
+      <ul>
+        <li><svg class="ficon" viewBox="0 0 12 12" width="36" height="36" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path fill-rule="evenodd" d="M4 1h4v1h2v2h1v4h-1v2H8v1H4v-1H2V8H1V4h1V2h2zm1 3v4h2V4z"/></svg><b>One bank for everything</b><span>With Lightman's Currency, votes, shop sales, plot rent and town taxes all go through the same bank accounts.</span></li>
+        <li><svg class="ficon" viewBox="0 0 12 12" width="36" height="36" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M1 2h10v1H1zM7 1h2v3H7zM1 6h10v1H1zM2 5h2v3H2zM1 10h10v1H1zM6 9h2v3H6z"/></svg><b>Settings without restarts</b><span>Change any setting in the config editor and apply it to a running server with one command.</span></li>
+        <li><svg class="ficon" viewBox="0 0 12 12" width="36" height="36" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path fill-rule="evenodd" d="M2 3h4v1h1v1h4v2h-1v1H9V7H7v1H6v1H2V8H1V4h1zm1 2v2h2V5z"/></svg><b>Permission nodes</b><span>Every Townhall command has a LuckPerms node, and its defaults say which commands everyone can use.</span></li>
+        <li><svg class="ficon" viewBox="0 0 12 12" width="36" height="36" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M1 2h3v9H1zM5 3h2v8H5zM8 2h3v9H8z" opacity=".55"/><path d="M4 2h1v1H4zM7 3h1v1H7zM4 10h1v1H4zM7 11h1v-1H7z"/></svg><b>Shows up on your maps</b><span>Charter draws towns, nations and claims on Xaero's World Map, the Minimap and JourneyMap.</span></li>
+        <li><svg class="ficon" viewBox="0 0 12 12" width="36" height="36" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M1 6h2v1h1v1h1V7h1V6h1V5h1V4h1V3h2v2h-1v1H9v1H8v1H7v1H6v1H5v1H3V9H2V8H1z"/></svg><b>Tested in the game</b><span>Each release runs automated in-game tests: 125 across the three mods, covering money, claims and menus.</span></li>
+        <li><svg class="ficon" viewBox="0 0 12 12" width="36" height="36" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M5 1h2v1h1v1h1v4h1v2H2V7h1V3h1V2h1zM5 10h2v1H5z"/></svg><b>Update notices</b><span>NeoForge's update checker tells you in the Mods list when a newer version is out.</span></li>
+      </ul>
+    </section>
 
     <section class="play" aria-labelledby="play-h">
       <div class="play-head">
@@ -386,7 +424,7 @@
       <nav class="side" id="side" aria-label="Guide pages"><h2><a href="/charter"><span class="mini-slot"><img src="/images/charter/logo.png" alt="" width="16" height="16"></span>Charter</a></h2>
 <button class="side-toggle" type="button" aria-expanded="false" aria-controls="side-list"><span>Pages in this guide</span><b>Getting started</b></button>
 <div class="side-list" id="side-list"><ul><li><a href="/charter">Overview</a></li><li><a href="/charter/getting-started" aria-current="page">Getting started</a><ul class="toc" aria-label="On this page"><li><a href="#your-first-town">Your first town</a></li><li><a href="#mail">Mail</a></li><li><a href="#players-without-a-town">Players without a town</a></li><li><a href="#moving-from-flan">Moving from Flan</a></li></ul></li><li><a href="/charter/towns">Towns</a></li><li><a href="/charter/nations">Nations</a></li><li><a href="/charter/plots">Plots</a></li><li><a href="/charter/rules">Rules and protection</a></li><li><a href="/charter/claims">Your own land</a></li><li><a href="/charter/mail">Mail and couriers</a></li><li><a href="/charter/mods">Maps and other mods</a></li><li><a href="/charter/commands">Commands</a></li><li><a href="/charter/configuration">Configuration</a></li><li><a href="/charter/costs">Cost calculator</a></li><li><a href="/charter/faq">Questions and answers</a></li><li><a href="/charter/changelog">Changelog</a></li></ul><p class="other">The <a href="/shopfront">Shopfront</a> and <a href="/townhall">Townhall</a> guides are here too, and so is <a href="/commands">every command</a>.</p></div></nav>
-      <article class="paper" id="paper" data-route="charter/getting-started"><h1 id="getting-started">Getting started</h1>
+      <article class="paper" id="paper" data-route="charter/getting-started"><p class="crumbs" data-mod="Charter"><a href="/charter"><span class="mini-slot"><img src="/images/charter/logo.png" alt="" width="16" height="16"></span>Charter guide</a><span class="sep" aria-hidden="true">›</span><span>Getting started</span><span class="read">1 min read</span></p><h1 id="getting-started">Getting started</h1>
 <p>Put Charter on the server and every client and start the server once. It writes its settings to <code>config/charter-common.toml</code>.</p>
 <p>Before anything else, decide how players will pay. With Lightman&#39;s Currency installed, everything comes out of players&#39; bank accounts. Without it, players pay in emeralds, one emerald for each gold coin&#39;s worth. <a href="/charter/configuration">Configuration</a> explains how to change that rate.</p>
 <h2 id="your-first-town">Your first town <a class="hlink" href="#your-first-town" aria-label="Link to this section">#</a></h2>
@@ -406,19 +444,52 @@
 
 <footer class="foot">
   <div class="foot-about">
+    <a class="brand" href="/"><img src="/assets/brand/voidpulse-96.png" width="26" height="30" alt=""><span>voidpulse</span></a>
     <p>Shopfront, Townhall and Charter are made by voidpulse. Bug reports, questions and ideas are all welcome on Discord, and if the mods help your server, you can chip in on PayPal.</p>
     <p class="foot-btns">
       <a class="btn discord" href="https://discord.com/invite/tg8KJkvxUn" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-discord"/></svg>Join the Discord</a>
       <a class="btn donate" href="https://paypal.me/KameronBENNETT672" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-paypal"/></svg>Donate with PayPal</a>
     </p>
   </div>
-  <nav class="foot-links" aria-label="Footer">
-    <a href="https://www.curseforge.com/minecraft/mc-mods/shopfront" target="_blank" rel="noopener">Shopfront on CurseForge</a>
-    <a href="https://www.curseforge.com/minecraft/mc-mods/townhall" target="_blank" rel="noopener">Townhall on CurseForge</a>
-    <a href="https://www.curseforge.com/minecraft/mc-mods/charter-towns-nations-claims-mail" target="_blank" rel="noopener">Charter on CurseForge</a>
-    <a href="/updates.xml">Updates as RSS</a>
-    <a href="https://github.com/voidpulsaryt/Voidpulsar-Mod-Wiki" target="_blank" rel="noopener">This site on GitHub</a>
+  <nav class="foot-cols" aria-label="Footer">
+    <div>
+      <h2>Guides</h2>
+      <a href="/shopfront"><span class="mini-slot"><img src="/assets/tex/shopfront/logo.png" alt="" width="16" height="16"></span>Shopfront</a>
+      <a href="/townhall"><span class="mini-slot"><img src="/assets/tex/townhall/logo.png" alt="" width="16" height="16"></span>Townhall</a>
+      <a href="/charter"><span class="mini-slot"><img src="/images/charter/logo.png" alt="" width="16" height="16"></span>Charter</a>
+    </div>
+    <div>
+      <h2>Tools</h2>
+      <a href="/commands">Command finder</a>
+      <a href="/config">Config editor</a>
+      <a href="/charter/costs">Cost calculator</a>
+      <a href="/servers">Servers and modpacks</a>
+      <a href="/screens">Screenshots</a>
+    </div>
+    <div>
+      <h2>Download</h2>
+      <a href="https://www.curseforge.com/minecraft/mc-mods/shopfront" target="_blank" rel="noopener">Shopfront on CurseForge</a>
+      <a href="https://www.curseforge.com/minecraft/mc-mods/townhall" target="_blank" rel="noopener">Townhall on CurseForge</a>
+      <a href="https://www.curseforge.com/minecraft/mc-mods/charter-towns-nations-claims-mail" target="_blank" rel="noopener">Charter on CurseForge</a>
+    </div>
+    <div>
+      <h2>More</h2>
+      <a href="/updates">Updates</a>
+      <a href="/updates.xml">Updates as RSS</a>
+      <a href="https://shockbyte.com/partner/voidpulse" target="_blank" rel="noopener">Hosting partner: Shockbyte</a>
+      <a href="https://github.com/voidpulsaryt/Voidpulsar-Mod-Wiki" target="_blank" rel="noopener">This site on GitHub</a>
+    </div>
   </nav>
+  <div class="accent">
+    <span id="accent-l">Site colour</span>
+    <div class="swatches" role="radiogroup" aria-labelledby="accent-l">
+      <button type="button" role="radio" aria-checked="true" data-accent-pick="" style="--c:#b56cff" data-tip="Amethyst"><span class="sr">Amethyst</span></button>
+      <button type="button" role="radio" aria-checked="false" data-accent-pick="emerald" style="--c:#3ddc84" data-tip="Emerald"><span class="sr">Emerald</span></button>
+      <button type="button" role="radio" aria-checked="false" data-accent-pick="redstone" style="--c:#ff5a4e" data-tip="Redstone"><span class="sr">Redstone</span></button>
+      <button type="button" role="radio" aria-checked="false" data-accent-pick="diamond" style="--c:#4fd8e8" data-tip="Diamond"><span class="sr">Diamond</span></button>
+      <button type="button" role="radio" aria-checked="false" data-accent-pick="gold" style="--c:#ffc93c" data-tip="Gold"><span class="sr">Gold</span></button>
+    </div>
+  </div>
   <p class="fine">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
 </footer>
 

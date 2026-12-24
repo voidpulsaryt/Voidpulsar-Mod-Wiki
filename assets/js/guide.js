@@ -59,7 +59,14 @@
         html = html.replace(/<p><strong>(<a href="https:\/\/www\.curseforge\.com[^"]*" target="_blank" rel="noopener")>([^<]*)<\/a><\/strong><\/p>/g, '<p class="dl">$1 class="btn big">$2</a></p>');
         // colour JSON examples: written as ```json, or a plain block that starts with { or [
         html = html.replace(/<pre><code( class="language-json")?>([\s\S]*?)<\/code><\/pre>/g, (m, json, body) => json || /^\s*[{[]/.test(body) ? `<pre><code class="language-json">${colourJSON(body)}</code></pre>` : m);
-        return html + pager(mod, page) + pageMeta(mod, page, updated);
+        return crumbs(mod, page, html) + html + pager(mod, page) + pageMeta(mod, page, updated);
+    }
+    // Above the title: which guide this is, the page, and roughly how long it takes to read.
+    function crumbs(mod, page, html) {
+        const words = stripTags(html).split(/\s+/).filter(Boolean).length;
+        const minutes = Math.max(1, Math.round(words / 220));
+        const here = page === "index" ? "" : `<span class="sep" aria-hidden="true">›</span><span>${esc(pageTitle(mod, page))}</span>`;
+        return `<p class="crumbs" data-mod="${GUIDES[mod][0]}"><a href="/${mod}">${slotHTML(mod)}${GUIDES[mod][0]} guide</a>${here}<span class="read">${minutes} min read</span></p>`;
     }
     // The code arrives already escaped, so quotes are &quot; and entities are skipped whole.
     function colourJSON(code) {
@@ -123,7 +130,7 @@
         }
         return h;
     };
-    const cmdHTML = ([mod, c, what], words) => `<li><button class="cmd" data-mod="${mod}" data-c="${esc(c)}"><code>${marked(c, words)}</code><span class="what">${marked(what, words)}</span><span class="mod">${slotHTML(mod)}${mod}</span></button></li>`;
+    const cmdHTML = ([mod, c, what], words) => `<li><button class="cmd" data-mod="${mod}" data-c="${esc(c)}" data-tip="Click to copy|${esc(what)}"><code>${marked(c, words)}</code><span class="what">${marked(what, words)}</span><span class="mod">${slotHTML(mod)}${mod}</span></button></li>`;
     const shotHTML = ([mod, file, name, about], i) => `<figure class="shot" data-mod="${mod}"><button data-i="${i}" aria-label="Open ${esc(name)} full size"><img src="/images/${file}" alt="${esc(name)}: ${esc(about)}" loading="lazy" width="400" height="250"></button><figcaption><b>${esc(name)}</b> ${esc(about)}</figcaption></figure>`;
     const releaseLink = (r) => `/${r.mod}/changelog#${r.anchor}`;
     const releaseDate = (r) => (r.date ? `<time datetime="${r.date}">${niceDate(r.date)}</time>` : "Before release dates were kept");
