@@ -2,126 +2,126 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
   <title>voidpulse mod updates</title>
-  <link>https://voidpulsar-wiki.vercel.app/updates</link>
-  <atom:link href="https://voidpulsar-wiki.vercel.app/updates.xml" rel="self" type="application/rss+xml"/>
+  <link>https://www.voidpulsemods.dev/updates</link>
+  <atom:link href="https://www.voidpulsemods.dev/updates.xml" rel="self" type="application/rss+xml"/>
   <description>New versions of Shopfront, Townhall and Charter.</description>
   <language>en</language>
   <item>
     <title>Shopfront 1.20.0: Reviews and Settings</title>
-    <link>https://voidpulsar-wiki.vercel.app/shopfront/changelog#shopfront-1200-reviews-and-settings</link>
-    <guid isPermaLink="true">https://voidpulsar-wiki.vercel.app/shopfront/changelog#shopfront-1200-reviews-and-settings</guid>
+    <link>https://www.voidpulsemods.dev/shopfront/changelog#shopfront-1200-reviews-and-settings</link>
+    <guid isPermaLink="true">https://www.voidpulsemods.dev/shopfront/changelog#shopfront-1200-reviews-and-settings</guid>
     <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
     <category>Shopfront</category>
     <description>&lt;p&gt;&lt;/p&gt;&lt;p&gt;In this release: Reviews, Settings and events, Look, Tests.&lt;/p&gt;</description>
   </item>
   <item>
     <title>Townhall 1.4.0: Daily Rewards</title>
-    <link>https://voidpulsar-wiki.vercel.app/townhall/changelog#townhall-140-daily-rewards</link>
-    <guid isPermaLink="true">https://voidpulsar-wiki.vercel.app/townhall/changelog#townhall-140-daily-rewards</guid>
+    <link>https://www.voidpulsemods.dev/townhall/changelog#townhall-140-daily-rewards</link>
+    <guid isPermaLink="true">https://www.voidpulsemods.dev/townhall/changelog#townhall-140-daily-rewards</guid>
     <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
     <category>Townhall</category>
     <description>&lt;p&gt;&lt;/p&gt;&lt;p&gt;In this release: New, Look, Tests.&lt;/p&gt;</description>
   </item>
   <item>
     <title>Charter 1.1.0: Sieges</title>
-    <link>https://voidpulsar-wiki.vercel.app/charter/changelog#charter-110-sieges</link>
-    <guid isPermaLink="true">https://voidpulsar-wiki.vercel.app/charter/changelog#charter-110-sieges</guid>
+    <link>https://www.voidpulsemods.dev/charter/changelog#charter-110-sieges</link>
+    <guid isPermaLink="true">https://www.voidpulsemods.dev/charter/changelog#charter-110-sieges</guid>
     <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
     <category>Charter</category>
     <description>&lt;p&gt;&lt;/p&gt;</description>
   </item>
   <item>
     <title>Charter 1.0.0</title>
-    <link>https://voidpulsar-wiki.vercel.app/charter/changelog#charter-100</link>
-    <guid isPermaLink="true">https://voidpulsar-wiki.vercel.app/charter/changelog#charter-100</guid>
+    <link>https://www.voidpulsemods.dev/charter/changelog#charter-100</link>
+    <guid isPermaLink="true">https://www.voidpulsemods.dev/charter/changelog#charter-100</guid>
     <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
     <category>Charter</category>
     <description>&lt;p&gt;The first release.&lt;/p&gt;&lt;p&gt;In this release: Towns and nations, Plots, Personal claims, Mail, Everything else.&lt;/p&gt;</description>
   </item>
   <item>
     <title>Shopfront 1.19.0: Market Towns</title>
-    <link>https://voidpulsar-wiki.vercel.app/shopfront/changelog#shopfront-1190-market-towns</link>
-    <guid isPermaLink="true">https://voidpulsar-wiki.vercel.app/shopfront/changelog#shopfront-1190-market-towns</guid>
+    <link>https://www.voidpulsemods.dev/shopfront/changelog#shopfront-1190-market-towns</link>
+    <guid isPermaLink="true">https://www.voidpulsemods.dev/shopfront/changelog#shopfront-1190-market-towns</guid>
     <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
     <category>Shopfront</category>
     <description>&lt;p&gt;&lt;/p&gt;&lt;p&gt;In this release: Market towns, Sit on benches, A more detailed Market, Stone furniture, Chipped and Rechiseled, Biomes O' Plenty, Terralith, Structory, Cobblemon, Create, For all of these, A more detailed village market hall, Live config editor.&lt;/p&gt;</description>
   </item>
   <item>
     <title>Townhall 1.3.0</title>
-    <link>https://voidpulsar-wiki.vercel.app/townhall/changelog#townhall-130</link>
-    <guid isPermaLink="true">https://voidpulsar-wiki.vercel.app/townhall/changelog#townhall-130</guid>
+    <link>https://www.voidpulsemods.dev/townhall/changelog#townhall-130</link>
+    <guid isPermaLink="true">https://www.voidpulsemods.dev/townhall/changelog#townhall-130</guid>
     <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
     <category>Townhall</category>
     <description>&lt;p&gt;&lt;/p&gt;&lt;p&gt;In this release: Live config editor.&lt;/p&gt;</description>
   </item>
   <item>
     <title>Shopfront 1.18.0: Village Commerce</title>
-    <link>https://voidpulsar-wiki.vercel.app/shopfront/changelog#shopfront-1180-village-commerce</link>
-    <guid isPermaLink="true">https://voidpulsar-wiki.vercel.app/shopfront/changelog#shopfront-1180-village-commerce</guid>
+    <link>https://www.voidpulsemods.dev/shopfront/changelog#shopfront-1180-village-commerce</link>
+    <guid isPermaLink="true">https://www.voidpulsemods.dev/shopfront/changelog#shopfront-1180-village-commerce</guid>
     <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
     <category>Shopfront</category>
     <description>&lt;p&gt;&lt;/p&gt;&lt;p&gt;In this release: Item values, Shop Terminal, Village markets, Villager supply requests, Settings.&lt;/p&gt;</description>
   </item>
   <item>
     <title>Townhall 1.2.1</title>
-    <link>https://voidpulsar-wiki.vercel.app/townhall/changelog#townhall-121</link>
-    <guid isPermaLink="true">https://voidpulsar-wiki.vercel.app/townhall/changelog#townhall-121</guid>
+    <link>https://www.voidpulsemods.dev/townhall/changelog#townhall-121</link>
+    <guid isPermaLink="true">https://www.voidpulsemods.dev/townhall/changelog#townhall-121</guid>
     <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
     <category>Townhall</category>
     <description>&lt;p&gt;&lt;/p&gt;&lt;p&gt;In this release: Spawn, Fixes.&lt;/p&gt;</description>
   </item>
   <item>
     <title>Townhall 1.2.0</title>
-    <link>https://voidpulsar-wiki.vercel.app/townhall/changelog#townhall-120</link>
-    <guid isPermaLink="true">https://voidpulsar-wiki.vercel.app/townhall/changelog#townhall-120</guid>
+    <link>https://www.voidpulsemods.dev/townhall/changelog#townhall-120</link>
+    <guid isPermaLink="true">https://www.voidpulsemods.dev/townhall/changelog#townhall-120</guid>
     <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
     <category>Townhall</category>
     <description>&lt;p&gt;&lt;/p&gt;&lt;p&gt;In this release: Configurable crate menus, Block management.&lt;/p&gt;</description>
   </item>
   <item>
     <title>Shopfront 1.17.0</title>
-    <link>https://voidpulsar-wiki.vercel.app/shopfront/changelog#shopfront-1170</link>
-    <guid isPermaLink="true">https://voidpulsar-wiki.vercel.app/shopfront/changelog#shopfront-1170</guid>
+    <link>https://www.voidpulsemods.dev/shopfront/changelog#shopfront-1170</link>
+    <guid isPermaLink="true">https://www.voidpulsemods.dev/shopfront/changelog#shopfront-1170</guid>
     <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
     <category>Shopfront</category>
     <description>&lt;p&gt;&lt;/p&gt;&lt;p&gt;In this release: Village markets.&lt;/p&gt;</description>
   </item>
   <item>
     <title>Shopfront 1.16.0</title>
-    <link>https://voidpulsar-wiki.vercel.app/shopfront/changelog#shopfront-1160</link>
-    <guid isPermaLink="true">https://voidpulsar-wiki.vercel.app/shopfront/changelog#shopfront-1160</guid>
+    <link>https://www.voidpulsemods.dev/shopfront/changelog#shopfront-1160</link>
+    <guid isPermaLink="true">https://www.voidpulsemods.dev/shopfront/changelog#shopfront-1160</guid>
     <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
     <category>Shopfront</category>
     <description>&lt;p&gt;&lt;/p&gt;&lt;p&gt;In this release: Wanted board screen, Resetting the Market keeps traders' goods safe.&lt;/p&gt;</description>
   </item>
   <item>
     <title>Shopfront 1.15.0</title>
-    <link>https://voidpulsar-wiki.vercel.app/shopfront/changelog#shopfront-1150</link>
-    <guid isPermaLink="true">https://voidpulsar-wiki.vercel.app/shopfront/changelog#shopfront-1150</guid>
+    <link>https://www.voidpulsemods.dev/shopfront/changelog#shopfront-1150</link>
+    <guid isPermaLink="true">https://www.voidpulsemods.dev/shopfront/changelog#shopfront-1150</guid>
     <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
     <category>Shopfront</category>
     <description>&lt;p&gt;&lt;/p&gt;&lt;p&gt;In this release: Wanted board (buy orders), Price check, Promoted shops, Resetting the Market world (admins), Also new, Fixes.&lt;/p&gt;</description>
   </item>
   <item>
     <title>Shopfront 1.14.0</title>
-    <link>https://voidpulsar-wiki.vercel.app/shopfront/changelog#shopfront-1140</link>
-    <guid isPermaLink="true">https://voidpulsar-wiki.vercel.app/shopfront/changelog#shopfront-1140</guid>
+    <link>https://www.voidpulsemods.dev/shopfront/changelog#shopfront-1140</link>
+    <guid isPermaLink="true">https://www.voidpulsemods.dev/shopfront/changelog#shopfront-1140</guid>
     <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
     <category>Shopfront</category>
     <description>&lt;p&gt;&lt;/p&gt;&lt;p&gt;In this release: Four ways into every plot, Merged shops look like one shop, Rent discount for merged shops, Notes.&lt;/p&gt;</description>
   </item>
   <item>
     <title>Shopfront 1.13.0</title>
-    <link>https://voidpulsar-wiki.vercel.app/shopfront/changelog#shopfront-1130</link>
-    <guid isPermaLink="true">https://voidpulsar-wiki.vercel.app/shopfront/changelog#shopfront-1130</guid>
+    <link>https://www.voidpulsemods.dev/shopfront/changelog#shopfront-1130</link>
+    <guid isPermaLink="true">https://www.voidpulsemods.dev/shopfront/changelog#shopfront-1130</guid>
     <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
     <category>Shopfront</category>
     <description>&lt;p&gt;&lt;/p&gt;&lt;p&gt;In this release: Merged plots, Districts, Fixes.&lt;/p&gt;</description>
   </item>
   <item>
     <title>Shopfront 1.12.0</title>
-    <link>https://voidpulsar-wiki.vercel.app/shopfront/changelog#shopfront-1120</link>
-    <guid isPermaLink="true">https://voidpulsar-wiki.vercel.app/shopfront/changelog#shopfront-1120</guid>
+    <link>https://www.voidpulsemods.dev/shopfront/changelog#shopfront-1120</link>
+    <guid isPermaLink="true">https://www.voidpulsemods.dev/shopfront/changelog#shopfront-1120</guid>
     <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
     <category>Shopfront</category>
     <description>&lt;p&gt;&lt;/p&gt;&lt;p&gt;In this release: Shop reviews, Open and closed, Shop of the Week, Display Pedestal.&lt;/p&gt;</description>

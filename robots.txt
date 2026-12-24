@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://voidpulsar-wiki.vercel.app/sitemap.xml
+Sitemap: https://www.voidpulsemods.dev/sitemap.xml

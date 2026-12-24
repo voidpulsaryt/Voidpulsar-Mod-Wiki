@@ -276,7 +276,7 @@
   ];
 
   const SITE: Site = {
-    url: "https://voidpulsar-wiki.vercel.app", // change this if the site moves, then rebuild
+    url: "https://www.voidpulsemods.dev", // change this if the site moves, then rebuild
     name: "voidpulse",
     repo: "https://github.com/voidpulsaryt/Voidpulsar-Mod-Wiki",
     discord: "https://discord.com/invite/tg8KJkvxUn",

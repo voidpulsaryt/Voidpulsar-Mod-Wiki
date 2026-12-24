@@ -1,6 +1,6 @@
 # Voidpulsar Mod Wiki
 
-The guides for my three NeoForge 1.21.1 mods, **Shopfront**, **Townhall** and **Charter**. You can read them here on GitHub, but they're nicer at **[voidpulsar-wiki.vercel.app](https://voidpulsar-wiki.vercel.app)**, which also has a command finder, a config editor and a screenshot gallery.
+The guides for my three NeoForge 1.21.1 mods, **Shopfront**, **Townhall** and **Charter**. You can read them here on GitHub, but they're nicer at **[www.voidpulsemods.dev](https://www.voidpulsemods.dev)**, which also has a command finder, a config editor and a screenshot gallery.
 
 [![Join the Discord](https://img.shields.io/badge/Discord-Join%20the%20server-5865F2?logo=discord&logoColor=white)](https://discord.com/invite/tg8KJkvxUn)
 [![Donate with PayPal](https://img.shields.io/badge/PayPal-Support%20development-00457C?logo=paypal&logoColor=white)](https://paypal.me/KameronBENNETT672)
@@ -21,7 +21,7 @@ Voting with a built-in Votifier listener, crates with a spinning reel, and over 
 
 ### [Charter](charter/README.md)
 
-![Charter](https://voidpulsar-wiki.vercel.app/images/curseforge/charter/banner-hero.png)
+![Charter](https://www.voidpulsemods.dev/images/curseforge/charter/banner-hero.png)
 
 Towny-style towns and nations, claims for players who don't want a town (so you can drop Flan), and a post office with a postman who brings your mail. Towns show on Xaero's maps and JourneyMap. [Watch the trailer](https://youtu.be/pphCfeWQfTs).
 
@@ -76,7 +76,7 @@ That compiles the TypeScript and builds every page. Every address, like `/townha
 
 ## Adding a server or modpack
 
-`LISTINGS` in `src/data.ts` is the list on [/servers](https://voidpulsar-wiki.vercel.app/servers). Copy an entry, fill it in (the fields are explained in `src/types.d.ts`), then run `npm run site`. Servers with an address show whether they're online, using the free [mcsrvstat.us](https://mcsrvstat.us) service.
+`LISTINGS` in `src/data.ts` is the list on [/servers](https://www.voidpulsemods.dev/servers). Copy an entry, fill it in (the fields are explained in `src/types.d.ts`), then run `npm run site`. Servers with an address show whether they're online, using the free [mcsrvstat.us](https://mcsrvstat.us) service.
 
 ## Releasing a new version
 

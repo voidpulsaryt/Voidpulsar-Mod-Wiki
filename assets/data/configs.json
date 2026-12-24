@@ -1676,12 +1676,12 @@
      {
       "key": "editorUrl",
       "about": "The web page /townhall editor links to. Change it only if you host your own copy of the config editor.",
-      "default": "https://voidpulsar-wiki.vercel.app/config",
+      "default": "https://www.voidpulsemods.dev/config",
       "raw": [
        "The web page /townhall editor links to. Change it only if you host your own copy of the config editor."
       ],
       "type": "string",
-      "value": "https://voidpulsar-wiki.vercel.app/config"
+      "value": "https://www.voidpulsemods.dev/config"
      }
     ]
    }
@@ -2397,12 +2397,12 @@
      {
       "key": "editorUrl",
       "about": "The web page /shopfront editor links to. Change it only if you host your own copy of the config editor.",
-      "default": "https://voidpulsar-wiki.vercel.app/config",
+      "default": "https://www.voidpulsemods.dev/config",
       "raw": [
        "The web page /shopfront editor links to. Change it only if you host your own copy of the config editor."
       ],
       "type": "string",
-      "value": "https://voidpulsar-wiki.vercel.app/config"
+      "value": "https://www.voidpulsemods.dev/config"
      }
     ]
    }
@@ -3659,12 +3659,12 @@
      {
       "key": "editorUrl",
       "about": "The web page /charter editor links to. Change it only if you host your own copy of the config editor.",
-      "default": "https://voidpulsar-wiki.vercel.app/config",
+      "default": "https://www.voidpulsemods.dev/config",
       "raw": [
        "The web page /charter editor links to. Change it only if you host your own copy of the config editor."
       ],
       "type": "string",
-      "value": "https://voidpulsar-wiki.vercel.app/config"
+      "value": "https://www.voidpulsemods.dev/config"
      }
     ]
    },
