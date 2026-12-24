@@ -328,10 +328,13 @@
     </div>
   </dialog>
 
-  <section id="view-missing" class="view" hidden>
+  <section id="view-missing" class="view death" hidden>
     <div class="page-head">
-      <h1>There's no page here</h1>
-      <p>The address might be mistyped, or the page has moved. One of these might be what you were after:</p>
+      <h1>You fell out of the world!</h1>
+      <p class="score">Score: <b>404</b></p>
+      <p>There's no page at this address. It might be mistyped, or the page has moved.</p>
+      <p class="death-btns"><button class="btn big" type="button" id="respawn">Respawn</button> <a class="btn big" href="/">Title screen</a></p>
+      <p>Or try one of these:</p>
       <ul class="missing-links">
         <li><a href="/shopfront">The Shopfront guide</a></li>
         <li><a href="/townhall">The Townhall guide</a></li>
@@ -344,7 +347,7 @@
 
   <section id="view-docs" class="view">
     <div class="docs">
-      <nav class="side" id="side" aria-label="Guide pages"><h2><a href="/charter">Charter</a></h2>
+      <nav class="side" id="side" aria-label="Guide pages"><h2><a href="/charter"><span class="mini-slot"><img src="/images/charter/logo.png" alt="" width="16" height="16"></span>Charter</a></h2>
 <button class="side-toggle" type="button" aria-expanded="false" aria-controls="side-list"><span>Pages in this guide</span><b>Rules and protection</b></button>
 <div class="side-list" id="side-list"><ul><li><a href="/charter">Overview</a></li><li><a href="/charter/getting-started">Getting started</a></li><li><a href="/charter/towns">Towns</a></li><li><a href="/charter/nations">Nations</a></li><li><a href="/charter/plots">Plots</a></li><li><a href="/charter/rules" aria-current="page">Rules and protection</a><ul class="toc" aria-label="On this page"><li><a href="#who-may-do-what">Who may do what</a></li><li><a href="#town-switches">Town switches</a></li><li><a href="#trusted-players-and-outlaws">Trusted players and outlaws</a></li><li><a href="#jail">Jail</a></li><li><a href="#pvp">PvP</a></li><li><a href="#homes">Homes</a></li></ul></li><li><a href="/charter/claims">Your own land</a></li><li><a href="/charter/mail">Mail and couriers</a></li><li><a href="/charter/mods">Maps and other mods</a></li><li><a href="/charter/commands">Commands</a></li><li><a href="/charter/configuration">Configuration</a></li><li><a href="/charter/costs">Cost calculator</a></li><li><a href="/charter/faq">Questions and answers</a></li><li><a href="/charter/changelog">Changelog</a></li></ul><p class="other">The <a href="/shopfront">Shopfront</a> and <a href="/townhall">Townhall</a> guides are here too, and so is <a href="/commands">every command</a>.</p></div></nav>
       <article class="paper" id="paper" data-route="charter/rules"><h1 id="rules-and-protection">Rules and protection</h1>
@@ -412,6 +415,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"><img src="/assets/brand/voidpulse-96.png" alt=""><b></b><span></span></div>
 <div class="tip" id="tip" hidden></div>
+<button class="to-top" id="to-top" type="button" aria-label="Back to the top" hidden><svg viewBox="0 0 10 10" width="20" height="20" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M4 1h2v1h1v1h1v1h1v2H7V5H6v4H4V5H3v1H1V4h1V3h1V2h1z"/></svg></button>
 <dialog class="zoom" id="zoom" aria-label="Picture"><img id="zoom-img" alt=""><p id="zoom-cap"></p></dialog>
 
 <script src="/assets/js/vendor/marked.min.js"></script>

@@ -328,10 +328,13 @@
     </div>
   </dialog>
 
-  <section id="view-missing" class="view" hidden>
+  <section id="view-missing" class="view death" hidden>
     <div class="page-head">
-      <h1>There's no page here</h1>
-      <p>The address might be mistyped, or the page has moved. One of these might be what you were after:</p>
+      <h1>You fell out of the world!</h1>
+      <p class="score">Score: <b>404</b></p>
+      <p>There's no page at this address. It might be mistyped, or the page has moved.</p>
+      <p class="death-btns"><button class="btn big" type="button" id="respawn">Respawn</button> <a class="btn big" href="/">Title screen</a></p>
+      <p>Or try one of these:</p>
       <ul class="missing-links">
         <li><a href="/shopfront">The Shopfront guide</a></li>
         <li><a href="/townhall">The Townhall guide</a></li>
@@ -344,7 +347,7 @@
 
   <section id="view-docs" class="view">
     <div class="docs">
-      <nav class="side" id="side" aria-label="Guide pages"><h2><a href="/shopfront">Shopfront</a></h2>
+      <nav class="side" id="side" aria-label="Guide pages"><h2><a href="/shopfront"><span class="mini-slot"><img src="/assets/tex/shopfront/logo.png" alt="" width="16" height="16"></span>Shopfront</a></h2>
 <button class="side-toggle" type="button" aria-expanded="false" aria-controls="side-list"><span>Pages in this guide</span><b>Commands</b></button>
 <div class="side-list" id="side-list"><ul><li><a href="/shopfront">Overview</a></li><li><a href="/shopfront/getting-started">Getting started</a></li><li><a href="/shopfront/furniture">Shop furniture</a></li><li><a href="/shopfront/the-market">The Market</a></li><li><a href="/shopfront/running-a-shop">Running a shop</a></li><li><a href="/shopfront/advertising">Advertising</a></li><li><a href="/shopfront/trading">Trading between players</a></li><li><a href="/shopfront/village-commerce">Village commerce</a></li><li><a href="/shopfront/commands" aria-current="page">Commands</a><ul class="toc" aria-label="On this page"><li><a href="#travel-and-plots">Travel and plots</a></li><li><a href="#running-a-shop">Running a shop</a></li><li><a href="#trading">Trading</a></li><li><a href="#shop-terminal">Shop Terminal</a></li><li><a href="#operators">Operators</a></li></ul></li><li><a href="/shopfront/configuration">Configuration</a></li><li><a href="/shopfront/data-packs">Data packs</a></li><li><a href="/shopfront/admin">Server admin</a></li><li><a href="/shopfront/mod-support">Other mods</a></li><li><a href="/shopfront/faq">Questions and answers</a></li><li><a href="/shopfront/changelog">Changelog</a></li></ul><p class="other">The <a href="/townhall">Townhall</a> and <a href="/charter">Charter</a> guides are here too, and so is <a href="/commands">every command</a>.</p></div></nav>
       <article class="paper" id="paper" data-route="shopfront/commands"><h1 id="commands">Commands</h1>
@@ -627,6 +630,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"><img src="/assets/brand/voidpulse-96.png" alt=""><b></b><span></span></div>
 <div class="tip" id="tip" hidden></div>
+<button class="to-top" id="to-top" type="button" aria-label="Back to the top" hidden><svg viewBox="0 0 10 10" width="20" height="20" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M4 1h2v1h1v1h1v1h1v2H7V5H6v4H4V5H3v1H1V4h1V3h1V2h1z"/></svg></button>
 <dialog class="zoom" id="zoom" aria-label="Picture"><img id="zoom-img" alt=""><p id="zoom-cap"></p></dialog>
 
 <script src="/assets/js/vendor/marked.min.js"></script>

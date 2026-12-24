@@ -188,6 +188,16 @@
     readProgress();
   }
 
+  /* Back to the top, once you're well down a long page */
+
+  const up = $("#to-top");
+  if (up) {
+    const check = () => { up.hidden = scrollY < 1400; };
+    addEventListener("scroll", check, { passive: true });
+    up.addEventListener("click", () => { scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); $("#main").focus({ preventScroll: true }); });
+    check();
+  }
+
   /* Tooltips: data-tip="Title|line" */
 
   const tip = $("#tip");

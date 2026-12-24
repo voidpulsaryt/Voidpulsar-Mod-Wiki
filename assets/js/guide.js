@@ -75,6 +75,10 @@
 
   const sectionsOf = (html) => [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?) <a class="hlink"/g)].map((m) => [m[1], stripTags(m[2])]);
 
+  // Each mod's icon, shown in a small inventory slot next to its name
+  const ICONS = { shopfront: "/assets/tex/shopfront/logo.png", townhall: "/assets/tex/townhall/logo.png", charter: "/images/charter/logo.png" };
+  const slotHTML = (mod) => (ICONS[mod.toLowerCase()] ? `<span class="mini-slot"><img src="${ICONS[mod.toLowerCase()]}" alt="" width="16" height="16"></span>` : "");
+
   function sideHTML(mod, page, sections) {
     const [title, pages] = GUIDES[mod];
     const toc = sections?.length >= 3
@@ -85,13 +89,29 @@
       return `<li><a href="${guidePath(mod, p)}"${here ? ' aria-current="page"' : ""}>${t}</a>${here ? toc : ""}</li>`;
     }).join("");
     const others = MODS.filter((m) => m !== mod).map((m) => `<a href="/${m}">${GUIDES[m][0]}</a>`).join(" and ");
-    return `<h2><a href="/${mod}">${title}</a></h2>
+    return `<h2><a href="/${mod}">${slotHTML(mod)}${title}</a></h2>
 <button class="side-toggle" type="button" aria-expanded="false" aria-controls="side-list"><span>Pages in this guide</span><b>${esc(pageTitle(mod, page))}</b></button>
 <div class="side-list" id="side-list"><ul>${items}</ul><p class="other">The ${others} guides are here too, and so is <a href="/commands">every command</a>.</p></div>`;
   }
 
-  const cmdHTML = ([mod, c, what]) =>
-    `<li><button class="cmd" data-mod="${mod}" data-c="${esc(c)}"><code>${esc(c)}</code><span class="what">${esc(what)}</span><span class="mod">${mod}</span></button></li>`;
+  // Mark the words someone searched for. Matches are found in the plain text and each piece is
+  // escaped on its own, so a search can never cut into an escaped character.
+  const marked = (text, words) => {
+    if (!Array.isArray(words) || !words.length) return esc(text);
+    const low = text.toLowerCase(), hit = new Array(text.length).fill(false);
+    for (const w of words) for (let at = low.indexOf(w); w && at !== -1; at = low.indexOf(w, at + 1)) hit.fill(true, at, at + w.length);
+    let h = "", run = "";
+    for (let k = 0; k <= text.length; k++) {
+      if (k === text.length || (k > 0 && hit[k] !== hit[k - 1])) {
+        h += hit[k - 1] ? `<mark>${esc(run)}</mark>` : esc(run);
+        run = "";
+      }
+      if (k < text.length) run += text[k];
+    }
+    return h;
+  };
+  const cmdHTML = ([mod, c, what], words) =>
+    `<li><button class="cmd" data-mod="${mod}" data-c="${esc(c)}"><code>${marked(c, words)}</code><span class="what">${marked(what, words)}</span><span class="mod">${slotHTML(mod)}${mod}</span></button></li>`;
 
   const shotHTML = ([mod, file, name, about], i) =>
     `<figure class="shot" data-mod="${mod}"><button data-i="${i}" aria-label="Open ${esc(name)} full size"><img src="/images/${file}" alt="${esc(name)}: ${esc(about)}" loading="lazy" width="400" height="250"></button><figcaption><b>${esc(name)}</b> ${esc(about)}</figcaption></figure>`;
@@ -102,12 +122,13 @@
   const newsHTML = (r) =>
     `<li data-mod="${r.name}"><a href="${releaseLink(r)}"><b>${r.name} ${r.version}</b>${r.title ? ` ${esc(r.title)}` : ""}</a><span>${releaseDate(r)}</span></li>`;
 
-  const releaseHTML = (r) => `<article class="release" data-mod="${r.name}">
-<h2><a href="${releaseLink(r)}">${r.name} ${r.version}</a>${r.title ? ` <span>${esc(r.title)}</span>` : ""}</h2>
+  // used with Array.map, so it can tell whether this is the newest release of its mod
+  const releaseHTML = (r, i, all) => `<article class="release" data-mod="${r.name}">
+<h2>${slotHTML(r.mod)}<a href="${releaseLink(r)}">${r.name} ${r.version}</a>${r.title ? ` <span>${esc(r.title)}</span>` : ""}${all && all.findIndex((x) => x.mod === r.mod) === i ? ' <em class="latest-tag">Latest</em>' : ""}</h2>
 <p class="when">${releaseDate(r)}</p>
 ${r.intro ? `<p>${r.intro}</p>` : ""}
 ${r.parts.length ? `<p class="parts">In this release: ${r.parts.map(esc).join(", ")}.</p>` : ""}
 </article>`;
 
-  Object.assign(VP, { newsHTML, releaseHTML, esc, stripTags, slug, guidePath, guideFile, pageTitle, docTitle, cleanMarkdown, finishGuideHTML, sectionsOf, sideHTML, cmdHTML, shotHTML });
+  Object.assign(VP, { slotHTML, marked, newsHTML, releaseHTML, esc, stripTags, slug, guidePath, guideFile, pageTitle, docTitle, cleanMarkdown, finishGuideHTML, sectionsOf, sideHTML, cmdHTML, shotHTML });
 })(typeof window !== "undefined" ? window : globalThis);

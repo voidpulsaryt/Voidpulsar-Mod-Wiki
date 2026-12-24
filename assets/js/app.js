@@ -43,7 +43,7 @@
     if (list.length === CMDS.length) count = `${list.length} commands`;
     if (!list.length) count = `Nothing matches "${q}". A shorter word might, like "tp" or "shop".`;
     $("#cmd-count").textContent = count;
-    $("#cmds").innerHTML = list.map(VP.cmdHTML).join("");
+    $("#cmds").innerHTML = list.map((cmd) => VP.cmdHTML(cmd, words)).join("");
   }
 
   function setUpCommands() {
@@ -176,6 +176,7 @@
     return !sub || GUIDES[top][1].some(([p]) => p === sub);
   }
 
+  let shownOnce = false;
   function route() {
     const parts = partsOf(location.pathname);
     const anchor = decodeURIComponent(location.hash.slice(1));
@@ -193,6 +194,14 @@
     else if (GUIDES[top]) view = "docs";
 
     for (const v of VIEWS) $(`#view-${v}`).hidden = v !== view;
+    // a short stepped fade when the page changes (not on the first load)
+    if (shownOnce && !reducedMotion) {
+      const el = $(`#view-${view}`);
+      el.classList.remove("enter");
+      void el.offsetWidth;
+      el.classList.add("enter");
+    }
+    shownOnce = true;
     $("#cfg-phonebar").hidden = view !== "config";
     setUp(view);
     closeMenu();
@@ -218,7 +227,9 @@
     scrollToAnchor(anchor);
   }
 
+  let moves = 0;   // pages opened inside the site, so Respawn knows whether "back" stays here
   function go(url, replace = false) {
+    if (!replace) moves++;
     history[replace ? "replaceState" : "pushState"](null, "", url);
     route();
     if (!replace) $("#main").focus({ preventScroll: true });
@@ -464,6 +475,10 @@
     if (view === "screens") setUpScreens();
     if (view === "updates") setUpUpdates();
   }
+
+  // The 404 page's Respawn goes back where you came from, or home if there's nowhere to go back to.
+  $("#respawn").addEventListener("click", () => (moves > 0 ? history.back() : go("/")));
+  document.addEventListener("animationend", (e) => e.target.classList?.contains("view") && e.target.classList.remove("enter"));
 
   setUpSearch();
   setUpPhone();

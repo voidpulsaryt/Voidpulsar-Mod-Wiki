@@ -284,6 +284,41 @@ code { font-size: .88em; }
 .page-head p { max-width: 62ch; margin: 0; }
 .missing-links { line-height: 2.1; font-weight: 700; }
 
+/* The 404 page, as the game's death screen */
+.death { min-height: calc(100vh - 60px); background: linear-gradient(#5a0000a6, #9b0000b3 60%, #3a0000cc); text-align: center; }
+.death .page-head { padding-top: clamp(72px, 14vh, 160px); }
+.death h1 { font-size: clamp(48px, 7vw, 92px); text-shadow: .05em .05em 0 #3e0000; }
+.death p { margin-inline: auto; color: #ffe0e0; }
+.death .score { margin: 6px auto 18px; color: #fff; font: 400 28px var(--head); text-shadow: 2px 2px 0 #3e0000; }
+.death .score b { color: var(--splash); font-weight: 400; }
+.death-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 26px auto 30px !important; }
+.death-btns .btn { min-width: 220px; }
+.death .missing-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; margin: 6px 0 0; padding: 0; list-style: none; }
+.death .missing-links a { color: #fff; }
+
+/* Pages fade in when you move between them */
+.view.enter { animation: enter .24s steps(4); }
+@keyframes enter { from { opacity: 0; transform: translateY(6px); } }
+
+/* A mod's icon in a little inventory slot */
+.mini-slot { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 8px; vertical-align: -5px; background: #1a1528; box-shadow: inset 2px 2px 0 #000000a6, inset -2px -2px 0 #ffffff1f; }
+.mini-slot img { width: 16px; height: 16px; image-rendering: pixelated; }
+.side h2 .mini-slot { width: 30px; height: 30px; vertical-align: -6px; }
+.side h2 .mini-slot img { width: 20px; height: 20px; }
+.release h2 .mini-slot { width: 32px; height: 32px; margin-right: 12px; vertical-align: -4px; }
+.release h2 .mini-slot img { width: 22px; height: 22px; }
+.latest-tag { margin-left: 8px; padding: 2px 8px 3px; vertical-align: 5px; background: var(--m, var(--pulse)); color: var(--void); font: 400 17px var(--head); font-style: normal; box-shadow: inset -2px -2px 0 #00000040, inset 2px 2px 0 #ffffff59; }
+.cmd mark { background: #ffff5533; color: var(--splash); }
+
+/* Back to the top */
+.to-top {
+  position: fixed; right: 18px; bottom: 18px; z-index: 35; display: grid; place-items: center; width: 46px; height: 46px; padding: 0;
+  border: 2px solid #000; background: var(--stone); color: var(--ink); cursor: pointer;
+  box-shadow: inset 2px 2px 0 var(--hi), inset -2px -3px 0 var(--lo), 0 6px 18px #0009;
+}
+.to-top:hover { border-color: var(--halo); background: var(--stone-hover); }
+.to-top:active { transform: translateY(1px); }
+
 .seg { display: inline-flex; border: 2px solid #000; }
 .seg button {
   padding: 7px 14px 8px; border: 0; background: var(--stone); color: var(--soft); font: 400 20px var(--head); cursor: pointer;
@@ -633,6 +668,7 @@ code { font-size: .88em; }
   .pulse { animation: none; clip-path: none; }
   .toast, .xp i, .mod-pic img { transition: none; }
   .burst { display: none; }
+  .view.enter { animation: none; }
 }
 
 
@@ -702,6 +738,7 @@ code { font-size: .88em; }
 @media (max-width: 800px) {
   .cfg-grid { grid-template-columns: 1fr; }
   .cfg-out { position: static; max-height: 70vh; scroll-margin-top: 70px; }
+  .to-top { bottom: 84px; }
   .cfg-phonebar { position: sticky; bottom: 0; z-index: 30; display: flex; gap: 10px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--void); }
   .cfg-phonebar[hidden] { display: none; }
   .cfg-phonebar .btn { flex: 1; padding: 12px; }

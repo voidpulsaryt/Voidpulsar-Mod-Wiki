@@ -328,10 +328,13 @@
     </div>
   </dialog>
 
-  <section id="view-missing" class="view" hidden>
+  <section id="view-missing" class="view death" hidden>
     <div class="page-head">
-      <h1>There's no page here</h1>
-      <p>The address might be mistyped, or the page has moved. One of these might be what you were after:</p>
+      <h1>You fell out of the world!</h1>
+      <p class="score">Score: <b>404</b></p>
+      <p>There's no page at this address. It might be mistyped, or the page has moved.</p>
+      <p class="death-btns"><button class="btn big" type="button" id="respawn">Respawn</button> <a class="btn big" href="/">Title screen</a></p>
+      <p>Or try one of these:</p>
       <ul class="missing-links">
         <li><a href="/shopfront">The Shopfront guide</a></li>
         <li><a href="/townhall">The Townhall guide</a></li>
@@ -344,7 +347,7 @@
 
   <section id="view-docs" class="view">
     <div class="docs">
-      <nav class="side" id="side" aria-label="Guide pages"><h2><a href="/shopfront">Shopfront</a></h2>
+      <nav class="side" id="side" aria-label="Guide pages"><h2><a href="/shopfront"><span class="mini-slot"><img src="/assets/tex/shopfront/logo.png" alt="" width="16" height="16"></span>Shopfront</a></h2>
 <button class="side-toggle" type="button" aria-expanded="false" aria-controls="side-list"><span>Pages in this guide</span><b>Questions and answers</b></button>
 <div class="side-list" id="side-list"><ul><li><a href="/shopfront">Overview</a></li><li><a href="/shopfront/getting-started">Getting started</a></li><li><a href="/shopfront/furniture">Shop furniture</a></li><li><a href="/shopfront/the-market">The Market</a></li><li><a href="/shopfront/running-a-shop">Running a shop</a></li><li><a href="/shopfront/advertising">Advertising</a></li><li><a href="/shopfront/trading">Trading between players</a></li><li><a href="/shopfront/village-commerce">Village commerce</a></li><li><a href="/shopfront/commands">Commands</a></li><li><a href="/shopfront/configuration">Configuration</a></li><li><a href="/shopfront/data-packs">Data packs</a></li><li><a href="/shopfront/admin">Server admin</a></li><li><a href="/shopfront/mod-support">Other mods</a></li><li><a href="/shopfront/faq" aria-current="page">Questions and answers</a><ul class="toc" aria-label="On this page"><li><a href="#does-shopfront-work-without-lightmans-currency">Does Shopfront work without Lightman's Currency?</a></li><li><a href="#do-players-need-it-installed-or-just-the-server">Do players need it installed, or just the server?</a></li><li><a href="#how-do-i-turn-a-piece-of-furniture-into-a-shop">How do I turn a piece of furniture into a shop?</a></li><li><a href="#how-do-players-get-to-the-market">How do players get to the Market?</a></li><li><a href="#what-happens-when-a-plots-rent-runs-out">What happens when a plot's rent runs out?</a></li><li><a href="#why-dont-i-see-village-markets">Why don't I see village markets?</a></li><li><a href="#how-do-players-get-a-shop-terminal">How do players get a Shop Terminal?</a></li><li><a href="#can-players-make-money-by-buying-from-the-terminal-and-selling-it-back">Can players make money by buying from the terminal and selling it back?</a></li><li><a href="#how-are-shop-terminal-prices-worked-out">How are Shop Terminal prices worked out?</a></li><li><a href="#does-it-work-with-flan-claims">Does it work with Flan claims?</a></li><li><a href="#does-it-work-with-chipped-or-rechiseled">Does it work with Chipped or Rechiseled?</a></li><li><a href="#does-it-work-with-biomes-o-plenty-terralith-structory-cobblemon-or-create">Does it work with Biomes O' Plenty, Terralith, Structory, Cobblemon or Create?</a></li><li><a href="#is-there-stone-furniture">Is there stone furniture?</a></li><li><a href="#does-it-work-with-townhall">Does it work with Townhall?</a></li><li><a href="#can-i-change-settings-without-restarting-the-server">Can I change settings without restarting the server?</a></li><li><a href="#can-players-sit-on-benches">Can players sit on benches?</a></li></ul></li><li><a href="/shopfront/changelog">Changelog</a></li></ul><p class="other">The <a href="/townhall">Townhall</a> and <a href="/charter">Charter</a> guides are here too, and so is <a href="/commands">every command</a>.</p></div></nav>
       <article class="paper" id="paper" data-route="shopfront/faq"><h1 id="questions-and-answers">Questions and answers</h1>
@@ -406,6 +409,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"><img src="/assets/brand/voidpulse-96.png" alt=""><b></b><span></span></div>
 <div class="tip" id="tip" hidden></div>
+<button class="to-top" id="to-top" type="button" aria-label="Back to the top" hidden><svg viewBox="0 0 10 10" width="20" height="20" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M4 1h2v1h1v1h1v1h1v2H7V5H6v4H4V5H3v1H1V4h1V3h1V2h1z"/></svg></button>
 <dialog class="zoom" id="zoom" aria-label="Picture"><img id="zoom-img" alt=""><p id="zoom-cap"></p></dialog>
 
 <script src="/assets/js/vendor/marked.min.js"></script>
