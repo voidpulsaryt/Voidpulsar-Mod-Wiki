@@ -233,6 +233,11 @@
         $("#cfg-phonebar").hidden = view !== "config";
         setUp(view);
         closeMenu();
+        // the Guides and Tools buttons show which group the open page belongs to
+        const costs = top === "charter" && sub === "costs";
+        $('.dd[data-dd="guides"] .dd-btn').classList.toggle("here", view === "docs" && !costs);
+        $('.dd[data-dd="tools"] .dd-btn').classList.toggle("here", ["commands", "config", "screens"].includes(view) || costs);
+        closeDropdowns();
         for (const a of $$(".links a")) {
             if (a.getAttribute("href") === "/" + (top || ""))
                 a.setAttribute("aria-current", "page");
@@ -573,6 +578,52 @@
     // The 404 page's Respawn goes back where you came from, or home if there's nowhere to go back to.
     $("#respawn").addEventListener("click", () => (moves > 0 ? history.back() : go("/")));
     document.addEventListener("animationend", (e) => at(e).classList?.contains("view") && at(e).classList.remove("enter"));
+    /* The Guides and Tools menus: hover with a mouse, otherwise tap or click. Esc closes. */
+    function closeDropdowns(except) {
+        for (const d of $$(".dd")) {
+            if (d === except)
+                continue;
+            d.classList.remove("open");
+            $(".dd-btn", d).setAttribute("aria-expanded", "false");
+        }
+    }
+    function setUpDropdowns() {
+        const phoneMenu = matchMedia("(max-width: 900px)");
+        const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
+        const shut = (d) => { d.classList.remove("open"); $(".dd-btn", d).setAttribute("aria-expanded", "false"); };
+        const open = (d) => { closeDropdowns(d); d.classList.add("open"); $(".dd-btn", d).setAttribute("aria-expanded", "true"); };
+        for (const d of $$(".dd")) {
+            const btn = $(".dd-btn", d);
+            let hoveredAt = 0, leave;
+            btn.addEventListener("click", () => {
+                // a click straight after the pointer opened it means "open", not "close again"
+                if (d.classList.contains("open") && Date.now() - hoveredAt > 500)
+                    shut(d);
+                else
+                    open(d);
+            });
+            if (mouse) {
+                d.addEventListener("pointerenter", () => {
+                    clearTimeout(leave);
+                    if (phoneMenu.matches || d.classList.contains("open"))
+                        return;
+                    hoveredAt = Date.now();
+                    open(d);
+                });
+                // only this menu closes, so moving across to the next one leaves that one open
+                d.addEventListener("pointerleave", () => { leave = setTimeout(() => shut(d), 200); });
+            }
+            d.addEventListener("click", (e) => at(e).closest("a") && closeDropdowns());
+        }
+        document.addEventListener("click", (e) => !at(e).closest(".dd") && closeDropdowns());
+        document.addEventListener("keydown", (e) => {
+            const opened = $$(".dd").find((d) => d.classList.contains("open"));
+            if (e.key === "Escape" && opened) {
+                closeDropdowns();
+                $(".dd-btn", opened).focus();
+            }
+        });
+    }
     // Filter buttons show how many each one has: commands, screenshots and servers.
     function countFilters() {
         const counts = [
@@ -593,6 +644,7 @@
     }
     setUpSearch();
     setUpPhone();
+    setUpDropdowns();
     countFilters();
     homeServers();
     route();

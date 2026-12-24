@@ -49,13 +49,39 @@
   <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-menu"><span class="bars" aria-hidden="true"></span>Menu</button>
   <div class="menu" id="site-menu">
     <nav class="links" aria-label="Main">
-      <a href="/shopfront">Shopfront</a>
-      <a href="/townhall">Townhall</a>
-      <a href="/charter">Charter</a>
-      <a href="/commands">Commands</a>
-      <a href="/config">Config<span class="lg"> editor</span></a>
+      <div class="dd" data-dd="guides">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-guides">Guides</button>
+        <div class="dd-panel dd-guides" id="dd-guides">
+          <div class="dd-col" style="--m: var(--shop)">
+            <a class="dd-mod" href="/shopfront"><span class="slot"><img src="/assets/tex/shopfront/logo.png" alt="" width="32" height="32"></span><b>Shopfront</b><span>Shops you build, a Market dimension and market towns</span><small>Version <b data-ver="shopfront">1.20.0</b></small></a>
+            <a href="/shopfront/getting-started">Getting started</a>
+            <a href="/shopfront/commands">Commands</a>
+            <a href="/shopfront/configuration">Configuration</a>
+          </div>
+          <div class="dd-col" style="--m: var(--hall)">
+            <a class="dd-mod" href="/townhall"><span class="slot"><img src="/assets/tex/townhall/logo.png" alt="" width="32" height="32"></span><b>Townhall</b><span>Votes, crates, daily rewards and server commands</span><small>Version <b data-ver="townhall">1.4.0</b></small></a>
+            <a href="/townhall/getting-started">Getting started</a>
+            <a href="/townhall/commands">Commands</a>
+            <a href="/townhall/configuration">Configuration</a>
+          </div>
+          <div class="dd-col" style="--m: var(--charter)">
+            <a class="dd-mod" href="/charter"><span class="slot"><img src="/images/charter/logo.png" alt="" width="32" height="32"></span><b>Charter</b><span>Towns, nations, claims, sieges and mail</span><small>Version <b data-ver="charter">1.1.0</b></small></a>
+            <a href="/charter/getting-started">Getting started</a>
+            <a href="/charter/commands">Commands</a>
+            <a href="/charter/configuration">Configuration</a>
+          </div>
+        </div>
+      </div>
+      <div class="dd" data-dd="tools">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-tools">Tools</button>
+        <div class="dd-panel dd-tools" id="dd-tools">
+          <a class="dd-tool" href="/commands"><svg viewBox="0 0 12 12" width="28" height="28" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M1 2h10v8H1zM2 3v6h8V3z"/><path d="M3 4h1v1h1v1H4v1H3V6h1V5H3zM6 7h3v1H6z"/></svg><b>Command finder</b><span>Every command, searchable. Click one to copy it.</span></a>
+          <a class="dd-tool" href="/config"><svg viewBox="0 0 12 12" width="28" height="28" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M1 2h10v1H1zM7 1h2v3H7zM1 6h10v1H1zM2 5h2v3H2zM1 10h10v1H1zM6 9h2v3H6z"/></svg><b>Config editor</b><span>Every setting, with switches. Apply without a restart.</span></a>
+          <a class="dd-tool" href="/charter/costs"><svg viewBox="0 0 12 12" width="28" height="28" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M2 1h8v10H2zM3 2v2h6V2zM3 5h2v2H3zM7 5h2v2H7zM3 8h2v2H3zM7 8h2v2H7z" fill-rule="evenodd"/></svg><b>Cost calculator</b><span>What a Charter town costs to run on your server.</span></a>
+          <a class="dd-tool" href="/screens"><svg viewBox="0 0 12 12" width="28" height="28" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path fill-rule="evenodd" d="M1 2h10v8H1zm1 1v6h8V3z"/><path d="M3 8l2-3 1 2 1-1 2 2zM7 4h1v1H7z"/></svg><b>Screenshots</b><span>Pictures of all three mods, taken in the game.</span></a>
+        </div>
+      </div>
       <a href="/servers">Servers</a>
-      <a href="/screens">Screenshots</a>
       <a href="/updates">Updates</a>
     </nav>
     <div class="cta">

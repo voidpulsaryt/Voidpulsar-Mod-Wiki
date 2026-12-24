@@ -107,6 +107,47 @@ code { font-size: .88em; }
 .links a { padding: 8px 7px; color: var(--soft); font: 400 20px var(--head); text-decoration: none; white-space: nowrap; }
 .links a:hover { color: var(--ink); }
 .links a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -3px 0 var(--pulse); }
+
+/* Guides and Tools menus in the top bar */
+.dd { position: relative; }
+.dd-btn { display: inline-flex; align-items: center; gap: 7px; padding: 8px 8px; border: 0; background: none; color: var(--soft); font: 400 20px var(--head); cursor: pointer; }
+.dd-btn::after { content: ""; border: 5px solid transparent; border-top-color: currentColor; transform: translateY(3px); }
+.dd.open .dd-btn::after { transform: translateY(-2px) rotate(180deg); }
+.dd-btn:hover, .dd.open .dd-btn { color: var(--ink); }
+.dd-btn.here { color: var(--ink); box-shadow: inset 0 -3px 0 var(--pulse); }
+.dd-panel {
+  display: none; position: absolute; top: calc(100% + 12px); left: -12px; z-index: 50; gap: 10px; padding: 12px;
+  border: 2px solid transparent; background: linear-gradient(var(--tip-bg), var(--tip-bg)) padding-box, linear-gradient(var(--tip-a), var(--tip-b)) border-box;
+  outline: 2px solid #040208; box-shadow: 0 18px 40px #000a;
+}
+/* a gap the pointer can cross between the button and the menu */
+.dd-panel::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; }
+.dd.open .dd-panel { display: grid; animation: dd-in .14s steps(3); }
+@keyframes dd-in { from { opacity: 0; transform: translateY(-6px); } }
+.dd-panel a { padding: 0; font: 15px/1.4 var(--text); white-space: normal; }
+.dd-panel a[aria-current="page"] { box-shadow: none; }
+.dd-guides { grid-template-columns: repeat(3, 232px); }
+.dd-col { display: grid; align-content: start; gap: 2px; }
+.dd-col > a:not(.dd-mod) { padding: 5px 10px; color: var(--soft); }
+.dd-col > a:not(.dd-mod):hover { color: var(--m); background: #ffffff0a; }
+.dd-mod {
+  display: grid; grid-template-columns: 1fr 44px; gap: 0 10px; margin-bottom: 6px; padding: 10px 10px 11px 12px !important; border: 2px solid #000;
+  background: color-mix(in srgb, var(--m) 10%, var(--panel)); color: var(--soft); box-shadow: inset 2px 2px 0 #ffffff14, inset -2px -2px 0 #00000059;
+}
+.dd-panel .dd-mod:hover { border-color: var(--m); color: var(--ink); }
+.dd-mod > b { grid-column: 1; color: var(--m); font: 400 25px/1 var(--head); }
+.dd-mod > span:not(.slot) { grid-column: 1; margin-top: 3px; font-size: 13.5px; line-height: 1.35; }
+.dd-mod small { grid-column: 1; margin-top: 3px; color: var(--muted); font-size: 12.5px; }
+.dd-mod small b { color: var(--ink); font-weight: 400; }
+.dd-mod .slot { grid-column: 2; grid-row: 1 / span 3; align-self: center; display: grid; place-items: center; width: 44px; height: 44px; background: #1a1528; box-shadow: inset 2px 2px 0 #000000a6, inset -2px -2px 0 #ffffff1f; }
+.dd-mod .slot img { width: 28px; height: 28px; image-rendering: pixelated; }
+.dd-tools { grid-template-columns: 1fr; width: 340px; gap: 2px; }
+.dd-tool { display: grid; grid-template-columns: 40px 1fr; gap: 0 12px; align-items: center; padding: 9px 10px !important; color: var(--soft); }
+.dd-tool svg { grid-row: span 2; width: 40px; height: 40px; padding: 6px; color: var(--pulse); background: #1a1528; box-shadow: inset 2px 2px 0 #000000a6, inset -2px -2px 0 #ffffff1f; }
+.dd-tool b { color: var(--ink); font: 400 21px/1.1 var(--head); }
+.dd-tool span { font-size: 13.5px; }
+.dd-tool:hover { background: #ffffff0a; }
+.dd-tool:hover b { color: var(--halo); }
 .cta { display: flex; gap: 8px; }
 .cta .btn { padding: 5px 12px 6px; font-size: 19px; }
 .search-btn {
@@ -828,15 +869,16 @@ code { font-size: .88em; }
 
 /* Narrower screens */
 
-@media (max-width: 1340px) {
-  .links .lg { display: none; }
-}
-
 @media (max-width: 1100px) {
+  .dd-guides { grid-template-columns: repeat(3, 200px); }
   .feats-grid ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* the hero's text takes the full width and the three mod cards sit in a row under it */
   .hero-in { grid-template-columns: 1fr; padding-top: 104px; }
   .hero-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1000px) {
+  .dd-guides { left: -150px; }
 }
 
 @media (max-width: 1240px) {
@@ -871,7 +913,7 @@ code { font-size: .88em; }
   .cfg-toc { display: none; }
 }
 
-@media (max-width: 1240px) {
+@media (max-width: 900px) {
   /* below this the links no longer fit on one line, so they go behind the Menu button */
   .bar { gap: 8px; }
   .brand { margin-right: auto; }
@@ -892,8 +934,17 @@ code { font-size: .88em; }
   .menu .links { flex-direction: column; gap: 0; margin: 0 0 14px; }
   .menu .links a { padding: 11px 4px; border-bottom: 1px solid var(--line); font-size: 23px; }
   .menu .links a[aria-current="page"] { padding-left: 12px; box-shadow: inset 2px 0 0 var(--pulse); }
-  .menu .links .lg { display: inline; }
   .menu .cta .btn { flex: 1; padding: 12px; }
+  .menu .dd-btn { padding: 16px 4px 6px; color: var(--muted); font-size: 18px; pointer-events: none; }
+  .menu .dd-btn::after { display: none; }
+  .menu .dd-btn.here { box-shadow: none; }
+  .menu .dd-panel { display: grid; position: static; grid-template-columns: 1fr; width: auto; padding: 0 0 6px; border: 0; outline: 0; background: none; box-shadow: none; animation: none; }
+  .menu .dd-panel::before { display: none; }
+  .menu .dd-col > a:not(.dd-mod), .menu .dd-tool span, .menu .dd-mod small { display: none; }
+  .menu .dd-panel a { border-bottom: 0; font-size: 15px; }
+  .menu .dd-mod { margin: 0 0 6px; }
+  .menu .dd-tool { padding: 8px 4px !important; }
+  .menu .dd-tool svg { width: 34px; height: 34px; }
 }
 
 @media (max-width: 900px) {
