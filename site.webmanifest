@@ -1,0 +1,19 @@
+{
+  "name": "voidpulse: Shopfront, Townhall and Charter",
+  "short_name": "voidpulse",
+  "description": "Guides, commands and tools for the Shopfront, Townhall and Charter Minecraft mods.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#07060d",
+  "theme_color": "#07060d",
+  "icons": [
+    { "src": "/assets/brand/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/assets/brand/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Find a command", "url": "/commands", "icons": [{ "src": "/assets/brand/app-192.png", "sizes": "192x192" }] },
+    { "name": "Config editor", "url": "/config", "icons": [{ "src": "/assets/brand/app-192.png", "sizes": "192x192" }] },
+    { "name": "Servers", "url": "/servers", "icons": [{ "src": "/assets/brand/app-192.png", "sizes": "192x192" }] }
+  ]
+}

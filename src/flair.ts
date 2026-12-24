@@ -337,6 +337,29 @@
     });
   }
 
+  /* Trailers play in a pop-up instead of leaving for YouTube (the link still works without the script) */
+
+  const video = $<HTMLDialogElement>("#video");
+  if (video) {
+    const frame = $(".video-frame", video)!;
+    document.addEventListener("click", (e) => {
+      const link = at(e).closest<HTMLAnchorElement>("a[data-video]");
+      if (!link || (e as MouseEvent).ctrlKey || (e as MouseEvent).metaKey) return;
+      e.preventDefault();
+      const f = document.createElement("iframe");
+      f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(link.dataset.video!)}?autoplay=1&rel=0`;
+      f.title = link.dataset.title || "Trailer";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      frame.replaceChildren(f);
+      video.showModal();
+    });
+    // closing stops the video, since the player is removed
+    video.addEventListener("close", () => frame.replaceChildren());
+    $("#video-close")!.addEventListener("click", () => video.close());
+    video.addEventListener("click", (e) => e.target === video && video.close());
+  }
+
   /* Guide pictures open full size */
 
   const zoom = $<HTMLDialogElement>("#zoom");

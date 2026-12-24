@@ -231,7 +231,9 @@ for (const [mod, [name, list]] of Object.entries(GUIDES)) {
       path, view: "docs", mod, page, html, description, modified: updated,
       file: page === "index" ? `${mod}/index.html` : `${mod}/${page}.html`,
       title: VP.docTitle(mod, page, h1),
-      image: existsSync(join(ROOT, `assets/og/${mod}.png`)) ? `/assets/og/${mod}.png` : home,
+      // each guide page has its own card (tools/og-pages.py); the overview uses the mod's card
+      image: page !== "index" && existsSync(join(ROOT, `assets/og/${mod}/${page}.jpg`)) ? `/assets/og/${mod}/${page}.jpg`
+        : existsSync(join(ROOT, `assets/og/${mod}.png`)) ? `/assets/og/${mod}.png` : home,
       type: page === "index" ? "website" : "article",
       ld: [ld, breadcrumbs(trail)],
     });

@@ -426,6 +426,65 @@
             index = [];
         }
     }
+    /* Typos: a word that appears nowhere is swapped for the nearest word that does */
+    let corpus = "", vocab = null;
+    function buildVocab() {
+        const all = [...(index ?? []).map((e) => `${e.h} ${e.t} ${e.x}`), ...CMDS.map(([, c, what]) => `${c} ${what}`)].join(" ").toLowerCase();
+        corpus = all;
+        vocab = new Map();
+        for (const w of all.match(/[a-z][a-z0-9'-]{2,}/g) ?? [])
+            vocab.set(w, (vocab.get(w) ?? 0) + 1);
+    }
+    // Edit distance where swapping two neighbouring letters counts as one mistake ("seige" is one away from "siege").
+    function distance(a, b, max) {
+        if (Math.abs(a.length - b.length) > max)
+            return max + 1;
+        const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+        for (let j = 1; j <= b.length; j++)
+            d[0][j] = j;
+        for (let i = 1; i <= a.length; i++) {
+            let best = Infinity;
+            for (let j = 1; j <= b.length; j++) {
+                const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+                d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+                if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1])
+                    d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+                best = Math.min(best, d[i][j]);
+            }
+            if (best > max)
+                return max + 1;
+        }
+        return d[a.length][b.length];
+    }
+    function fixTypos(words) {
+        if (!vocab)
+            buildVocab();
+        let changed = false;
+        const fixed = words.map((w) => {
+            if (w.length < 3 || corpus.includes(w))
+                return w;
+            const max = w.length <= 4 ? 1 : 2;
+            let best = "", bestD = max + 1, bestLonger = false, bestN = 0;
+            for (const [v, n] of vocab) {
+                const d = distance(w, v, max);
+                if (d > max)
+                    continue;
+                // on a tie, a word at least as long wins (people drop letters more than they add them), then the commoner one
+                const longer = v.length >= w.length;
+                if (d < bestD || (d === bestD && (longer && !bestLonger || longer === bestLonger && n > bestN))) {
+                    best = v;
+                    bestD = d;
+                    bestLonger = longer;
+                    bestN = n;
+                }
+            }
+            if (!best)
+                return w;
+            changed = true;
+            return best;
+        });
+        return { fixed, changed };
+    }
     function snippet(text, words) {
         const low = text.toLowerCase();
         const first = Math.min(...words.map((w) => low.indexOf(w)).filter((i) => i >= 0));
@@ -437,7 +496,8 @@
     }
     function search() {
         const q = $("#search-q").value.trim().toLowerCase();
-        const words = q.split(/\s+/).filter(Boolean);
+        const typed = q.split(/\s+/).filter(Boolean);
+        const { fixed: words, changed } = index ? fixTypos(typed) : { fixed: typed, changed: false };
         const out = $("#search-results");
         const hint = $("#search-hint");
         if (!words.length) {
@@ -468,14 +528,15 @@
         hitAt = 0;
         hint.hidden = hits.length > 0;
         hint.textContent = hits.length ? "" : `Nothing found for "${q}". Fewer or shorter words might help.`;
-        out.innerHTML = hits.map((h, i) => `<li role="option" id="hit-${i}" aria-selected="${i === 0}"><a href="${h.href}"><span class="where">${h.where}</span><b>${h.title}</b><span class="text">${h.text}</span></a></li>`).join("");
+        const note = changed && hits.length ? `<li class="fix" role="presentation">Showing results for <b>${esc(words.join(" "))}</b></li>` : "";
+        out.innerHTML = note + hits.map((h, i) => `<li role="option" id="hit-${i}" aria-selected="${i === 0}"><a href="${h.href}"><span class="where">${h.where}</span><b>${h.title}</b><span class="text">${h.text}</span></a></li>`).join("");
         $("#search-q").setAttribute("aria-activedescendant", hits.length ? "hit-0" : "");
     }
     function moveHit(by) {
         if (!hits.length)
             return;
         hitAt = (hitAt + by + hits.length) % hits.length;
-        $$("#search-results li").forEach((li, i) => li.setAttribute("aria-selected", String(i === hitAt)));
+        $$("#search-results li[role=option]").forEach((li, i) => li.setAttribute("aria-selected", String(i === hitAt)));
         $(`#hit-${hitAt}`).scrollIntoView({ block: "nearest" });
         $("#search-q").setAttribute("aria-activedescendant", "hit-" + hitAt);
     }

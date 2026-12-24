@@ -56,6 +56,7 @@ tools/page.html                   the page every address starts from
 tools/build.mjs                   compiles src/, builds the HTML pages, search index and sitemap
 tools/config-schema.py            makes configs.json from the mods' .toml files
 tools/og-images.py                draws the link-preview images and icons
+tools/og-pages.py                 draws a link-preview card for every guide page
 updates.xml                       RSS feed of every release (built)
 update/<modid>.json               NeoForge update-checker files (built)
 ```
