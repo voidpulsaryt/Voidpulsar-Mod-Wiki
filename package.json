@@ -1,7 +1,7 @@
 {
   "name": "voidpulse-wiki",
   "private": true,
-  "description": "Guides for Shopfront, Townhall and Charter. Static pages built from src/ and the guides' Markdown.",
+  "description": "Guides for Shopfront, Townhall, Charter and Void Sovereign. Static pages built from src/ and the guides' Markdown.",
   "scripts": {
     "compile": "tsc -p .",
     "watch": "tsc -p . --watch",

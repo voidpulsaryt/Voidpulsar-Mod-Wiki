@@ -24,6 +24,7 @@
   --shop: #ffc21a;
   --hall: #5fd6c5;
   --charter: #ff8f7a;
+  --sovereign: #ff5fc8;
   --discord: #5865f2;
   --xp: #80ff20;
   --splash: #ffff55;
@@ -126,7 +127,7 @@ code { font-size: .88em; }
 @keyframes dd-in { from { opacity: 0; transform: translateY(-6px); } }
 .dd-panel a { padding: 0; font: 15px/1.4 var(--text); white-space: normal; }
 .dd-panel a[aria-current="page"] { box-shadow: none; }
-.dd-guides { grid-template-columns: repeat(3, 232px); }
+.dd-guides { grid-template-columns: repeat(4, 212px); }
 .dd-col { display: grid; align-content: start; gap: 2px; }
 .dd-col > a:not(.dd-mod) { padding: 5px 10px; color: var(--soft); }
 .dd-col > a:not(.dd-mod):hover { color: var(--m); background: #ffffff0a; }
@@ -452,6 +453,7 @@ code { font-size: .88em; }
 [data-mod="Shopfront"] { --m: var(--shop); }
 [data-mod="Townhall"] { --m: var(--hall); }
 [data-mod="Charter"] { --m: var(--charter); }
+[data-mod="Void Sovereign"] { --m: var(--sovereign); }
 
 .finder { max-width: 1100px; margin: 0 auto; padding: 0 var(--gutter); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 #cmd-q, #perm-q, #blk-q { flex: 1 1 280px; font-size: 17px; }
@@ -923,11 +925,11 @@ html.menu-open { overflow: hidden; }
 /* Narrower screens */
 
 @media (max-width: 1100px) {
-  .dd-guides { grid-template-columns: repeat(3, 200px); }
+  .dd-guides { grid-template-columns: repeat(2, 232px); }
   .feats-grid ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  /* the hero's text takes the full width and the three mod cards sit in a row under it */
+  /* the hero's text takes the full width and the mod cards sit in two rows under it */
   .hero-in { grid-template-columns: 1fr; padding-top: 104px; }
-  .hero-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 1000px) {

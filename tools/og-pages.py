@@ -13,6 +13,7 @@ MODS = {
     "shopfront": ("#ffc21a", "assets/tex/shopfront/logo.png", "images/shopfront/market-town-stone.webp"),
     "townhall": ("#5fd6c5", "assets/tex/townhall/logo.png", "images/townhall/00-six-crate-models.webp"),
     "charter": ("#ff8f7a", "images/charter/logo.png", "images/charter/walking-into-a-town.webp"),
+    "voidsovereign": ("#ff5fc8", "assets/tex/voidsovereign/logo.png", "images/voidsovereign/the-avatar.webp"),
 }
 
 CSS = f"""@font-face{{font-family:H;src:url(file://{W}/assets/fonts/jersey-10-latin-400-normal.woff2)}}

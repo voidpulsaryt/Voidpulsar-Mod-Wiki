@@ -1,6 +1,6 @@
 # Voidpulsar Mod Wiki
 
-The guides for my three NeoForge 1.21.1 mods, **Shopfront**, **Townhall** and **Charter**. You can read them here on GitHub, but they're nicer at **[www.voidpulsemods.dev](https://www.voidpulsemods.dev)**, which also has a command finder, a config editor and a screenshot gallery.
+The guides for my NeoForge 1.21.1 mods, **Shopfront**, **Townhall**, **Charter** and **Void Sovereign**. You can read them here on GitHub, but they're nicer at **[www.voidpulsemods.dev](https://www.voidpulsemods.dev)**, which also has a command finder, a config editor and a screenshot gallery.
 
 [![Join the Discord](https://img.shields.io/badge/Discord-Join%20the%20server-5865F2?logo=discord&logoColor=white)](https://discord.com/invite/tg8KJkvxUn)
 [![Donate with PayPal](https://img.shields.io/badge/PayPal-Support%20development-00457C?logo=paypal&logoColor=white)](https://paypal.me/KameronBENNETT672)
@@ -25,9 +25,15 @@ Voting with a built-in Votifier listener, crates with a spinning reel, and over 
 
 Towny-style towns and nations, claims for players who don't want a town (so you can drop Flan), and a post office with a postman who brings your mail. Towns show on Xaero's maps and JourneyMap. [Watch the trailer](https://youtu.be/pphCfeWQfTs).
 
+### [Void Sovereign](voidsovereign/README.md)
+
+![Void Sovereign](https://www.voidpulsemods.dev/images/curseforge/voidsovereign/banner-hero.png)
+
+An add-on for Tensura: Reincarnated with one new race that only one player per server can hold: four evolutions, a domain expansion, a dimension with a throne, 3D weapons and armor, and a colossus that guards them.
+
 ## Using them together
 
-Each one works alone. With Lightman's Currency installed, all three share the same bank accounts, so money from votes, crates, shops and town taxes ends up in one place. Townhall's votes and crates can pay a Shopfront plot's rent or promote a shop. Charter keeps Shopfront's shops open to visitors inside towns, leaves the Market dimension alone, and stops Townhall homes being set on land you're not allowed into.
+Each one works alone (Void Sovereign needs Tensura: Reincarnated). With Lightman's Currency installed, Shopfront, Townhall and Charter share the same bank accounts, so money from votes, crates, shops and town taxes ends up in one place. Townhall's votes and crates can pay a Shopfront plot's rent or promote a shop. Charter keeps Shopfront's shops open to visitors inside towns, leaves the Market dimension alone, and stops Townhall homes being set on land you're not allowed into.
 
 Shopfront and Townhall support Flan. Charter replaces it, and can import your Flan claims.
 
@@ -40,7 +46,7 @@ Questions, bug reports and ideas go on the [Discord](https://discord.com/invite/
 It's plain HTML and CSS, with the scripts written in TypeScript and compiled to plain JavaScript. Vercel serves it straight from this repo. There's no framework.
 
 ```
-charter/, shopfront/, townhall/   the guides, as Markdown, plus the HTML pages built from them
+charter/, shopfront/, townhall/, voidsovereign/   the guides, as Markdown, plus the HTML pages built from them
 assets/css/site.css               all the styling
 src/types.d.ts                    the shapes the scripts share: guides, commands, releases, listings
 src/data.ts                       guide page lists, every command, the screenshots, servers and modpacks, links and versions

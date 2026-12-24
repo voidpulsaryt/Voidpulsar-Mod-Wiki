@@ -1,7 +1,7 @@
 // Shapes shared by the site's scripts. Each script is a plain <script> in the page, so instead of
 // imports they meet on one global object, VP: data.ts fills in the lists and guide.ts the helpers.
 
-type ModName = "Shopfront" | "Townhall" | "Charter";
+type ModName = "Shopfront" | "Townhall" | "Charter" | "Void Sovereign";
 
 /** [page file name, title in the sidebar] */
 type GuidePage = [page: string, title: string];
@@ -18,7 +18,7 @@ interface Listing {
   name: string;
   /** one or two sentences, in the owner's words */
   about: string;
-  /** which of the three mods it runs; leave empty if not known */
+  /** which of the mods it runs; leave empty if not known */
   mods: ModName[];
   /** for servers: the address players join with */
   address?: string;
@@ -39,6 +39,7 @@ interface Site {
   discord: string;
   paypal: string;
   versions: Record<string, string>;
+  /** a mod without a page here isn't on CurseForge yet */
   curseforge: Record<string, string>;
   trailers: Record<string, string>;
 }

@@ -20,6 +20,7 @@
     shopfront: "Shopfront guide: shop furniture and a Market dimension for Lightman's Currency",
     townhall: "Townhall guide: voting, crates and server commands for NeoForge",
     charter: "Charter guide: towns, nations, claims and mail for NeoForge",
+    voidsovereign: "Void Sovereign guide: a one-of-a-kind race for Tensura: Reincarnated",
   };
   const docTitle = (mod: string, page: string, h1: string) => (page === "index" ? OVERVIEW_TITLES[mod] : `${h1}: ${GUIDES[mod][0]} guide`);
 
@@ -67,14 +68,14 @@
   }
 
   // Above the title: which guide this is, the page, and roughly how long it takes to read.
-  /** Guide pages that also have a Spanish version under /es/ (the same for each mod). */
+  /** Guide pages that also have a Spanish version under /es/ (the same for each mod except Void Sovereign, which has none yet). */
   const SPANISH = ["index", "getting-started"];
 
   function crumbs(mod: string, page: string, html: string) {
     const words = stripTags(html).split(/\s+/).filter(Boolean).length;
     const minutes = Math.max(1, Math.round(words / 220));
     const here = page === "index" ? "" : `<span class="sep" aria-hidden="true">›</span><span>${esc(pageTitle(mod, page))}</span>`;
-    const es = SPANISH.includes(page) ? `<a class="lang" href="/es/${mod}${page === "index" ? "" : "/" + page}" hreflang="es" lang="es">En español</a>` : "";
+    const es = SPANISH.includes(page) && mod !== "voidsovereign" ? `<a class="lang" href="/es/${mod}${page === "index" ? "" : "/" + page}" hreflang="es" lang="es">En español</a>` : "";
     return `<p class="crumbs" data-mod="${GUIDES[mod][0]}"><a href="/${mod}">${slotHTML(mod)}${GUIDES[mod][0]} guide</a>${here}<span class="read">${minutes} min read</span>${es}</p>`;
   }
 
@@ -106,8 +107,9 @@
   const sectionsOf = (html: string): [string, string][] => [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?) <a class="hlink"/g)].map((m) => [m[1], stripTags(m[2])]);
 
   // Each mod's icon, shown in a small inventory slot next to its name
-  const ICONS: Record<string, string> = { shopfront: "/assets/tex/shopfront/logo.png", townhall: "/assets/tex/townhall/logo.png", charter: "/images/charter/logo.png" };
-  const slotHTML = (mod: string) => (ICONS[mod.toLowerCase()] ? `<span class="mini-slot"><img src="${ICONS[mod.toLowerCase()]}" alt="" width="16" height="16"></span>` : "");
+  const ICONS: Record<string, string> = { shopfront: "/assets/tex/shopfront/logo.png", townhall: "/assets/tex/townhall/logo.png", charter: "/images/charter/logo.png", voidsovereign: "/assets/tex/voidsovereign/logo.png" };
+  const iconOf = (mod: string) => ICONS[mod.toLowerCase().replace(/ /g, "")];
+  const slotHTML = (mod: string) => (iconOf(mod) ? `<span class="mini-slot"><img src="${iconOf(mod)}" alt="" width="16" height="16"></span>` : "");
 
   function sideHTML(mod: string, page: string, sections?: [string, string][]) {
     const [title, pages] = GUIDES[mod];
@@ -118,7 +120,7 @@
       const here = p === page;
       return `<li><a href="${guidePath(mod, p)}"${here ? ' aria-current="page"' : ""}>${t}</a>${here ? toc : ""}</li>`;
     }).join("");
-    const others = MODS.filter((m) => m !== mod).map((m) => `<a href="/${m}">${GUIDES[m][0]}</a>`).join(" and ");
+    const others = MODS.filter((m) => m !== mod).map((m) => `<a href="/${m}">${GUIDES[m][0]}</a>`).join(", ").replace(/, ([^,]*)$/, " and $1");
     return `<h2><a href="/${mod}">${slotHTML(mod)}${title}</a></h2>
 <button class="side-toggle" type="button" aria-expanded="false" aria-controls="side-list"><span>Pages in this guide</span><b>${esc(pageTitle(mod, page))}</b></button>
 <div class="side-list" id="side-list"><ul>${items}</ul><p class="other">The ${others} guides are here too, and so is <a href="/commands">every command</a>.</p></div>`;
