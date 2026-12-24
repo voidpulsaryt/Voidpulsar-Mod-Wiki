@@ -414,10 +414,21 @@ code { font-size: .88em; }
 .hlink { margin-left: 8px; color: var(--muted); font-weight: 400; text-decoration: none; opacity: 0; }
 .paper h2:hover .hlink, .paper h3:hover .hlink, .hlink:focus { opacity: 1; }
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 56px 0 0; padding-top: 24px; border-top: 2px solid; border-image: var(--dash) 1; }
-.pager a { display: block; padding: 12px 0; color: var(--ink); font: 400 23px var(--head); text-decoration: none; }
-.pager a:hover { color: var(--halo); }
+.pager a {
+  display: block; padding: 12px 16px 13px; border: 2px solid #000; background: var(--stone); color: var(--ink); font: 400 23px var(--head); text-decoration: none;
+  box-shadow: inset 2px 2px 0 var(--hi), inset -2px -3px 0 var(--lo);
+}
+.pager a:hover { border-color: var(--halo); background: var(--stone-hover); color: #fff; }
+.pager .prev small::before { content: "< "; }
+.pager .next small::after { content: " >"; }
 .pager small { display: block; color: var(--muted); font: 400 14px var(--text); }
 .pager .next { text-align: right; }
+.paper .dl { margin: 22px 0; }
+.paper .dl .btn { text-decoration: none; }
+.j-k { color: var(--halo); }
+.j-s { color: #8fe3a6; }
+.j-n { color: #ffd479; }
+.j-w { color: var(--hall); }
 .page-meta { margin: 16px 0 0; color: var(--muted); font-size: 14.5px; }
 
 
@@ -600,7 +611,15 @@ code { font-size: .88em; }
 .search-results b { display: block; font-size: 17px; }
 .search-results .text { display: block; margin-top: 2px; font-size: 14.5px; color: var(--soft); }
 .search-results mark { background: #b56cff4d; color: var(--ink); }
-.search-hint { margin: 0; padding: 14px 18px 18px; color: var(--muted); }
+.search-hint { display: grid; gap: 14px; margin: 0; padding: 14px 18px 18px; color: var(--muted); }
+.search-hint .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.search-hint button {
+  padding: 3px 10px 4px; border: 2px solid #000; background: var(--stone); color: var(--soft); font: 400 18px var(--head); cursor: pointer;
+  box-shadow: inset 2px 2px 0 var(--hi), inset -2px -2px 0 var(--lo);
+}
+.search-hint button:hover { border-color: var(--halo); color: #fff; }
+.search-hint kbd { display: inline-block; min-width: 24px; margin-right: 3px; padding: 0 5px; border: 2px solid #000; background: var(--stone); color: var(--ink); font-size: 12.5px; text-align: center; box-shadow: inset -2px -2px 0 var(--lo); }
+@media (pointer: coarse) { .search-hint .keys { display: none; } }
 
 
 /* Footer and toast */

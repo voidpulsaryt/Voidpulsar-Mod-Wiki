@@ -371,14 +371,14 @@
 <p>Already used Votifier? Drop your old keys into <code>config/townhall/votifier/</code> and the lists keep working.</p>
 <h2 id="votesjson">votes.json <a class="hlink" href="#votesjson" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-json">{
-  &quot;sites&quot;: [{&quot;name&quot;: &quot;PlanetMinecraft&quot;, &quot;url&quot;: &quot;https://...&quot;}],
-  &quot;broadcast&quot;: &quot;&amp;6{player} &amp;evoted on &amp;6{service}&amp;e! &amp;7(/vote)&quot;,
-  &quot;perVote&quot;: [ {&quot;type&quot;: &quot;key&quot;, &quot;crate&quot;: &quot;vote&quot;, &quot;count&quot;: 1}, {&quot;type&quot;: &quot;money&quot;, &quot;amount&quot;: &quot;5i&quot;} ],
-  &quot;offlineVotes&quot;: true,
-  &quot;duplicateMinutes&quot;: 5,
-  &quot;streaks&quot;: { &quot;graceHours&quot;: 36, &quot;rewards&quot;: { &quot;7&quot;: [ ], &quot;30&quot;: [ ] } },
-  &quot;party&quot;: { &quot;every&quot;: 50, &quot;rewards&quot;: [ ], &quot;bossbar&quot;: &quot;vote&quot;, &quot;bossbarSeconds&quot;: 30 },
-  &quot;reminder&quot;: { &quot;minutes&quot;: 60, &quot;onJoin&quot;: true }
+  <span class="j-k">&quot;sites&quot;</span>: [{<span class="j-k">&quot;name&quot;</span>: <span class="j-s">&quot;PlanetMinecraft&quot;</span>, <span class="j-k">&quot;url&quot;</span>: <span class="j-s">&quot;https://...&quot;</span>}],
+  <span class="j-k">&quot;broadcast&quot;</span>: <span class="j-s">&quot;&amp;6{player} &amp;evoted on &amp;6{service}&amp;e! &amp;7(/vote)&quot;</span>,
+  <span class="j-k">&quot;perVote&quot;</span>: [ {<span class="j-k">&quot;type&quot;</span>: <span class="j-s">&quot;key&quot;</span>, <span class="j-k">&quot;crate&quot;</span>: <span class="j-s">&quot;vote&quot;</span>, <span class="j-k">&quot;count&quot;</span>: <span class="j-n">1</span>}, {<span class="j-k">&quot;type&quot;</span>: <span class="j-s">&quot;money&quot;</span>, <span class="j-k">&quot;amount&quot;</span>: <span class="j-s">&quot;5i&quot;</span>} ],
+  <span class="j-k">&quot;offlineVotes&quot;</span>: <span class="j-w">true</span>,
+  <span class="j-k">&quot;duplicateMinutes&quot;</span>: <span class="j-n">5</span>,
+  <span class="j-k">&quot;streaks&quot;</span>: { <span class="j-k">&quot;graceHours&quot;</span>: <span class="j-n">36</span>, <span class="j-k">&quot;rewards&quot;</span>: { <span class="j-k">&quot;7&quot;</span>: [ ], <span class="j-k">&quot;30&quot;</span>: [ ] } },
+  <span class="j-k">&quot;party&quot;</span>: { <span class="j-k">&quot;every&quot;</span>: <span class="j-n">50</span>, <span class="j-k">&quot;rewards&quot;</span>: [ ], <span class="j-k">&quot;bossbar&quot;</span>: <span class="j-s">&quot;vote&quot;</span>, <span class="j-k">&quot;bossbarSeconds&quot;</span>: <span class="j-n">30</span> },
+  <span class="j-k">&quot;reminder&quot;</span>: { <span class="j-k">&quot;minutes&quot;</span>: <span class="j-n">60</span>, <span class="j-k">&quot;onJoin&quot;</span>: <span class="j-w">true</span> }
 }
 </code></pre>
 <ul>
@@ -390,14 +390,14 @@
 <p><code>/daily</code> opens a calendar of login rewards, one for each day of a streak. Players claim once a day. Missing a day starts the streak again from day 1. <code>/daily claim</code> claims without opening the screen, and players get a clickable reminder when they join.</p>
 <p>The rewards are in <code>config/townhall/daily.json</code>, with the same <a href="#reward-types">reward types</a> as votes:</p>
 <pre><code class="language-json">{
-  &quot;enabled&quot;: true,
-  &quot;afterLastDay&quot;: &quot;repeat&quot;,
-  &quot;remindOnJoin&quot;: true,
-  &quot;claimed&quot;: &quot;&amp;a{player} claimed day {day} of their daily rewards. &amp;7(/daily)&quot;,
-  &quot;days&quot;: [
-    [{&quot;type&quot;: &quot;xp&quot;, &quot;levels&quot;: 3}, {&quot;type&quot;: &quot;money&quot;, &quot;amount&quot;: &quot;5i&quot;}],
-    [{&quot;type&quot;: &quot;item&quot;, &quot;item&quot;: {&quot;id&quot;: &quot;minecraft:bread&quot;, &quot;count&quot;: 16}}],
-    [{&quot;type&quot;: &quot;key&quot;, &quot;crate&quot;: &quot;legendary&quot;, &quot;count&quot;: 1}]
+  <span class="j-k">&quot;enabled&quot;</span>: <span class="j-w">true</span>,
+  <span class="j-k">&quot;afterLastDay&quot;</span>: <span class="j-s">&quot;repeat&quot;</span>,
+  <span class="j-k">&quot;remindOnJoin&quot;</span>: <span class="j-w">true</span>,
+  <span class="j-k">&quot;claimed&quot;</span>: <span class="j-s">&quot;&amp;a{player} claimed day {day} of their daily rewards. &amp;7(/daily)&quot;</span>,
+  <span class="j-k">&quot;days&quot;</span>: [
+    [{<span class="j-k">&quot;type&quot;</span>: <span class="j-s">&quot;xp&quot;</span>, <span class="j-k">&quot;levels&quot;</span>: <span class="j-n">3</span>}, {<span class="j-k">&quot;type&quot;</span>: <span class="j-s">&quot;money&quot;</span>, <span class="j-k">&quot;amount&quot;</span>: <span class="j-s">&quot;5i&quot;</span>}],
+    [{<span class="j-k">&quot;type&quot;</span>: <span class="j-s">&quot;item&quot;</span>, <span class="j-k">&quot;item&quot;</span>: {<span class="j-k">&quot;id&quot;</span>: <span class="j-s">&quot;minecraft:bread&quot;</span>, <span class="j-k">&quot;count&quot;</span>: <span class="j-n">16</span>}}],
+    [{<span class="j-k">&quot;type&quot;</span>: <span class="j-s">&quot;key&quot;</span>, <span class="j-k">&quot;crate&quot;</span>: <span class="j-s">&quot;legendary&quot;</span>, <span class="j-k">&quot;count&quot;</span>: <span class="j-n">1</span>}]
   ]
 }
 </code></pre>

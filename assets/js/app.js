@@ -18,6 +18,7 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
   }
+  $("#toast").addEventListener("click", () => $("#toast").classList.remove("show"));
   window.vpToast = toast;
 
   async function copy(text) {
@@ -334,7 +335,6 @@
   /* Search: every section of every guide, plus the commands */
 
   let index = null, hits = [], hitAt = 0;
-  const HINT = 'Try "vote party", "rent", "/tpa" or "nation".';
 
   async function loadIndex() {
     try {
@@ -361,7 +361,8 @@
     if (!words.length) {
       out.innerHTML = "";
       hint.hidden = false;
-      hint.textContent = HINT;
+      hint.innerHTML = `<span class="try">Try ${TRIES.map((t) => `<button type="button" data-try="${esc(t)}">${esc(t)}</button>`).join(" ")}</span>
+<span class="keys"><kbd>↑</kbd><kbd>↓</kbd> to move, <kbd>Enter</kbd> to open, <kbd>Esc</kbd> to close</span>`;
       hits = [];
       return;
     }
@@ -406,7 +407,16 @@
     search();
   }
 
+  const TRIES = ["vote party", "rent", "/tpa", "siege", "daily", "postman"];
+
   function setUpSearch() {
+    $("#search-hint").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-try]");
+      if (!b) return;
+      $("#search-q").value = b.dataset.try;
+      search();
+      $("#search-q").focus();
+    });
     const box = $("#search");
     $("#search-open").addEventListener("click", openSearch);
     $("#search-q").addEventListener("input", search);

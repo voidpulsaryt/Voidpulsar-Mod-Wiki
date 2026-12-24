@@ -109,7 +109,9 @@
   if (cards.length && pics.length === 2) {
     const TURN = 7000;
     let at = 0, front = 0, timer = null, held = false;
-    for (const c of cards) new Image().src = c.dataset.bg;   // load them early so the swap is instant
+    // load the other pictures once the page itself has finished, so the first view isn't slowed down
+    const preload = () => setTimeout(() => cards.forEach((c) => (new Image().src = c.dataset.bg)), 1200);
+    if (document.readyState === "complete") preload(); else addEventListener("load", preload);
     function show(i) {
       if (i === at && pics[front].getAttribute("src") === cards[i].dataset.bg) return;
       at = i;

@@ -356,11 +356,11 @@
 <p><code>data/&lt;namespace&gt;/village_merchant/&lt;name&gt;.json</code></p>
 <p>Each file is a trader in Lightman&#39;s Currency&#39;s persistent-trader format.</p>
 <pre><code class="language-json">{
-  &quot;Name&quot;: &quot;Farmer&quot;,
-  &quot;OwnerName&quot;: &quot;Village&quot;,
-  &quot;Trades&quot;: [
-    {&quot;SellItem&quot;: {&quot;id&quot;: &quot;minecraft:bread&quot;, &quot;count&quot;: 6}, &quot;TradeType&quot;: &quot;SALE&quot;, &quot;Price&quot;: 30, &quot;Stock&quot;: 32},
-    {&quot;SellItem&quot;: {&quot;id&quot;: &quot;minecraft:wheat&quot;, &quot;count&quot;: 16}, &quot;TradeType&quot;: &quot;PURCHASE&quot;, &quot;Price&quot;: 10}
+  <span class="j-k">&quot;Name&quot;</span>: <span class="j-s">&quot;Farmer&quot;</span>,
+  <span class="j-k">&quot;OwnerName&quot;</span>: <span class="j-s">&quot;Village&quot;</span>,
+  <span class="j-k">&quot;Trades&quot;</span>: [
+    {<span class="j-k">&quot;SellItem&quot;</span>: {<span class="j-k">&quot;id&quot;</span>: <span class="j-s">&quot;minecraft:bread&quot;</span>, <span class="j-k">&quot;count&quot;</span>: <span class="j-n">6</span>}, <span class="j-k">&quot;TradeType&quot;</span>: <span class="j-s">&quot;SALE&quot;</span>, <span class="j-k">&quot;Price&quot;</span>: <span class="j-n">30</span>, <span class="j-k">&quot;Stock&quot;</span>: <span class="j-n">32</span>},
+    {<span class="j-k">&quot;SellItem&quot;</span>: {<span class="j-k">&quot;id&quot;</span>: <span class="j-s">&quot;minecraft:wheat&quot;</span>, <span class="j-k">&quot;count&quot;</span>: <span class="j-n">16</span>}, <span class="j-k">&quot;TradeType&quot;</span>: <span class="j-s">&quot;PURCHASE&quot;</span>, <span class="j-k">&quot;Price&quot;</span>: <span class="j-n">10</span>}
   ]
 }
 </code></pre>
@@ -373,7 +373,7 @@
 <p>Override a file with the same name to change a merchant, e.g. <code>data/lcshopfront/village_merchant/farmer.json</code>.</p>
 <h2 id="item-values">Item values <a class="hlink" href="#item-values" aria-label="Link to this section">#</a></h2>
 <p><code>data/&lt;namespace&gt;/item_values/&lt;name&gt;.json</code></p>
-<pre><code class="language-json">{&quot;values&quot;: {&quot;minecraft:iron_ingot&quot;: 10, &quot;#minecraft:logs&quot;: 4, &quot;somemod:mythril_ore&quot;: 40}}
+<pre><code class="language-json">{<span class="j-k">&quot;values&quot;</span>: {<span class="j-k">&quot;minecraft:iron_ingot&quot;</span>: <span class="j-n">10</span>, <span class="j-k">&quot;#minecraft:logs&quot;</span>: <span class="j-n">4</span>, <span class="j-k">&quot;somemod:mythril_ore&quot;</span>: <span class="j-n">40</span>}}
 </code></pre>
 <ul>
 <li><strong>Values</strong> are in copper coins, for items or <code>#tags</code>.</li>
@@ -386,10 +386,10 @@
 <h2 id="villager-requests">Villager requests <a class="hlink" href="#villager-requests" aria-label="Link to this section">#</a></h2>
 <p><code>data/&lt;namespace&gt;/villager_requests/&lt;name&gt;.json</code></p>
 <pre><code class="language-json">{
-  &quot;profession&quot;: &quot;minecraft:farmer&quot;,
-  &quot;requests&quot;: [
-    {&quot;item&quot;: &quot;minecraft:wheat&quot;, &quot;min&quot;: 16, &quot;max&quot;: 32},
-    {&quot;item&quot;: &quot;minecraft:carrot&quot;, &quot;min&quot;: 16, &quot;max&quot;: 32}
+  <span class="j-k">&quot;profession&quot;</span>: <span class="j-s">&quot;minecraft:farmer&quot;</span>,
+  <span class="j-k">&quot;requests&quot;</span>: [
+    {<span class="j-k">&quot;item&quot;</span>: <span class="j-s">&quot;minecraft:wheat&quot;</span>, <span class="j-k">&quot;min&quot;</span>: <span class="j-n">16</span>, <span class="j-k">&quot;max&quot;</span>: <span class="j-n">32</span>},
+    {<span class="j-k">&quot;item&quot;</span>: <span class="j-s">&quot;minecraft:carrot&quot;</span>, <span class="j-k">&quot;min&quot;</span>: <span class="j-n">16</span>, <span class="j-k">&quot;max&quot;</span>: <span class="j-n">32</span>}
   ]
 }
 </code></pre>
@@ -412,9 +412,9 @@
 <li><strong>Rechiseled:</strong> add a file at <code>data/lcshopfront/chiseling_recipes/&lt;group&gt;.json</code>. Files with the same name merge, so you only list the new blocks:</li>
 </ul>
 <pre><code class="language-json">{
-  &quot;type&quot;: &quot;rechiseled:chiseling&quot;,
-  &quot;entries&quot;: [
-    {&quot;block&quot;: &quot;yourmod:teal_awning&quot;, &quot;optional&quot;: true}
+  <span class="j-k">&quot;type&quot;</span>: <span class="j-s">&quot;rechiseled:chiseling&quot;</span>,
+  <span class="j-k">&quot;entries&quot;</span>: [
+    {<span class="j-k">&quot;block&quot;</span>: <span class="j-s">&quot;yourmod:teal_awning&quot;</span>, <span class="j-k">&quot;optional&quot;</span>: <span class="j-w">true</span>}
   ]
 }
 </code></pre>

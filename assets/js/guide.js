@@ -55,7 +55,23 @@
       return to ? `<a href="${to}"` : m;
     });
     html = html.replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, "</table></div>");
+    // a download link on a line of its own becomes a button
+    html = html.replace(/<p><strong>(<a href="https:\/\/www\.curseforge\.com[^"]*" target="_blank" rel="noopener")>([^<]*)<\/a><\/strong><\/p>/g,
+      '<p class="dl">$1 class="btn big">$2</a></p>');
+    // colour JSON examples: written as ```json, or a plain block that starts with { or [
+    html = html.replace(/<pre><code( class="language-json")?>([\s\S]*?)<\/code><\/pre>/g, (m, json, body) =>
+      json || /^\s*[{[]/.test(body) ? `<pre><code class="language-json">${colourJSON(body)}</code></pre>` : m);
     return html + pager(mod, page) + pageMeta(mod, page, updated);
+  }
+
+  // The code arrives already escaped, so quotes are &quot; and entities are skipped whole.
+  function colourJSON(code) {
+    return code.replace(/(&quot;[\s\S]*?&quot;)(\s*:)?|(&#?\w+;)|\b(true|false|null)\b|(-?\b\d+(?:\.\d+)?\b)/g, (m, str, colon, ent, word, num) => {
+      if (str) return colon ? `<span class="j-k">${str}</span>${colon}` : `<span class="j-s">${str}</span>`;
+      if (ent) return ent;
+      if (word) return `<span class="j-w">${word}</span>`;
+      return `<span class="j-n">${num}</span>`;
+    });
   }
 
   function pager(mod, page) {
