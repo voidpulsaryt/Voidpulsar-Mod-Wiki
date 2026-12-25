@@ -4,7 +4,7 @@
 
 Void Sovereign is an add-on for Tensura: Reincarnated, for NeoForge 1.21.1. It adds one new race, and only one player on the server can have it at a time.
 
-That player starts as a Voidborn and feeds on kills until they're the Void Sovereign: 5,000 health, six wings, and a death that doesn't stick. On the way they learn nine void arts, open a domain of their own, get a private dimension with a throne in it, and raise a colossus that fights for them. Everyone else on the server gets a very good reason to team up.
+That player starts as a Voidborn and feeds on kills until they're the Void Sovereign: 2,500 health, six wings, and a death that doesn't stick. On the way they learn nine void arts, open a domain of their own, rule a dimension with a throne in it that others can visit and hunt in, and raise a colossus that fights for them. Everyone else on the server gets a very good reason to team up.
 
 It isn't balanced against normal races, and isn't meant to be. It suits a server owner, an event boss, or a crown worth fighting over.
 

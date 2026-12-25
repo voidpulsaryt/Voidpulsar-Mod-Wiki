@@ -9,12 +9,19 @@ In single player you can also change them in game: open **Mods** from the pause 
 | `owners` | `[]` | Names of the players who may pick Voidborn. Empty means the first to pick it gets it |
 | `damageMultiplier` | 1.0 | Multiplies the damage of every void art, weapon art, domain and Avatar strike |
 | `abilitiesHitPlayers` | true | Whether any of it can hurt other players |
-| `executionKillsPlayers` | true | Whether Absolute Execution kills players outright. If off, they take 10,000 damage |
-| `rebirthCooldown` | 180 | Seconds between Void Rebirths. 0 turns Rebirth off |
+| `executionKillsPlayers` | true | Whether Absolute Execution can finish off players at 35% health or less. If off, they only take its damage |
+| `rebirthCooldown` | 300 | Seconds between Void Rebirths. 0 turns Rebirth off |
 | `maxHitPercent` | 25 | The most one hit can take from a Void Sovereign, as a percentage of their maximum health. 100 turns the limit off |
 | `combatRegenPercent` | 0.1 | How much of their maximum health the Void heals each second while under attack |
-| `avatarSacrificeCooldown` | 180 | Seconds before the Avatar can come back after dying for its master. -1 stops it from doing that |
-| `domainCooldown` | 90 | Seconds between Domain Expansions |
+| `avatarSacrificeCooldown` | 300 | Seconds before the Avatar can come back after dying for its master. -1 stops it from doing that |
+| `domainCooldown` | 120 | Seconds between Domain Expansions |
+| `portalOpenToVisitors` | true | Whether players can visit the Void's dimension by portal |
+| `visitorsCanFly` | true | Whether they can fly there |
+| `islandMonsters` | true | Whether monsters appear on the outer islands |
+| `islandMonsterEp` | 3.0 | How many times the usual EP they're worth |
+| `protectThrone` | true | Whether the citadel is protected. Turn it off to edit it yourself |
+
+A world keeps the settings it already has when you update, so older ones may still have shorter cooldowns than this.
 
 ## Keeping it for one player
 

@@ -1,5 +1,30 @@
 # Changelog
 
+## Void Sovereign 3.3.0: Open to visitors
+
+Released 24 December 2026.
+
+Update the server and every client together.
+
+### The dimension
+- Void portals. Build a crying obsidian frame, light it with an eye of ender and walk in. There's a portal home in front of the throne.
+- Visitors who come by portal are guests: they aren't crushed, they can fly, and they're caught if they fall. Guests who attack the Void lose that.
+- Monsters hunt on the outer islands. They're worth three times the usual EP and get stronger the further out you go.
+- The air is thick with magicules, so you recover quickly, and it no longer poisons weak players.
+- Nobody can break or change the citadel, by hand, with explosions or with abilities.
+- `/voidsovereign portal` raises a finished portal in front of you.
+
+### Toned down
+- Less health, attack, armor and healing for all four forms, the weapons and the Regalia.
+- Void arts, the domain and the Avatar do about half the damage, and the big arts take longer to recover.
+- Absolute Execution only erases targets at 35% health or less.
+- Void Devour no longer heals you from the Avatar's strikes.
+- New worlds wait 5 minutes between Void Rebirths and between Avatars that die for you, and 2 minutes between domains.
+- `/voidsovereign ascend` gives 10 million EP unless you ask for another number.
+
+### Changed
+- Players killed by the void always die from a real hit, so their items, death message and grave mods work as usual.
+
 ## Void Sovereign 3.2.0: Killable, but it'll hurt
 
 Released 24 December 2026.

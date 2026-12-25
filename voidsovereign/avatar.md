@@ -7,10 +7,12 @@ The Avatar of Nothingness is a horned colossus about 26 blocks tall that stands 
 ## What it does for you
 
 - **Takes hits for you.** Half of the damage that would reach you goes to it instead, and it strikes the attacker back at once.
-- **Hunts.** Every 3 seconds it strikes up to three monsters or people you're fighting within 40 blocks, for 3,000 damage plus 15% of their maximum health.
-- **Dies for you.** The first blow that would kill you destroys it instead, and leaves you on half health. It can't come back for 3 minutes.
+- **Hunts.** Every 3 seconds it strikes up to three monsters or people you're fighting within 40 blocks, for 1,200 damage plus 7% of their maximum health.
+- **Dies for you.** The first blow that would kill you destroys it instead, and leaves you on half health. It can't come back for 5 minutes.
 - **Scares things off.** Monsters within 48 blocks stop targeting you and run. Players that close are weakened, their view darkens, and they hear a heartbeat.
-- **Crushes.** Anything within 10 blocks takes 100 damage plus 8% of its maximum health every second.
+- **Crushes.** Anything within 10 blocks takes 40 damage plus 3% of its maximum health every second.
+
+It leaves the monsters on [the islands of your dimension](dimension.md) for you to hunt yourself.
 
 Its strikes ignore Existence Points, armor, resistances and nullifications.
 

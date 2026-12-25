@@ -2,25 +2,57 @@
 
 ![The throne, with the black hole behind it](../images/voidsovereign/the-throne.webp)
 
-The Throne of Nothingness is the Void's own dimension: a floating citadel under a black hole, with a throne at the top of the stairs and crystal islands further out. Nothing spawns there.
+The Throne of Nothingness is the Void's own dimension: a floating citadel under a black hole, with a throne at the top of the stairs and crystal islands further out.
 
-## Getting there
+## Getting there by portal
 
-Use **Void Gate**. Use it again to go back to the exact spot you left.
+![A Void portal, with a frame of crying obsidian](../images/voidsovereign/void-portal.webp)
 
-If you're looking at someone within 16 blocks, they come with you, whether they want to or not.
+Anyone can build a portal:
 
-## Visitors
+1. Make an upright frame of **crying obsidian**, at least 2 blocks wide and 3 high on the inside. The corners can stay empty.
+2. Use an **eye of ender** on the inside of the frame.
+3. Stand in it for a couple of seconds.
 
-![The citadel from below](../images/voidsovereign/the-citadel.webp)
+You arrive in front of the throne. The portal behind you takes you back to where you came from. Operators can raise a finished one with `/voidsovereign portal`.
 
-Anyone there who isn't the Void is slowed, weakened and crushed, for 20 damage plus 4% of their maximum health every second. Your arts hit 50% harder and recover twice as fast.
+## Being a guest
 
-Nobody gets stuck. If the Void leaves or logs out, other players are sent back to their spawn point within a second.
+![The citadel, as a visitor sees it](../images/voidsovereign/citadel-visitor.webp)
 
-## Falling off
+If you come by portal, you're a guest of the Void:
 
-The Void can't be lost over the edge: fall far enough and you're put back in front of the throne.
+- You aren't crushed, whether the Void is home or not.
+- You can fly.
+- If you fall into the void, you're put back in front of the throne.
+
+Attack the Void while you're there and that's over. Their arts, domain and Avatar can still hurt a guest, so keep some distance or ask to be put on their [ally list](commands.md).
+
+## Hunting on the islands
+
+![Monsters on the outer islands](../images/voidsovereign/island-hunt.webp)
+
+Monsters appear around you once you're about 95 blocks from the throne. They're worth **three times the usual EP**, and the further out you go, the more that is:
+
+| Distance from the throne | What you'll meet |
+|---|---|
+| Up to 250 blocks | Hound Dogs and Barghests |
+| 250 to 500 blocks | Black Spiders, Knight Spiders, Blade Tigers and Lesser Daemons |
+| Beyond 500 blocks | Lesser and Greater Daemons, and now and then an Arch Daemon |
+
+The air is thick with magicules, so you get yours back quickly, and it doesn't poison weak players. The Avatar won't hunt these monsters for its master.
+
+## The throne can't be broken
+
+Nobody can break or build on the citadel, not even the Void. Explosions and abilities don't work on it either. The islands around it are free to change.
+
+## Void Gate
+
+The Void has their own way in. Use **Void Gate** to go there, and again to go back to the exact spot you left.
+
+If they're looking at someone within 16 blocks, that person comes along, whether they want to or not. Someone dragged in isn't a guest: they're slowed, weakened and crushed for 15 damage plus 3% of their maximum health every second, and the portal won't take them while the Void is there. If the Void leaves or logs out, they're sent back to their spawn point.
+
+The Void's arts hit 50% harder there and recover twice as fast.
 
 ---
 

@@ -28,9 +28,13 @@ Together, and without letting up. Killing a Void Sovereign takes three kills in 
 2. **Void Rebirth.** The next one brings them back at full health.
 3. **The Void.** The third one counts, and the whole server hears about it.
 
-The Avatar and Rebirth both come back after 3 minutes, so don't give them the time. One hit never takes more than a quarter of their health, so big single attacks matter less than steady ones. They barely heal while someone keeps hitting them, but get it back quickly if you stop for 8 seconds.
+The Avatar and Rebirth both come back after 5 minutes, so don't give them the time. One hit never takes more than a quarter of their health, so big single attacks matter less than steady ones. They barely heal while someone keeps hitting them, but get it back quickly if you stop for 8 seconds.
 
 A domain shatters if the Void is pushed out of it, and the big arts are expensive and slow to come back.
+
+## How do I visit the dimension?
+
+Build a portal. See [Your dimension](dimension.md).
 
 ## My Avatar is hurting my friends
 

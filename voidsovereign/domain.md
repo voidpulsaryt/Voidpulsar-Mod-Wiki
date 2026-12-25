@@ -6,9 +6,9 @@ Domain Expansion: Throne of Nothingness closes a sphere of night sky around you.
 
 | | Void Monarch | Void Sovereign |
 |---|---|---|
-| Radius | 22 blocks | 32 blocks |
-| Lasts | 18 seconds | 30 seconds |
-| Hits each second for | 150, plus 2% of max health | 400, plus 5% of max health |
+| Radius | 20 blocks | 28 blocks |
+| Lasts | 14 seconds | 20 seconds |
+| Hits each second for | 100, plus 1.5% of max health | 200, plus 2.5% of max health |
 
 Enemies are also slowed and weakened, and your other arts hit 50% harder and recover twice as fast while you're inside. No blocks are changed.
 

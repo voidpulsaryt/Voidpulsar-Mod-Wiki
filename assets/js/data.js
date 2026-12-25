@@ -232,6 +232,7 @@
         ["Void Sovereign", "/voidsovereign ally remove <player>", "Stop sparing a player"],
         ["Void Sovereign", "/voidsovereign ally list", "See who you spare"],
         ["Void Sovereign", "/voidsovereign ascend [player] [ep]", "Make someone a full-power Void Sovereign (operator)"],
+        ["Void Sovereign", "/voidsovereign portal", "Raise a finished Void portal in front of you (operator)"],
         ["Void Sovereign", "/voidsovereign release", "Take the race from its holder and open it again (operator)"],
     ];
     const SHOTS = [
@@ -300,6 +301,9 @@
         ["Void Sovereign", "voidsovereign/avatar-up-close.webp", "The Avatar up close", "It carries a greatsword and a black hole."],
         ["Void Sovereign", "voidsovereign/the-throne.webp", "The Throne of Nothingness", "The Void's own dimension, under a black hole."],
         ["Void Sovereign", "voidsovereign/on-the-throne.webp", "On the throne", "The seat at the top of the stairs."],
+        ["Void Sovereign", "voidsovereign/void-portal.webp", "A Void portal", "Crying obsidian, lit with an eye of ender."],
+        ["Void Sovereign", "voidsovereign/citadel-visitor.webp", "Visiting the citadel", "Guests can fly around the throne, but can't break it."],
+        ["Void Sovereign", "voidsovereign/island-hunt.webp", "Hunting on the islands", "Monsters worth three times the usual EP."],
         ["Void Sovereign", "voidsovereign/the-citadel.webp", "The citadel", "The throne's island, seen from below."],
         ["Void Sovereign", "voidsovereign/domain-expansion.webp", "Domain Expansion", "Enemies inside can't leave, and can't be missed."],
         ["Void Sovereign", "voidsovereign/falling-night.webp", "Falling Night", "The sky opens, and the night comes down."],
@@ -320,7 +324,7 @@
         repo: "https://github.com/voidpulsaryt/Voidpulsar-Mod-Wiki",
         discord: "https://discord.com/invite/tg8KJkvxUn",
         paypal: "https://paypal.me/KameronBENNETT672",
-        versions: {"shopfront": "1.20.0", "townhall": "1.4.0", "charter": "1.1.0", "voidsovereign": "3.2.0"},
+        versions: {"shopfront": "1.20.0", "townhall": "1.4.0", "charter": "1.1.0", "voidsovereign": "3.3.0"},
         curseforge: {
             shopfront: "https://www.curseforge.com/minecraft/mc-mods/shopfront",
             townhall: "https://www.curseforge.com/minecraft/mc-mods/townhall",
