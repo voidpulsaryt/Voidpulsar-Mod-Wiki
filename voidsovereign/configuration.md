@@ -12,7 +12,7 @@ In single player you can also change them in game: open **Mods** from the pause 
 | `executionKillsPlayers` | true | Whether Absolute Execution can finish off players at 35% health or less. If off, they only take its damage |
 | `rebirthCooldown` | 300 | Seconds between Void Rebirths. 0 turns Rebirth off |
 | `maxHitPercent` | 25 | The most one hit can take from a Void Sovereign, as a percentage of their maximum health. 100 turns the limit off |
-| `combatRegenPercent` | 0.1 | How much of their maximum health the Void heals each second while under attack |
+| `combatRegenPercent` | 0.5 | How much of their maximum health the Void heals each second while under attack |
 | `avatarSacrificeCooldown` | 300 | Seconds before the Avatar can come back after dying for its master. -1 stops it from doing that |
 | `domainCooldown` | 120 | Seconds between Domain Expansions |
 | `portalOpenToVisitors` | true | Whether players can visit the Void's dimension by portal |

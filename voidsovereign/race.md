@@ -5,10 +5,10 @@ There are four forms. You evolve in Tensura's evolution menu when you have enoug
 | | Voidborn | Void Ascendant | Void Monarch | Void Sovereign |
 |---|---|---|---|---|
 | To evolve | Starting race | 150,000 EP, 25 essence | 800,000 EP, 100 essence | 3,000,000 EP, 300 essence |
-| Health | 100 | 400 | 1,000 | 2,500 |
+| Health | 140 | 540 | 1,420 | 3,420 |
 | Attack | +6 | +18 | +40 | +80 |
 | Armor | 6 | 10 | 15 | 20 |
-| Damage ignored | 15% | 25% | 35% | 45% |
+| Damage ignored | 20% | 32% | 45% | 55% |
 | Healing each second | 2% | 2% | 3% | 4% |
 | Void Rift | 16 blocks | 22 blocks | 28 blocks | 34 blocks |
 

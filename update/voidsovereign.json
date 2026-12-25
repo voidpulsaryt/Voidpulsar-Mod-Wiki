@@ -1,10 +1,11 @@
 {
   "homepage": "https://www.voidpulsemods.dev/voidsovereign",
   "promos": {
-    "1.21.1-latest": "3.3.0",
-    "1.21.1-recommended": "3.3.0"
+    "1.21.1-latest": "3.4.0",
+    "1.21.1-recommended": "3.4.0"
   },
   "1.21.1": {
+    "3.4.0": "A world of its own. Update the server and every client together. Servers that already generated the dimension: run /voidsovereign resetdimension confirm and restart to get the fortress, biomes and island structures.",
     "3.3.0": "Open to visitors. Update the server and every client together.",
     "3.2.0": "Killable, but it'll hurt. Update the server and every client together.",
     "3.1.0": "First public release. The first version for everyone. Earlier versions were a private datapack."

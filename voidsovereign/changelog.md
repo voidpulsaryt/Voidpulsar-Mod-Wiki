@@ -1,5 +1,27 @@
 # Changelog
 
+## Void Sovereign 3.4.0: A world of its own
+
+Released 24 December 2026.
+
+Update the server and every client together. Servers that already generated the dimension: run `/voidsovereign resetdimension confirm` and restart to get the fortress, biomes and island structures.
+
+### The dimension
+- Four biomes instead of one: the Nothingness, the Violet Wastes, the Ashen Hollow and the Crystal Expanse, each with its own colour, fog and mix of structures.
+- A fortress base you can live in, at a fixed spot out on the islands, with chests, a bed and a seat.
+- Ruined towers, loot shrines, open arenas and floating paths scattered across the islands.
+- Monsters out there are now void-touched: bigger, glowing dark purple, and stronger the further out you go.
+- `/voidsovereign resetdimension` wipes and rebuilds the dimension, for worlds that had the old one.
+
+### The Avatar
+- Bigger and more imposing, with a wider dread aura and a harder crush.
+- Ride it: `/voidsovereign avatar ride`. Steer it; it fires a beam ahead. Sneak to climb down.
+- Send it: look at a target and `/voidsovereign avatar send`, and it marches over to fight.
+- A ground-shaking slam and a forward beam, on top of its guarding and smiting.
+
+### Balance
+- Harder to kill, but not impossible: more health, more damage shrugged off, the full Regalia now takes 25% off, and you recover a little during fights. The one-hit cap and the Avatar-then-Rebirth-then-death order still hold.
+
 ## Void Sovereign 3.3.0: Open to visitors
 
 Released 24 December 2026.

@@ -28,6 +28,25 @@ If you come by portal, you're a guest of the Void:
 
 Attack the Void while you're there and that's over. Their arts, domain and Avatar can still hurt a guest, so keep some distance or ask to be put on their [ally list](commands.md).
 
+## Biomes
+
+The islands aren't all alike. The dimension has four regions, each with its own colour, fog and mix of structures:
+
+- **The Nothingness**, the violet heart around the throne.
+- **The Violet Wastes**, brighter and thick with crystal spires.
+- **The Ashen Hollow**, dark and warm, full of ruined towers and arenas.
+- **The Crystal Expanse**, a cyan field of shrines and spires.
+
+## The fortress
+
+![The fortress keep](../images/voidsovereign/fortress.webp)
+
+Out on the islands stands a fortress you can make your own: a walled keep with corner towers, a hall, a bed, a seat and a couple of stocked chests. It's always in the same place, so an operator can find it with its coordinates or just fly out to it. Like the throne, its walls can't be broken while the citadel protection is on, so turn that off in the config if you want to remodel it.
+
+## What generates out there
+
+Scattered across the islands you'll find ruined towers, loot shrines with a chest each, open arenas for fighting, and floating paths of stepping stones between the bigger islands.
+
 ## Hunting on the islands
 
 ![Monsters on the outer islands](../images/voidsovereign/island-hunt.webp)

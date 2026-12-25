@@ -4,7 +4,10 @@
 |---|---|
 | `/voidsovereign holder` | See who the Void is |
 | `/voidsovereign arsenal` | Get back any weapon or armor piece you've earned and aren't carrying |
-| `/voidsovereign avatar` | Raise the Avatar, or send it away. Same cost and cooldown as the art |
+| `/voidsovereign avatar` | Raise the Avatar, or send it away |
+| `/voidsovereign avatar ride` | Climb onto the Avatar and steer it |
+| `/voidsovereign avatar send` | Send the Avatar to march on whatever you're looking at |
+| `/voidsovereign resetdimension` | Wipe and rebuild the dimension; run `confirm` then restart (operator, level 4) |
 | `/voidsovereign ally add <player>` | Your void spares this player: arts, domain, dimension and Avatar |
 | `/voidsovereign ally remove <player>` | Stop sparing them |
 | `/voidsovereign ally list` | See who you spare |
