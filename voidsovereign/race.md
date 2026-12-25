@@ -5,12 +5,14 @@ There are four forms. You evolve in Tensura's evolution menu when you have enoug
 | | Voidborn | Void Ascendant | Void Monarch | Void Sovereign |
 |---|---|---|---|---|
 | To evolve | Starting race | 150,000 EP, 25 essence | 800,000 EP, 100 essence | 3,000,000 EP, 300 essence |
-| Health | 200 | 800 | 2,000 | 5,000 |
-| Attack | +12 | +35 | +80 | +180 |
-| Armor | 8 | 14 | 22 | 30 |
-| Damage ignored | 25% | 45% | 60% | 75% |
-| Healing each second | 2% | 3% | 4% | 6% |
+| Health | 140 | 540 | 1,420 | 3,420 |
+| Attack | +6 | +18 | +40 | +80 |
+| Armor | 6 | 10 | 15 | 20 |
+| Damage ignored | 20% | 32% | 45% | 55% |
+| Healing each second | 2% | 2% | 3% | 4% |
 | Void Rift | 16 blocks | 22 blocks | 28 blocks | 34 blocks |
+
+For 8 seconds after someone attacks you, you only heal 0.1% a second.
 
 For scale, Tensura's own Devil Lord has about 1,000 health.
 
@@ -40,11 +42,13 @@ Two pairs of wings. Harmful effects don't take hold any more, and you can open a
 
 ![Void Sovereign, with three pairs of wings](../images/voidsovereign/void-sovereign.webp)
 
-Three pairs of wings and **Void Rebirth**: when you should die, you come back at full health instead and everything near you is hit. It works once every 3 minutes. `/kill` still works on you.
+Three pairs of wings and **Void Rebirth**: when you should die, you come back at full health instead and everything near you is hit. It works once every 5 minutes. If [the Avatar](avatar.md) is out, it dies for you first and saves your Rebirth.
+
+No single hit takes more than 25% of your health. You can still be killed, it just takes real work: see [How can anyone beat the Void?](faq.md). `/kill` always works on you.
 
 ## Every hit counts
 
-Your physical hits also take a slice of the target's maximum health: 1% as a Voidborn, up to 4% as a Void Sovereign.
+Your physical hits also take a slice of the target's maximum health: 0.5% as a Voidborn, up to 2% as a Void Sovereign.
 
 ---
 

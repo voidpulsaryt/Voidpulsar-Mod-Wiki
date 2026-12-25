@@ -7,6 +7,30 @@
   <description>New versions of Shopfront, Townhall, Charter and Void Sovereign.</description>
   <language>en</language>
   <item>
+    <title>Void Sovereign 3.4.0: A world of its own</title>
+    <link>https://www.voidpulsemods.dev/voidsovereign/changelog#void-sovereign-340-a-world-of-its-own</link>
+    <guid isPermaLink="true">https://www.voidpulsemods.dev/voidsovereign/changelog#void-sovereign-340-a-world-of-its-own</guid>
+    <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+    <category>Void Sovereign</category>
+    <description>&lt;p&gt;Update the server and every client together. Servers that already generated the dimension: run &lt;code&gt;/voidsovereign resetdimension confirm&lt;/code&gt; and restart to get the fortress, biomes and island structures.&lt;/p&gt;&lt;p&gt;In this release: The dimension, The Avatar, Balance.&lt;/p&gt;</description>
+  </item>
+  <item>
+    <title>Void Sovereign 3.3.0: Open to visitors</title>
+    <link>https://www.voidpulsemods.dev/voidsovereign/changelog#void-sovereign-330-open-to-visitors</link>
+    <guid isPermaLink="true">https://www.voidpulsemods.dev/voidsovereign/changelog#void-sovereign-330-open-to-visitors</guid>
+    <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+    <category>Void Sovereign</category>
+    <description>&lt;p&gt;Update the server and every client together.&lt;/p&gt;&lt;p&gt;In this release: The dimension, Toned down, Changed.&lt;/p&gt;</description>
+  </item>
+  <item>
+    <title>Void Sovereign 3.2.0: Killable, but it'll hurt</title>
+    <link>https://www.voidpulsemods.dev/voidsovereign/changelog#void-sovereign-320-killable-but-itll-hurt</link>
+    <guid isPermaLink="true">https://www.voidpulsemods.dev/voidsovereign/changelog#void-sovereign-320-killable-but-itll-hurt</guid>
+    <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+    <category>Void Sovereign</category>
+    <description>&lt;p&gt;Update the server and every client together.&lt;/p&gt;&lt;p&gt;In this release: Killing the Void, New, Fixed.&lt;/p&gt;</description>
+  </item>
+  <item>
     <title>Void Sovereign 3.1.0: First public release</title>
     <link>https://www.voidpulsemods.dev/voidsovereign/changelog#void-sovereign-310-first-public-release</link>
     <guid isPermaLink="true">https://www.voidpulsemods.dev/voidsovereign/changelog#void-sovereign-310-first-public-release</guid>
