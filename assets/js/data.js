@@ -59,6 +59,7 @@
                 ["avatar", "The Avatar"],
                 ["dimension", "Your dimension"],
                 ["arsenal", "Weapons and armor"],
+                ["library", "The Grand Library"],
                 ["commands", "Commands"],
                 ["configuration", "Configuration"],
                 ["faq", "Questions and answers"],
@@ -226,6 +227,11 @@
         ["Charter", "/charter bypass", "Ignore protection yourself (operator)"],
         ["Void Sovereign", "/voidsovereign holder", "See who the Void is"],
         ["Void Sovereign", "/voidsovereign arsenal", "Get back the weapons and armor you've earned"],
+        ["Void Sovereign", "/voidsovereign avatar", "Raise the Avatar, or send it away"],
+        ["Void Sovereign", "/voidsovereign ally add <player>", "Spare a player from your arts, domain, dimension and Avatar"],
+        ["Void Sovereign", "/voidsovereign ally remove <player>", "Stop sparing a player"],
+        ["Void Sovereign", "/voidsovereign ally list", "See who you spare"],
+        ["Void Sovereign", "/voidsovereign ascend [player] [ep]", "Make someone a full-power Void Sovereign (operator)"],
         ["Void Sovereign", "/voidsovereign release", "Take the race from its holder and open it again (operator)"],
     ];
     const SHOTS = [
@@ -296,6 +302,9 @@
         ["Void Sovereign", "voidsovereign/on-the-throne.webp", "On the throne", "The seat at the top of the stairs."],
         ["Void Sovereign", "voidsovereign/the-citadel.webp", "The citadel", "The throne's island, seen from below."],
         ["Void Sovereign", "voidsovereign/domain-expansion.webp", "Domain Expansion", "Enemies inside can't leave, and can't be missed."],
+        ["Void Sovereign", "voidsovereign/falling-night.webp", "Falling Night", "The sky opens, and the night comes down."],
+        ["Void Sovereign", "voidsovereign/grand-library-dusk.webp", "Eterna, the Grand Library", "One in every world, built by SemGamerNL."],
+        ["Void Sovereign", "voidsovereign/grand-library-inside.webp", "Inside the library", "More than 3,000 bookshelves."],
         ["Void Sovereign", "voidsovereign/sovereign-judgment.webp", "Sovereign Judgment", "Everyone standing in the circle is struck."],
         ["Void Sovereign", "voidsovereign/void-ascendant.webp", "Void Ascendant", "The second form, with its first pair of wings."],
         ["Void Sovereign", "voidsovereign/void-sovereign.webp", "Void Sovereign", "The last form, with three pairs of wings."],
@@ -311,7 +320,7 @@
         repo: "https://github.com/voidpulsaryt/Voidpulsar-Mod-Wiki",
         discord: "https://discord.com/invite/tg8KJkvxUn",
         paypal: "https://paypal.me/KameronBENNETT672",
-        versions: {"shopfront": "1.20.0", "townhall": "1.4.0", "charter": "1.1.0", "voidsovereign": "3.1.0"},
+        versions: {"shopfront": "1.20.0", "townhall": "1.4.0", "charter": "1.1.0", "voidsovereign": "3.2.0"},
         curseforge: {
             shopfront: "https://www.curseforge.com/minecraft/mc-mods/shopfront",
             townhall: "https://www.curseforge.com/minecraft/mc-mods/townhall",

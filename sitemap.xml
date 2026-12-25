@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.voidpulsemods.dev/updates</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://www.voidpulsemods.dev/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://www.voidpulsemods.dev/commands</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://www.voidpulsemods.dev/config</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://www.voidpulsemods.dev/screens</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://www.voidpulsemods.dev/rewards</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://www.voidpulsemods.dev/setup</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://www.voidpulsemods.dev/permissions</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://www.voidpulsemods.dev/blocks</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://www.voidpulsemods.dev/servers</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.voidpulsemods.dev/updates</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://www.voidpulsemods.dev/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://www.voidpulsemods.dev/commands</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://www.voidpulsemods.dev/config</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://www.voidpulsemods.dev/screens</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://www.voidpulsemods.dev/rewards</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://www.voidpulsemods.dev/setup</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://www.voidpulsemods.dev/permissions</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://www.voidpulsemods.dev/blocks</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://www.voidpulsemods.dev/servers</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://www.voidpulsemods.dev/shopfront</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://www.voidpulsemods.dev/shopfront/getting-started</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://www.voidpulsemods.dev/shopfront/furniture</loc><lastmod>2026-12-22</lastmod></url>
@@ -59,6 +59,7 @@
   <url><loc>https://www.voidpulsemods.dev/voidsovereign/avatar</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://www.voidpulsemods.dev/voidsovereign/dimension</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://www.voidpulsemods.dev/voidsovereign/arsenal</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.voidpulsemods.dev/voidsovereign/library</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://www.voidpulsemods.dev/voidsovereign/commands</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://www.voidpulsemods.dev/voidsovereign/configuration</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://www.voidpulsemods.dev/voidsovereign/faq</loc><lastmod>2026-12-24</lastmod></url>

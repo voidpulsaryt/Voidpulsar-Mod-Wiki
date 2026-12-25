@@ -14,10 +14,13 @@ They only work for the Void. If someone copies, steals or is given one, it does 
 | [Domain Expansion](domain.md) | Void Monarch | Seals the area in your domain | Every second | 200,000 | 90s |
 | [Void Gate](dimension.md) | Void Monarch | Takes you to your dimension and back | | 50,000 | 10s |
 | Sovereign Collapse | Void Sovereign | A black hole up to 40 blocks away drags in everything within 24 blocks, then explodes | 5,000 | 150,000 | 20s |
+| Falling Night | Void Sovereign | The sky opens up to 48 blocks away. Pillars rain within 26 blocks, faster and faster, then the rest comes down on everyone left | 1,200 a pillar, 6,000 at the end | 400,000 | 60s |
 | Absolute Execution | Void Sovereign | Erases the target you're looking at, up to 48 blocks away | Kills | 100,000 | 12s |
 | [Avatar of Nothingness](avatar.md) | Void Sovereign | Raises the colossus, or sends it away | See its page | 250,000 | 5s |
 
 Inside your own domain or dimension, arts hit 50% harder and recover twice as fast.
+
+![Falling Night: a black sun and rings of sigils over a rain of light](../images/voidsovereign/falling-night.webp)
 
 ## Void Rift
 
@@ -29,7 +32,7 @@ Void damage ignores armor, enchantments, resistances, nullifications and Existen
 
 ## Who is safe
 
-Arts never hurt you, your pets, your Tensura subordinates, or anyone on your scoreboard team. Players in creative mode aren't affected. Everyone else in range is fair game, unless you turn off `abilitiesHitPlayers`.
+Arts never hurt you, your pets, your Tensura subordinates, anyone on your [ally list](commands.md), or anyone on your scoreboard team. Players in creative mode aren't affected. Everyone else in range is fair game, unless you turn off `abilitiesHitPlayers`.
 
 ---
 
