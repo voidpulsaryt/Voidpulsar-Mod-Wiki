@@ -1,5 +1,21 @@
 # Changelog
 
+## Void Sovereign 3.4.1: The titan finds its feet
+
+Released 25 December 2026.
+
+Update the server and every client together. If you are on 3.4.0, you want this update.
+
+### Fixed
+- **The dimension could crash while generating the islands.** The four biomes listed their structures in different orders, which the game rejects, so chunks out on the islands could fail to generate. The biomes now share one consistent order and the islands generate reliably. No reset needed; new chunks are fine from the moment you update.
+
+### The Avatar
+- It glides now instead of stuttering once a second: its movement is streamed smoothly to everyone watching.
+- It no longer sinks into the gaps between the islands. It holds its height and floats across the void.
+- It leaves a wake of void mist as it moves, with a heavy footfall, and leans into its stride.
+- It turns to face where it is going instead of sliding sideways.
+- `/voidsovereign avatar send` now also works with nothing under your crosshair: it marches to the spot you are looking at, not only to a target.
+
 ## Void Sovereign 3.4.0: A world of its own
 
 Released 24 December 2026.
