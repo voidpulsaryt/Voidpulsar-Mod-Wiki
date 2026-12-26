@@ -521,6 +521,36 @@
       ],
       "type": "choice",
       "value": "EVERYONE"
+     },
+     {
+      "key": "lobby",
+      "about": "",
+      "default": "EVERYONE",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "EVERYONE"
+     },
+     {
+      "key": "setlobby",
+      "about": "",
+      "default": "OP",
+      "raw": [
+       "Allowed Values: EVERYONE, OP, DISABLED"
+      ],
+      "choices": [
+       "EVERYONE",
+       "OP",
+       "DISABLED"
+      ],
+      "type": "choice",
+      "value": "OP"
      }
     ]
    },
@@ -1676,12 +1706,118 @@
      {
       "key": "editorUrl",
       "about": "The web page /townhall editor links to. Change it only if you host your own copy of the config editor.",
-      "default": "https://www.voidpulsemods.dev/config",
+      "default": "https://voidpulsar-wiki.vercel.app/config",
       "raw": [
        "The web page /townhall editor links to. Change it only if you host your own copy of the config editor."
       ],
       "type": "string",
-      "value": "https://www.voidpulsemods.dev/config"
+      "value": "https://voidpulsar-wiki.vercel.app/config"
+     }
+    ]
+   },
+   {
+    "name": "lobby",
+    "about": "",
+    "raw": [],
+    "keys": [
+     {
+      "key": "enabled",
+      "about": "A lobby dimension (townhall:lobby): a floating plaza with a gate back to the world. /lobby takes players there. Turn off to hide it: /lobby stops working and nobody is sent there. The dimension itself still exists.",
+      "default": true,
+      "raw": [
+       "A lobby dimension (townhall:lobby): a floating plaza with a gate back to the world. /lobby takes players there.",
+       "Turn off to hide it: /lobby stops working and nobody is sent there. The dimension itself still exists."
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "newPlayersStartHere",
+      "about": "Players joining for the first time start in the lobby (instead of on the /setspawn block).",
+      "default": true,
+      "raw": [
+       "Players joining for the first time start in the lobby (instead of on the /setspawn block)."
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "everyJoin",
+      "about": "Every player starts in the lobby each time they join. /back takes them to where they logged out.",
+      "default": false,
+      "raw": [
+       "Every player starts in the lobby each time they join. /back takes them to where they logged out."
+      ],
+      "type": "bool",
+      "value": false
+     },
+     {
+      "key": "respawnHere",
+      "about": "Players who die without a bed or respawn anchor come back in the lobby (instead of at spawn).",
+      "default": false,
+      "raw": [
+       "Players who die without a bed or respawn anchor come back in the lobby (instead of at spawn)."
+      ],
+      "type": "bool",
+      "value": false
+     },
+     {
+      "key": "gameMode",
+      "about": "Game mode in the lobby for players without townhall.lobby.build (ops have it). They get their own back when they leave. KEEP leaves game modes alone.",
+      "default": "ADVENTURE",
+      "raw": [
+       "Game mode in the lobby for players without townhall.lobby.build (ops have it). They get their own back when they leave.",
+       "KEEP leaves game modes alone.",
+       "Allowed Values: KEEP, ADVENTURE, SURVIVAL, CREATIVE"
+      ],
+      "choices": [
+       "KEEP",
+       "ADVENTURE",
+       "SURVIVAL",
+       "CREATIVE"
+      ],
+      "type": "choice",
+      "value": "ADVENTURE"
+     },
+     {
+      "key": "protect",
+      "about": "Only players with townhall.lobby.build may break or place blocks in the lobby. Explosions do no harm there.",
+      "default": true,
+      "raw": [
+       "Only players with townhall.lobby.build may break or place blocks in the lobby. Explosions do no harm there."
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "safe",
+      "about": "Nobody takes damage or gets hungry in the lobby, and anyone who falls off is put back on the spawn pad.",
+      "default": true,
+      "raw": [
+       "Nobody takes damage or gets hungry in the lobby, and anyone who falls off is put back on the spawn pad."
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "build",
+      "about": "Build the default lobby the first time the server starts with the lobby on. Off: an empty void, for your own build.",
+      "default": true,
+      "raw": [
+       "Build the default lobby the first time the server starts with the lobby on. Off: an empty void, for your own build."
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "addCrates",
+      "about": "Put the vote and legendary crates in the default lobby when it's built (if those crates exist).",
+      "default": true,
+      "raw": [
+       "Put the vote and legendary crates in the default lobby when it's built (if those crates exist)."
+      ],
+      "type": "bool",
+      "value": true
      }
     ]
    }
@@ -1689,7 +1825,7 @@
   "mod": "Townhall",
   "file": "config/townhall-common.toml",
   "about": "The main Townhall settings: the vote listener, which commands are on, teleports, chat and Flan/Lightman's Currency options.",
-  "version": ""
+  "version": "1.5.0"
  },
  "lcshopfront-server": {
   "sections": [

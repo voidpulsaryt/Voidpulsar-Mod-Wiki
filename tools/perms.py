@@ -39,6 +39,7 @@ said.update({
     "tempmute": "Mute someone for a while", "sudo": "Run a command as another player", "cleanh": "Clear dropped items in loaded chunks",
     "delete": "Delete a player's Townhall data", "night": "Make it night", "sun": "Clear the weather",
     "rain": "Make it rain", "thunder": "Start a thunderstorm", "townhall": "Admin tools: /townhall reload, editor, info, testvote, commands",
+    "lobby": "Go to the lobby", "setlobby": "Set where /lobby lands you, or rebuild the lobby",
 })
 extra_about = {
     "vanish.see": "See vanished staff", "bypass.cooldown": "Skip teleport warm-ups and cooldowns",
@@ -46,7 +47,7 @@ extra_about = {
     "nick.color": "Use colour codes in nicknames", "heal.others": "Heal or feed other players",
     "fly.others": "Toggle flying for other players", "invsee.edit": "Change items in /invsee",
     "crate.preview": "See a crate's prizes", "crate.configure": "Change crate models, rotation and settings",
-    "crate.remove": "Remove placed crates",
+    "crate.remove": "Remove placed crates", "lobby.build": "Build in the lobby and keep your own game mode there",
 }
 
 out = {"commands": [], "extras": []}

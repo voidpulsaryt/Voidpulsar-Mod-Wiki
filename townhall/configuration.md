@@ -9,6 +9,7 @@ You can also change them in game: open **Mods** from the main menu or pause menu
 | `votifier` | `enabled`, `host`, `port` (8192), `debug` |
 | `commands` | one `EVERYONE` / `OP` / `DISABLED` per command, `yieldToOtherMods`, `ignorePermissionMods` |
 | `teleport` | warm-up and cooldown seconds, `/tpa` timeout, home limits (3, operators 20), `/rtp` radius and cooldown, `backOnDeath`, **`exactSpawn`** |
+| `lobby` | `enabled`, `newPlayersStartHere`, `everyJoin`, `respawnHere`, `gameMode`, `protect`, `safe`, `build`, `addCrates`: see [The lobby](lobby.md) |
 | `chat` | join, first-join and leave messages, AFK minutes, nickname colours, `/clean` radius |
 | `compat` | `flanHomesRespectClaims`, `flanRtpAvoidsClaims`, `claimTeleport`, `claimShop`, `claimPacks` |
 | `editor` | `editorUrl`: the page `/townhall editor` links to |

@@ -2,6 +2,24 @@
 
 What changed in each version of Townhall, newest first. Downloads are on [CurseForge](https://www.curseforge.com/minecraft/mc-mods/townhall/files).
 
+## Townhall 1.5.0: The lobby
+
+Released 25 December 2026.
+
+Update the server and every client together: the lobby is a new dimension.
+
+### The lobby
+- A lobby dimension, `townhall:lobby`: a floating island with a round plaza and a spawn pad, built the first time the server starts. Walk through the gate to the north to go to `/spawn`. The vote and legendary crates are to the east, a notice board to the west, and a garden to the south. See [The lobby](lobby.md).
+- `/lobby` takes anyone there, with the usual warm-up.
+- `/setlobby` sets where `/lobby` lands you; `/setlobby reset` and `/setlobby rebuild` (operators).
+- New players start in the lobby by default. The new `[lobby]` settings can also send everyone there on every join or after dying without a bed, or turn the lobby off.
+- Adventure mode in the lobby, with each player's own game mode given back when they leave. Ops and the new `townhall.lobby.build` node keep theirs and can build.
+- Protected and safe: no breaking or placing, no explosion damage, no damage or hunger, and falling off puts you back on the spawn pad.
+- No homes in the lobby, and `/rtp` from it picks a spot in the overworld.
+
+### Also
+- The wiki moved to www.voidpulsemods.dev. The Mods list link, update checker and config editor link go there now.
+
 ## Townhall 1.4.0: Daily Rewards
 
 Released 22 December 2026.

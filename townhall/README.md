@@ -6,7 +6,7 @@
 
 Townhall puts the things every server ends up needing into one mod, with proper screens instead of walls of chat.
 
-It has voting with its own Votifier listener, so you don't need a proxy or another mod to receive votes. Crates come in six models, with a reel that actually spins. And there are over 80 everyday commands, like homes, warps, `/tpa`, kits and moderation tools. Each command can be open to everyone, kept for operators or switched off, and each has its own LuckPerms node.
+It has voting with its own Votifier listener, so you don't need a proxy or another mod to receive votes. Crates come in six models, with a reel that actually spins. New players start in a lobby of its own: a floating plaza with the crates on it and a gate to spawn. And there are over 80 everyday commands, like homes, warps, `/tpa`, kits and moderation tools. Each command can be open to everyone, kept for operators or switched off, and each has its own LuckPerms node.
 
 **[Download Townhall on CurseForge](https://www.curseforge.com/minecraft/mc-mods/townhall)**
 
@@ -23,6 +23,7 @@ Lightman's Currency, Shopfront and Flan are all optional. With Lightman's Curren
 The rest of the guide:
 
 - [Spawn and teleports](teleports.md)
+- [The lobby](lobby.md), where new players start
 - [Money and claims](money-and-claims.md), for Lightman's Currency and Flan
 - [Permissions and LuckPerms](permissions.md)
 - [Commands](commands.md) and [Configuration](configuration.md)

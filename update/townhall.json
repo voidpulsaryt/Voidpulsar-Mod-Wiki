@@ -1,10 +1,11 @@
 {
   "homepage": "https://www.curseforge.com/minecraft/mc-mods/townhall",
   "promos": {
-    "1.21.1-latest": "1.4.0",
-    "1.21.1-recommended": "1.4.0"
+    "1.21.1-latest": "1.5.0",
+    "1.21.1-recommended": "1.5.0"
   },
   "1.21.1": {
+    "1.5.0": "The lobby. Update the server and every client together: the lobby is a new dimension.",
     "1.4.0": "Daily Rewards.",
     "1.3.0": "Townhall 1.3.0",
     "1.2.1": "Townhall 1.2.1",

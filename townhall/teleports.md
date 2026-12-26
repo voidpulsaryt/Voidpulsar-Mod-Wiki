@@ -12,6 +12,8 @@
 
 `/spawn` takes you there at any time.
 
+With [the lobby](lobby.md) on (it is by default), brand-new players start in the lobby instead, and its gate takes them to this spawn.
+
 ## Homes, warps and requests
 
 ![Homes](../images/townhall/08-homes.webp)

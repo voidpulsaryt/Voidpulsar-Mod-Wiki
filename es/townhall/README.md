@@ -20,7 +20,7 @@ Lightman's Currency, Shopfront y Flan son opcionales. Con Lightman's Currency ti
 
 El resto de la guía está en inglés:
 
-- [Spawn and teleports](/townhall/teleports)
+- [Spawn and teleports](/townhall/teleports) y [The lobby](/townhall/lobby): el lobby donde empiezan los jugadores nuevos
 - [Money and claims](/townhall/money-and-claims), para Lightman's Currency y Flan
 - [Permissions and LuckPerms](/townhall/permissions), y la [lista de nodos de permisos](/permissions)
 - [Commands](/townhall/commands), [Configuration](/townhall/configuration) y [Questions and answers](/townhall/faq)

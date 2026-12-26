@@ -197,6 +197,20 @@
    "about": "Teleport somewhere random and safe"
   },
   {
+   "group": "teleport",
+   "name": "lobby",
+   "node": "townhall.command.lobby",
+   "everyone": true,
+   "about": "Go to the lobby"
+  },
+  {
+   "group": "teleport",
+   "name": "setlobby",
+   "node": "townhall.command.setlobby",
+   "everyone": false,
+   "about": "Set where /lobby lands you, or rebuild the lobby"
+  },
+  {
    "group": "players",
    "name": "heal",
    "node": "townhall.command.heal",
@@ -630,6 +644,11 @@
    "node": "townhall.crate.remove",
    "everyone": false,
    "about": "Remove placed crates"
+  },
+  {
+   "node": "townhall.lobby.build",
+   "everyone": false,
+   "about": "Build in the lobby and keep your own game mode there"
   }
  ]
 }

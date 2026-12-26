@@ -57,7 +57,14 @@
       return to ? `<a href="${to}"` : m;
     });
     // tables can scroll sideways on phones, so they can take keyboard focus too
-    html = html.replace(/<table>/g, '<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>').replace(/<\/table>/g, "</table></div>");
+    // each table is named after the heading above it, so two tables on a page don't share a name
+    let lastHeading = "", tableNo = 0;
+    html = html.replace(/<h[23][^>]*>([\s\S]*?)<\/h[23]>|<table>/g, (m, heading?: string) => {
+      if (heading !== undefined) { lastHeading = heading.replace(/<a class="hlink"[\s\S]*?<\/a>/g, "").replace(/<[^>]+>/g, "").trim(); return m; }
+      tableNo++;
+      const name = lastHeading ? `${lastHeading} table` : tableNo > 1 ? `Table ${tableNo}` : "Table";
+      return `<div class="table-wrap" tabindex="0" role="region" aria-label="${esc(name)}"><table>`;
+    }).replace(/<\/table>/g, "</table></div>");
     // a download link on a line of its own becomes a button
     html = html.replace(/<p><strong>(<a href="https:\/\/www\.curseforge\.com[^"]*" target="_blank" rel="noopener")>([^<]*)<\/a><\/strong><\/p>/g,
       '<p class="dl">$1 class="btn big">$2</a></p>');
