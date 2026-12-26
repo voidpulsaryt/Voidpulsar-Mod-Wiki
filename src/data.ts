@@ -374,6 +374,7 @@
       version: "1.21.1 NeoForge",
       address: "157.85.86.46:23094",
       link: "https://www.curseforge.com/minecraft/modpacks/cobblemon-btb",
+      icon: "https://media.forgecdn.net/avatars/thumbnails/2342/759/256/256/639338437327865052.png",
     },
     {
       kind: "modpack",
@@ -383,6 +384,7 @@
       mods: ["Shopfront", "Townhall", "Charter"],
       version: "1.21.1 NeoForge",
       link: "https://www.curseforge.com/minecraft/modpacks/cobblemon-btb",
+      icon: "https://media.forgecdn.net/avatars/thumbnails/2342/759/256/256/639338437327865052.png",
     },
   ];
 
