@@ -24,7 +24,9 @@ Its strikes ignore Existence Points, armor, resistances and nullifications.
 ## Riding and commanding it
 
 - **Ride it:** `/voidsovereign avatar ride`. You climb onto its shoulder and steer it with movement; it fires its beam ahead on its own. Sneak to climb down.
-- **Send it:** look at a target up to 64 blocks away and run `/voidsovereign avatar send`. It marches over, fighting its way there, and comes back to guard you once the target is gone.
+- **Send it:** look at a target up to 64 blocks away and run `/voidsovereign avatar send`. It marches over, fighting its way there, and comes back to guard you once the target is gone. Looking at open ground instead of a target sends it marching to that spot.
+
+As it moves it glides smoothly, holds its height over the gaps between the islands, leans into its stride and trails a wake of void mist. It turns to face wherever it is heading.
 
 ## Friends nearby
 
