@@ -19,7 +19,7 @@ const MODS = {
     line: "Lo que todo servidor acaba necesitando, en un solo mod. Votaciones con su propio receptor Votifier, cajas con una ruleta que gira, recompensas diarias, casas, warps, /tpa, kits y moderación. Cada comando tiene su nodo de LuckPerms.",
     needs: "Lightman's Currency y Flan son opcionales." },
   charter: { name: "Charter", colour: "var(--charter)", logo: "/images/charter/logo.png", pic: "/images/charter/postman-on-the-way.webp",
-    cf: "https://www.curseforge.com/minecraft/mc-mods/charter-towns-nations-claims-mail", yt: "pphCfeWQfTs",
+    cf: "https://www.curseforge.com/minecraft/mc-mods/charterlc", yt: "pphCfeWQfTs",
     line: "Pueblos y naciones al estilo de Towny: reclama terreno, reparte rangos, pon las normas y ve a la guerra. Los jugadores que no quieran unirse a un pueblo tienen sus propias protecciones, así que puedes dejar Flan. Y hay una oficina de correos, con un cartero que lleva el correo hasta tu buzón.",
     needs: "Lightman's Currency es opcional." },
 };

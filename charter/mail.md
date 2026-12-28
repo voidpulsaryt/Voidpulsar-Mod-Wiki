@@ -30,6 +30,12 @@ When mail arrives and you're near your post box, a postman walks up the road to 
 
 ![The postman on his way](/images/charter/postman-on-the-way.webp)
 
+## News from your town
+
+If you're offline when the day's taxes and upkeep are collected, your town writes to you about anything you missed: a tax you couldn't pay, a plot that went back to the town, or that the town has fallen. Mayors also hear when their town is in debt or missed its upkeep. Players who are online see the same news in chat instead.
+
+Server owners can turn this off with `dailyNotices` in the `mail` section of the config. Needs Charter 1.1.1 or newer.
+
 ## Courier contracts
 
 For big shipments, pay another player to carry them.

@@ -7,7 +7,7 @@
 const MODS = {
   shopfront: "shopfront",
   townhall: "townhall",
-  charter: "charter-towns-nations-claims-mail",
+  charter: "charterlc",
 };
 
 module.exports = async (req, res) => {

@@ -3409,16 +3409,19 @@
      },
      {
       "key": "noTownDimensions",
-      "about": "Dimensions where towns can't be founded or claim land (Shopfront's Market has its own plots)",
+      "about": "Dimensions where towns and personal claims can't be made (Shopfront's Market has its own plots). Townhall's lobby (townhall:lobby) is always left out, listed here or not.",
       "default": [
-       "lcshopfront:market"
+       "lcshopfront:market",
+       "townhall:lobby"
       ],
       "raw": [
-       "Dimensions where towns can't be founded or claim land (Shopfront's Market has its own plots)"
+       "Dimensions where towns and personal claims can't be made (Shopfront's Market has its own plots).",
+       "Townhall's lobby (townhall:lobby) is always left out, listed here or not."
       ],
       "type": "list",
       "value": [
-       "lcshopfront:market"
+       "lcshopfront:market",
+       "townhall:lobby"
       ]
      },
      {
@@ -3589,6 +3592,17 @@
       "max": 50.0,
       "type": "int",
       "value": 3
+     },
+     {
+      "key": "dailyNotices",
+      "about": "Players who are offline when the day's taxes and upkeep are collected get the news by post: a tax they couldn't pay, a plot they lost, a town in debt or about to fall (to its mayor), a town that fell.",
+      "default": true,
+      "raw": [
+       "Players who are offline when the day's taxes and upkeep are collected get the news by post:",
+       "a tax they couldn't pay, a plot they lost, a town in debt or about to fall (to its mayor), a town that fell."
+      ],
+      "type": "bool",
+      "value": true
      }
     ]
    },
@@ -3795,12 +3809,12 @@
      {
       "key": "editorUrl",
       "about": "The web page /charter editor links to. Change it only if you host your own copy of the config editor.",
-      "default": "https://www.voidpulsemods.dev/config",
+      "default": "https://voidpulsar-wiki.vercel.app/config",
       "raw": [
        "The web page /charter editor links to. Change it only if you host your own copy of the config editor."
       ],
       "type": "string",
-      "value": "https://www.voidpulsemods.dev/config"
+      "value": "https://voidpulsar-wiki.vercel.app/config"
      }
     ]
    },
@@ -3915,7 +3929,7 @@
   "mod": "Charter",
   "file": "config/charter-common.toml",
   "about": "Everything in Charter: towns, nations, personal claims, protection, jail, mail and money without Lightman's Currency.",
-  "version": ""
+  "version": "1.1.1"
  },
  "lcshopfront-common": {
   "sections": [

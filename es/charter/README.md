@@ -6,7 +6,7 @@ Charter trae pueblos y naciones al estilo de Towny a NeoForge 1.21.1. Funda un p
 
 No todo el mundo quiere vivir en un pueblo, así que cada jugador tiene también sus propias protecciones de terreno. Entre las dos cosas ya no necesitas Flan, y Charter puede importar tus protecciones de Flan cuando cambies. También hay una oficina de correos: cartas, paquetes con pago contra reembolso, contratos de mensajería y un cartero que lleva el correo hasta tu buzón.
 
-**[Descargar Charter en CurseForge](https://www.curseforge.com/minecraft/mc-mods/charter-towns-nations-claims-mail)**
+**[Descargar Charter en CurseForge](https://www.curseforge.com/minecraft/mc-mods/charterlc)**
 
 ## Qué necesitas
 

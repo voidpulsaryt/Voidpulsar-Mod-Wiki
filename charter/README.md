@@ -6,7 +6,7 @@ Charter does towns and nations the way Towny does them, for NeoForge 1.21.1. Fou
 
 Not everyone wants to live in a town, so every player also gets claims of their own. Between the two, you don't need Flan any more, and Charter can import your Flan claims when you switch. There's also a post office: letters, parcels with cash on delivery, courier contracts, and a postman who walks your mail up to your post box.
 
-**[Download Charter on CurseForge](https://www.curseforge.com/minecraft/mc-mods/charter-towns-nations-claims-mail)**
+**[Download Charter on CurseForge](https://www.curseforge.com/minecraft/mc-mods/charterlc)**
 
 ## What you need
 

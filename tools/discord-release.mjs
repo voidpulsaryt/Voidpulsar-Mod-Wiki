@@ -8,7 +8,7 @@ const SITE = "https://www.voidpulsemods.dev";
 const MODS = {
   shopfront: { name: "Shopfront", colour: 0xffc21a, cf: "https://www.curseforge.com/minecraft/mc-mods/shopfront" },
   townhall: { name: "Townhall", colour: 0x5fd6c5, cf: "https://www.curseforge.com/minecraft/mc-mods/townhall" },
-  charter: { name: "Charter", colour: 0xff8f7a, cf: "https://www.curseforge.com/minecraft/mc-mods/charter-towns-nations-claims-mail" },
+  charter: { name: "Charter", colour: 0xff8f7a, cf: "https://www.curseforge.com/minecraft/mc-mods/charterlc" },
 };
 const webhook = process.env.DISCORD_WEBHOOK;
 const dry = !!process.env.DRY_RUN;

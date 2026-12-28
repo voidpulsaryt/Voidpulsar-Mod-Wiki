@@ -1,5 +1,14 @@
 # Changelog
 
+## Charter 1.1.1: News by post
+
+Released 28 December 2026.
+
+- **News by post.** Players who are offline when the day's taxes and upkeep are collected now get a letter from their town: a tax they couldn't pay (or had to leave over), a plot that went back to the town, and, for the mayor, a town in debt or that missed its upkeep. When a town falls, every resident who wasn't online gets a letter too. Turn it off with `dailyNotices` in the `mail` section of the config.
+- **Townhall's lobby** never has towns or personal claims, whatever `noTownDimensions` says.
+- The CurseForge page moved to [curseforge.com/minecraft/mc-mods/charterlc](https://www.curseforge.com/minecraft/mc-mods/charterlc).
+- New test for news by post. 26 tests in all.
+
 ## Charter 1.1.0: Sieges
 
 Released 22 December 2026.
