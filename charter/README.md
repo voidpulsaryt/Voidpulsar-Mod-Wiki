@@ -10,11 +10,11 @@ Not everyone wants to live in a town, so every player also gets claims of their 
 
 ## What you need
 
-Install Charter on the server and every client. Everything else is optional: Lightman's Currency (without it, players pay in emeralds), Xaero's World Map and Minimap, JourneyMap, Shopfront and Townhall.
+Install Charter on the server and every client. Everything else is optional: Lightman's Currency (without it, players pay in emeralds), Xaero's World Map and Minimap, JourneyMap, BlueMap, squaremap, Dynmap, Shopfront and Townhall.
 
 ## Where to start
 
-[Getting started](getting-started.md) takes you from installing to your first town. Then [Towns](towns.md) covers land, money, ranks and levels.
+[Getting started](getting-started.md) takes you from installing to your first town. Then [Towns](towns.md) covers land and the map, money, ranks, elections, levels, warps and the notice board.
 
 The rest of the guide:
 

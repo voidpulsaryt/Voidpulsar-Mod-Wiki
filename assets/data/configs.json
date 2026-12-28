@@ -3234,34 +3234,6 @@
       "value": false
      },
      {
-      "key": "levels",
-      "about": "Town levels by number of residents: residents|name|mayor title|bonus chunks|outposts allowed",
-      "default": [
-       "1|Settlement|Founder|0|0",
-       "2|Hamlet|Elder|2|1",
-       "6|Village|Mayor|6|1",
-       "10|Town|Mayor|12|2",
-       "14|Large Town|Mayor|18|2",
-       "20|City|Lord Mayor|26|3",
-       "24|Large City|Lord Mayor|34|3",
-       "28|Metropolis|Governor|44|4"
-      ],
-      "raw": [
-       "Town levels by number of residents: residents|name|mayor title|bonus chunks|outposts allowed"
-      ],
-      "type": "list",
-      "value": [
-       "1|Settlement|Founder|0|0",
-       "2|Hamlet|Elder|2|1",
-       "6|Village|Mayor|6|1",
-       "10|Town|Mayor|12|2",
-       "14|Large Town|Mayor|18|2",
-       "20|City|Lord Mayor|26|3",
-       "24|Large City|Lord Mayor|34|3",
-       "28|Metropolis|Governor|44|4"
-      ]
-     },
-     {
       "key": "visitFee",
       "about": "What visitors pay (to the town bank) to teleport to another town's spawn",
       "default": "0",
@@ -3366,6 +3338,57 @@
        "40|Kingdom|King|8",
        "60|Empire|Emperor|12"
       ]
+     },
+     {
+      "key": "upkeepPerTown",
+      "about": "Extra daily upkeep for every member town after the capital",
+      "default": "5i",
+      "raw": [
+       "Extra daily upkeep for every member town after the capital"
+      ],
+      "type": "string",
+      "value": "5i"
+     },
+     {
+      "key": "capitalBonusChunks",
+      "about": "Extra chunks the capital may claim",
+      "default": 8,
+      "raw": [
+       "Extra chunks the capital may claim",
+       "Default: 8",
+       "Range: 0 ~ 100000"
+      ],
+      "defaultText": "8",
+      "min": 0.0,
+      "max": 100000.0,
+      "type": "int",
+      "value": 8
+     },
+     {
+      "key": "capitalUpkeepDiscount",
+      "about": "Discount, in percent, on the capital's town upkeep",
+      "default": 10,
+      "raw": [
+       "Discount, in percent, on the capital's town upkeep",
+       "Default: 10",
+       "Range: 0 ~ 100"
+      ],
+      "defaultText": "10",
+      "min": 0.0,
+      "max": 100.0,
+      "type": "int",
+      "value": 10
+     },
+     {
+      "key": "alliesJoinWars",
+      "about": "Allies stand together in war: an ally's enemies can fight you (and you them), and allies join each other's sieges, as attackers or defenders",
+      "default": true,
+      "raw": [
+       "Allies stand together in war: an ally's enemies can fight you (and you them), and allies join",
+       "each other's sieges, as attackers or defenders"
+      ],
+      "type": "bool",
+      "value": true
      }
     ]
    },
@@ -3411,8 +3434,7 @@
       "key": "noTownDimensions",
       "about": "Dimensions where towns and personal claims can't be made (Shopfront's Market has its own plots). Townhall's lobby (townhall:lobby) is always left out, listed here or not.",
       "default": [
-       "lcshopfront:market",
-       "townhall:lobby"
+       "lcshopfront:market"
       ],
       "raw": [
        "Dimensions where towns and personal claims can't be made (Shopfront's Market has its own plots).",
@@ -3420,8 +3442,7 @@
       ],
       "type": "list",
       "value": [
-       "lcshopfront:market",
-       "townhall:lobby"
+       "lcshopfront:market"
       ]
      },
      {
@@ -3443,6 +3464,41 @@
       ],
       "type": "bool",
       "value": true
+     },
+     {
+      "key": "webMaps",
+      "about": "Draw towns, nations and personal claims on BlueMap, Dynmap and squaremap, if installed",
+      "default": true,
+      "raw": [
+       "Draw towns, nations and personal claims on BlueMap, Dynmap and squaremap, if installed"
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "webMapPlots",
+      "about": "On web maps, also outline plots for sale",
+      "default": false,
+      "raw": [
+       "On web maps, also outline plots for sale"
+      ],
+      "type": "bool",
+      "value": false
+     },
+     {
+      "key": "webMapOpacity",
+      "about": "How solid town land is on web maps, in percent",
+      "default": 30,
+      "raw": [
+       "How solid town land is on web maps, in percent",
+       "Default: 30",
+       "Range: 0 ~ 100"
+      ],
+      "defaultText": "30",
+      "min": 0.0,
+      "max": 100.0,
+      "type": "int",
+      "value": 30
      }
     ]
    },
@@ -3924,12 +3980,271 @@
       "value": 1
      }
     ]
+   },
+   {
+    "name": "levels",
+    "about": "Town levels: towns earn points from residents, land and age. Each level brings bonus land, outposts, warps, a discount on upkeep, and effects for residents while they're on their own town's land.",
+    "raw": [
+     "Town levels: towns earn points from residents, land and age. Each level brings bonus land, outposts,",
+     "warps, a discount on upkeep, and effects for residents while they're on their own town's land."
+    ],
+    "keys": [
+     {
+      "key": "pointsPerResident",
+      "about": "Points for each resident (the mayor too)",
+      "default": 10,
+      "raw": [
+       "Points for each resident (the mayor too)",
+       "Default: 10",
+       "Range: 0 ~ 100000"
+      ],
+      "defaultText": "10",
+      "min": 0.0,
+      "max": 100000.0,
+      "type": "int",
+      "value": 10
+     },
+     {
+      "key": "pointsPerChunk",
+      "about": "Points for each claimed chunk, outposts included",
+      "default": 1,
+      "raw": [
+       "Points for each claimed chunk, outposts included",
+       "Default: 1",
+       "Range: 0 ~ 100000"
+      ],
+      "defaultText": "1",
+      "min": 0.0,
+      "max": 100000.0,
+      "type": "int",
+      "value": 1
+     },
+     {
+      "key": "pointsPerDay",
+      "about": "Points for each day since the town was founded",
+      "default": 1,
+      "raw": [
+       "Points for each day since the town was founded",
+       "Default: 1",
+       "Range: 0 ~ 100000"
+      ],
+      "defaultText": "1",
+      "min": 0.0,
+      "max": 100000.0,
+      "type": "int",
+      "value": 1
+     },
+     {
+      "key": "maxAgePoints",
+      "about": "Most points a town can get from its age",
+      "default": 60,
+      "raw": [
+       "Most points a town can get from its age",
+       "Default: 60",
+       "Range: 0 ~ 1000000"
+      ],
+      "defaultText": "60",
+      "min": 0.0,
+      "max": 1000000.0,
+      "type": "int",
+      "value": 60
+     },
+     {
+      "key": "levels",
+      "about": "points|name|mayor title|bonus chunks|outposts|warps|upkeep discount %|effects Effects are effect ids, comma separated, with an optional level: haste, speed:2, minecraft:regeneration. Lines with only the first five parts (from before 2.0) count residents instead of points.",
+      "default": [
+       "0|Settlement|Founder|0|0|1|0|",
+       "20|Hamlet|Elder|2|1|2|0|",
+       "60|Village|Mayor|6|1|3|5|haste",
+       "110|Town|Mayor|12|2|4|10|haste",
+       "160|Large Town|Mayor|18|2|5|10|haste,speed",
+       "240|City|Lord Mayor|26|3|6|15|haste,speed",
+       "300|Large City|Lord Mayor|34|3|7|15|haste,speed,regeneration",
+       "380|Metropolis|Governor|44|4|8|20|haste:2,speed,regeneration"
+      ],
+      "raw": [
+       "points|name|mayor title|bonus chunks|outposts|warps|upkeep discount %|effects",
+       "Effects are effect ids, comma separated, with an optional level: haste, speed:2, minecraft:regeneration.",
+       "Lines with only the first five parts (from before 2.0) count residents instead of points."
+      ],
+      "type": "list",
+      "value": [
+       "0|Settlement|Founder|0|0|1|0|",
+       "20|Hamlet|Elder|2|1|2|0|",
+       "60|Village|Mayor|6|1|3|5|haste",
+       "110|Town|Mayor|12|2|4|10|haste",
+       "160|Large Town|Mayor|18|2|5|10|haste,speed",
+       "240|City|Lord Mayor|26|3|6|15|haste,speed",
+       "300|Large City|Lord Mayor|34|3|7|15|haste,speed,regeneration",
+       "380|Metropolis|Governor|44|4|8|20|haste:2,speed,regeneration"
+      ]
+     },
+     {
+      "key": "announce",
+      "about": "Tell the whole server when a town reaches a new level",
+      "default": true,
+      "raw": [
+       "Tell the whole server when a town reaches a new level"
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "effects",
+      "about": "Give residents their level's effects on their own town's land",
+      "default": true,
+      "raw": [
+       "Give residents their level's effects on their own town's land"
+      ],
+      "type": "bool",
+      "value": true
+     }
+    ]
+   },
+   {
+    "name": "government",
+    "about": "Warps, mayors and the notice board",
+    "raw": [
+     "Warps, mayors and the notice board"
+    ],
+    "keys": [
+     {
+      "key": "warpCost",
+      "about": "What setting a town warp costs, from the town bank (how many a town may have depends on its level)",
+      "default": "2g",
+      "raw": [
+       "What setting a town warp costs, from the town bank (how many a town may have depends on its level)"
+      ],
+      "type": "string",
+      "value": "2g"
+     },
+     {
+      "key": "mayorAwayDays",
+      "about": "Days a mayor may be away before the town replaces them (0: never). With elections on, the residents vote; otherwise the highest-ranked resident takes over",
+      "default": 14,
+      "raw": [
+       "Days a mayor may be away before the town replaces them (0: never). With elections on, the",
+       "residents vote; otherwise the highest-ranked resident takes over",
+       "Default: 14",
+       "Range: 0 ~ 3650"
+      ],
+      "defaultText": "14",
+      "min": 0.0,
+      "max": 3650.0,
+      "type": "int",
+      "value": 14
+     },
+     {
+      "key": "elections",
+      "about": "Let towns elect their mayor (/town election)",
+      "default": true,
+      "raw": [
+       "Let towns elect their mayor (/town election)"
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "electionHours",
+      "about": "How long an election runs, in real hours",
+      "default": 24,
+      "raw": [
+       "How long an election runs, in real hours",
+       "Default: 24",
+       "Range: 1 ~ 720"
+      ],
+      "defaultText": "24",
+      "min": 1.0,
+      "max": 720.0,
+      "type": "int",
+      "value": 24
+     },
+     {
+      "key": "electionCooldownDays",
+      "about": "Days between elections a resident can call",
+      "default": 7,
+      "raw": [
+       "Days between elections a resident can call",
+       "Default: 7",
+       "Range: 0 ~ 365"
+      ],
+      "defaultText": "7",
+      "min": 0.0,
+      "max": 365.0,
+      "type": "int",
+      "value": 7
+     },
+     {
+      "key": "maxNotices",
+      "about": "Notices a town can pin on its notice board at once",
+      "default": 5,
+      "raw": [
+       "Notices a town can pin on its notice board at once",
+       "Default: 5",
+       "Range: 0 ~ 50"
+      ],
+      "defaultText": "5",
+      "min": 0.0,
+      "max": 50.0,
+      "type": "int",
+      "value": 5
+     },
+     {
+      "key": "noticeDays",
+      "about": "Days before a notice comes down by itself (0: never)",
+      "default": 14,
+      "raw": [
+       "Days before a notice comes down by itself (0: never)",
+       "Default: 14",
+       "Range: 0 ~ 3650"
+      ],
+      "defaultText": "14",
+      "min": 0.0,
+      "max": 3650.0,
+      "type": "int",
+      "value": 14
+     }
+    ]
+   },
+   {
+    "name": "shopfront",
+    "about": "Shopfront: towns in the Market",
+    "raw": [
+     "Shopfront: towns in the Market"
+    ],
+    "keys": [
+     {
+      "key": "townStalls",
+      "about": "Let towns run Market plots as town stalls: rent from the town bank, residents staff them",
+      "default": true,
+      "raw": [
+       "Let towns run Market plots as town stalls: rent from the town bank, residents staff them"
+      ],
+      "type": "bool",
+      "value": true
+     },
+     {
+      "key": "maxSalesTax",
+      "about": "Highest sales tax, in percent, a town may take from what its residents' shops sell (0: no sales tax)",
+      "default": 10,
+      "raw": [
+       "Highest sales tax, in percent, a town may take from what its residents' shops sell (0: no sales tax)",
+       "Default: 10",
+       "Range: 0 ~ 50"
+      ],
+      "defaultText": "10",
+      "min": 0.0,
+      "max": 50.0,
+      "type": "int",
+      "value": 10
+     }
+    ]
    }
   ],
   "mod": "Charter",
   "file": "config/charter-common.toml",
   "about": "Everything in Charter: towns, nations, personal claims, protection, jail, mail and money without Lightman's Currency.",
-  "version": "1.1.1"
+  "version": "2.0.0"
  },
  "lcshopfront-common": {
   "sections": [

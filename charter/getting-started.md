@@ -8,7 +8,7 @@ Before anything else, decide how players will pay. With Lightman's Currency inst
 
 Stand where you want the town and run `/town new <name>`. That costs 10 gold by default, claims the chunk you're standing in, and makes your spot the town spawn.
 
-`/town` opens the town screen. Everything on it is also a command, all listed in [Commands](commands.md). Pay something into the town bank with `/town deposit 5g`, then go to the **Land** tab and click the wilderness next to your town to claim more of it.
+`/town` opens the town screen. Everything on it is also a command, all listed in [Commands](commands.md). Pay something into the town bank with `/town deposit 5g`, then go to the **Land** tab and click the wilderness next to your town to claim more of it. For a bigger view, `/town map` opens a map you can drag, zoom and claim from, a box at a time.
 
 To get people in, invite them with `/town invite <player>`, or open the town to anyone with `/town toggle open`.
 

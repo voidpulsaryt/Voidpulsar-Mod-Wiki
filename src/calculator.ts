@@ -1,5 +1,5 @@
 // The Charter cost calculator on /charter/costs. The maths follows Towns.newDay, Towns.upkeep,
-// Towns.maxChunks and Nations.payUpkeep in Charter's source, so the numbers match what the server does.
+// Towns.maxChunks, Levels and Nations.payUpkeep in Charter 2.0's source, so the numbers match what the server does.
 (() => {
   "use strict";
   // Almost everything looked up here is a form field, so it's typed as one.
@@ -8,7 +8,7 @@
 
   /** Charter's settings by "section.key", the defaults with the person's changes on top */
   type Settings = Record<string, unknown>;
-  interface Level { need?: number; name: string; title: string; bonus: number; outposts?: number }
+  interface Level { need?: number; name: string; title: string; bonus: number; outposts?: number; warps?: number; discount?: number; effects?: string[] }
 
   /* Money is counted in copper. 1i = 10c, 1g = 10i and so on, like Lightman's Currency's coins. */
 
@@ -87,6 +87,37 @@
     return best;
   }
 
+  /**
+   * A town's level from its points, as in Levels.townLevels: points|name|title|bonus|outposts|warps|discount|effects.
+   * Five-part lines from before 2.0 count residents, at the per-resident rate.
+   */
+  function townLevel(lines: unknown, points: number, perResident: number): Level {
+    let best: Level = { need: 0, name: "Settlement", title: "Mayor", bonus: 0, outposts: 0, warps: 1, discount: 0, effects: [] };
+    const all: Level[] = [];
+    for (const line of (lines as string[]) || []) {
+      const p = String(line).split("|").map((x) => x.trim());
+      if (p.length < 5) continue;
+      const need = parseInt(p[0], 10), outposts = parseInt(p[4], 10) || 0;
+      if (Number.isNaN(need)) continue;
+      const old = p.length === 5;
+      all.push({ need: old ? need * perResident : need, name: p[1], title: p[2], bonus: parseInt(p[3], 10) || 0, outposts,
+        warps: old ? outposts + 1 : parseInt(p[5], 10) || 0, discount: old || p.length < 7 ? 0 : Math.max(0, Math.min(100, parseInt(p[6], 10) || 0)),
+        effects: !old && p.length >= 8 ? p[7].split(",").map((e) => e.trim()).filter(Boolean) : [] });
+    }
+    all.sort((a, b) => a.need! - b.need!);
+    for (const l of all) if (points >= l.need!) best = l;
+    return best;
+  }
+
+  /** "speed:2" → "Speed II" */
+  function effectName(e: string) {
+    let id = e.toLowerCase(), lvl = 1;
+    const c = id.lastIndexOf(":");
+    if (c > 0 && /^\d+$/.test(id.slice(c + 1))) { lvl = +id.slice(c + 1); id = id.slice(0, c); }
+    const base = id.slice(id.indexOf(":") + 1).replace(/_/g, " ");
+    return base.charAt(0).toUpperCase() + base.slice(1) + (lvl > 1 ? " " + (["", "", "II", "III", "IV", "V"][lvl] || lvl) : "");
+  }
+
   /* The form */
 
   const PRICE_FIELDS = [
@@ -99,6 +130,7 @@
     ["towns.taxPercentCap", "Most a percent tax takes"],
     ["nations.foundingCost", "Founding a nation"],
     ["nations.nationUpkeep", "Nation upkeep a day"],
+    ["nations.upkeepPerTown", "Nation upkeep per member town"],
   ];
   const NUMBER_FIELDS = [
     ["towns.baseChunks", "Land with only the mayor", "chunks"],
@@ -108,6 +140,13 @@
     ["towns.missedUpkeepDays", "Missed days before a town falls (no debt)", "days"],
     ["towns.dayHours", "Real hours in a Charter day", "hours"],
     ["nations.neutralUpkeepPercent", "Extra upkeep when neutral", "%"],
+    ["nations.capitalBonusChunks", "Extra land for the capital", "chunks"],
+    ["nations.capitalUpkeepDiscount", "Capital's upkeep discount", "%"],
+    ["levels.pointsPerResident", "Level points per resident", "points"],
+    ["levels.pointsPerChunk", "Level points per chunk", "points"],
+    ["levels.pointsPerDay", "Level points per day of age", "points"],
+    ["levels.maxAgePoints", "Most level points from age", "points"],
+    ["shopfront.maxSalesTax", "Highest sales tax", "%"],
     ["money.emeraldWorth", "One emerald is worth", "copper"],
   ];
 
@@ -131,6 +170,7 @@
     ${num("c-chunks", "Chunks claimed, outposts included", 12)}
     ${num("c-outposts", "Of them, outposts", 0)}
     ${num("c-bonus", "Bonus chunks bought", 0)}
+    ${num("c-age", "Days since it was founded", 14, "days", 100000)}
     ${check("c-peaceful", "Peaceful town")}
     ${field("c-bank", "Money in the town bank now", "20g")}
   </fieldset>
@@ -149,6 +189,9 @@
     ${num("c-embassies", "Embassy plots owned", 0)}
     ${field("c-embtax", "Embassy tax a day", "5i")}
     <p class="calc-hint">Plots the mayor owns don't pay tax.</p>
+    ${field("c-sales", "What residents' shops sell a day, together", "0")}
+    ${num("c-salestax", "Sales tax", 0, "%", 100)}
+    <p class="calc-hint">Sales tax needs Lightman's Currency. The mayor's own shops don't pay it.</p>
   </fieldset>
   <fieldset>
     <legend>Nation</legend>
@@ -197,11 +240,15 @@
     const bonus = Math.round(n("c-bonus"));
     const inNation = on("c-nation"), capital = inNation && on("c-capital");
 
+    // Level, as in Levels.points: residents, land and age (capped)
+    const age = Math.min(Math.round(n("c-age")) * n("p-levels_pointsPerDay"), n("p-levels_maxAgePoints"));
+    const points = residents * n("p-levels_pointsPerResident") + chunks * n("p-levels_pointsPerChunk") + age;
+    const level = townLevel(s["levels.levels"], points, n("p-levels_pointsPerResident"));
     // Land, as in Towns.maxChunks
-    const level = levelFor(s["towns.levels"], residents, 5) || { name: "Settlement", title: "Mayor", bonus: 0, outposts: 0 };
     const natPeople = Math.max(residents, Math.round(n("c-natres")));
     const natLevel = inNation ? levelFor(s["nations.levels"], natPeople, 4) || { name: "Land", title: "Leader", bonus: 0 } : null;
-    const allowance = n("p-towns_baseChunks") + n("p-towns_chunksPerResident") * (residents - 1) + level.bonus + (natLevel?.bonus || 0) + bonus;
+    const capitalBonus = capital ? n("p-nations_capitalBonusChunks") : 0;
+    const allowance = n("p-towns_baseChunks") + n("p-towns_chunksPerResident") * (residents - 1) + level.bonus + (natLevel?.bonus || 0) + capitalBonus + bonus;
 
     // Income, as in Towns.newDay
     let taxEach;
@@ -211,19 +258,24 @@
     const payers = residents - staff;
     const residentTax = payers * taxEach;
     const plotTax = n("c-plots") * money("c-plottax", "Plot tax") + n("c-shops") * money("c-shoptax", "Shop tax") + n("c-embassies") * money("c-embtax", "Embassy tax");
+    const salesPct = Math.min(Math.round(n("c-salestax")), n("p-shopfront_maxSalesTax"));
+    const salesTax = Math.floor(money("c-sales", "Shop sales") * salesPct / 100);
 
     // Upkeep, as in Towns.upkeep (whole copper, rounded down like Java's long maths)
     let upkeep = price("towns.townUpkeep") + price("towns.chunkUpkeep") * chunks;
     if (on("c-peaceful")) upkeep += Math.floor(upkeep * n("p-towns_peacefulUpkeepPercent") / 100);
+    const discount = Math.min(100, (level.discount || 0) + (capital ? n("p-nations_capitalUpkeepDiscount") : 0));
+    const fullUpkeep = upkeep;
+    upkeep -= Math.floor(upkeep * discount / 100);
     const nationTax = inNation && !capital ? money("c-nattax", "Nation tax") : 0;
-    const net = residentTax + plotTax - nationTax - upkeep;
+    const net = residentTax + plotTax + salesTax - nationTax - upkeep;
 
     // Runway: play the days out the way the server does
     const bank = money("c-bank", "Town bank");
     const debt = on("p-towns_allowDebt");
     let left = bank, missed = 0, fallsOn = 0;
     for (let day = 1; day <= 3650 && !fallsOn; day++) {
-      left += residentTax + plotTax;
+      left += residentTax + plotTax + salesTax;
       if (nationTax && left >= nationTax) left -= nationTax;
       if (left >= upkeep) { left -= upkeep; missed = 0; continue; }
       if (debt) {
@@ -238,14 +290,14 @@
     // Nation, as in Nations.collectTaxes and payUpkeep
     let nation: { upkeep: number; income: number; net: number; founding: number; level: Level | null } | null = null;
     if (capital) {
-      let natUpkeep = price("nations.nationUpkeep");
+      let natUpkeep = price("nations.nationUpkeep") + price("nations.upkeepPerTown") * Math.max(0, Math.round(n("c-towns")) - 1);
       if (on("c-neutral")) natUpkeep += Math.floor(natUpkeep * n("p-nations_neutralUpkeepPercent") / 100);
       const income = Math.max(0, Math.round(n("c-towns")) - 1) * money("c-nattax", "Nation tax");
       nation = { upkeep: natUpkeep, income, net: income - natUpkeep, founding: price("nations.foundingCost"), level: natLevel };
     }
 
-    return { residents, payers, taxEach, residentTax, plotTax, upkeep, nationTax, net, allowance, chunks, outposts, level, natLevel, fallsOn, setup, nation, worth, bad, bank, debt, inNation, capital,
-      dayHours: n("p-towns_dayHours") || 24, maxOutposts: level.outposts };
+    return { residents, payers, taxEach, residentTax, plotTax, salesTax, salesPct, upkeep, fullUpkeep, discount, nationTax, net, allowance, chunks, outposts, level, natLevel, fallsOn, setup, nation, worth, bad, bank, debt, inNation, capital,
+      dayHours: n("p-towns_dayHours") || 24, maxOutposts: level.outposts, points, capitalBonus };
   }
 
   function outHTML(r: ReturnType<typeof work>) {
@@ -281,17 +333,20 @@
 
     return `${warn}
 <h2>Each day</h2>
-<p class="calc-sub">A ${esc(r.level.name)} led by its ${esc(r.level.title)}. One day is ${r.dayHours} real hour${r.dayHours === 1 ? "" : "s"}.</p>
+<p class="calc-sub">A ${esc(r.level.name)} (${r.points} points) led by its ${esc(r.level.title)}. One day is ${r.dayHours} real hour${r.dayHours === 1 ? "" : "s"}.</p>
 <table class="calc-t">
   ${line(`Tax from ${r.payers} resident${r.payers === 1 ? "" : "s"} (${coins(r.taxEach)} each)`, r.residentTax)}
   ${r.plotTax ? line("Plot taxes", r.plotTax) : ""}
+  ${r.salesTax ? line(`Sales tax (${r.salesPct}%)`, r.salesTax) : ""}
   ${r.nationTax ? line("Nation tax", -r.nationTax) : ""}
-  ${line(`Upkeep for ${r.chunks} chunk${r.chunks === 1 ? "" : "s"}`, -r.upkeep)}
+  ${line(`Upkeep for ${r.chunks} chunk${r.chunks === 1 ? "" : "s"}${r.discount ? `, ${r.discount}% off` : ""}`, -r.upkeep)}
   ${line("Left over", r.net, "total")}
 </table>
 ${runway}
 <h2>Land</h2>
-<p>This town may claim <b>${r.allowance}</b> chunks and has ${r.chunks}.${r.inNation ? ` That includes ${r.natLevel?.bonus || 0} from the nation's level.` : ""}</p>
+<p>This town may claim <b>${r.allowance}</b> chunks and has ${r.chunks}.${r.inNation ? ` That includes ${r.natLevel?.bonus || 0} from the nation's level${r.capitalBonus ? ` and ${r.capitalBonus} for being the capital` : ""}.` : ""}</p>
+<h2>Level perks</h2>
+<p>${r.level.bonus} bonus chunk${r.level.bonus === 1 ? "" : "s"}, ${r.maxOutposts} outpost${r.maxOutposts === 1 ? "" : "s"}, ${r.level.warps ?? 1} warp${r.level.warps === 1 ? "" : "s"}${r.level.discount ? `, ${r.level.discount}% off upkeep` : ""}${r.level.effects?.length ? `, and ${esc(r.level.effects.map(effectName).join(", "))} for residents in town` : ""}.</p>
 <h2>Getting started</h2>
 <p>Founding it and claiming this much land costs ${both(r.setup)} in all.</p>
 ${nation}`;
@@ -333,5 +388,5 @@ ${nation}`;
     update();
   };
 
-  window.vpCalcMaths = { parseMoney, coins, levelFor, work };
+  window.vpCalcMaths = { parseMoney, coins, levelFor, townLevel, work };
 })();

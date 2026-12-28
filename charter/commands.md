@@ -13,7 +13,11 @@
 | `/town claim rect <radius>` | Claim a square around you |
 | `/town claim auto` | Claim as you walk (again to stop) |
 | `/town unclaim` | Give the chunk back |
-| `/town outpost [number]` | Teleport to an outpost |
+| `/town map` | Open the big map (`/town map chat` for a map in chat) |
+| `/town outpost [number or name]` | Teleport to an outpost |
+| `/town warp <name>` / `/town warp <town>:<name>` | Teleport to a warp |
+| `/town warp set <name>` / `/town warp remove <name>` | Set or remove a warp |
+| `/town warps` | List the warps and outposts |
 | `/town buy bonus <chunks>` | Buy extra land for the town |
 | `/town invite <player>` | Invite someone to live here |
 | `/town join <town>` | Join an open town, or one that invited you |
@@ -21,6 +25,12 @@
 | `/town kick <player>` | Remove a resident |
 | `/town rank add\|remove <player> <rank>` | Give or take a rank |
 | `/town rank perm <rank> <permission> on\|off` | Change a rank, or make a new one |
+| `/town rank new\|delete <rank>` | Make or delete a rank |
+| `/town election` | The election, if one is running |
+| `/town election start\|stand\|withdraw` | Call an election / stand for mayor / stop standing |
+| `/town election vote <player>` | Vote for a candidate |
+| `/town notice add <text>` / `/town notice remove <number>` | Pin a notice / take one down |
+| `/town notices` | The notice board |
 | `/town ranks` | List the ranks and who holds them |
 | `/town deposit <amount>` | Pay into the town bank |
 | `/town withdraw <amount>` | Take money out |
@@ -39,10 +49,13 @@
 | `/town set tag <tag>` | A short tag for chat |
 | `/town set title\|surname <player> <text>` | A resident's title or surname |
 | `/town set tax plot\|shop\|embassy <amount>` | Plot taxes |
+| `/town set salestax <percent>` | A share of what residents' shops sell |
+| `/town set outpostname <name>` | Name the outpost you're in |
+| `/town stall add\|remove`, `/town stalls` | Make a Market plot a town stall, stop, list them (Shopfront) |
 | `/town merge <town>` / `/town merge accept` | Take another town in / accept |
 | `/town info [town]`, `/town here` | About a town, or the land you stand on |
 | `/town list`, `/town top residents\|land\|bank` | Every town, and the biggest |
-| `/town online`, `/town plots`, `/town map`, `/town prices` | Who's on, plots, a map in chat, every price |
+| `/town online`, `/town plots`, `/town prices` | Who's on, plots, every price |
 | `/town mail <message>` | A letter to every resident |
 | `/town delete` | End your town |
 
@@ -100,6 +113,7 @@
 | `/res bail` | Pay bail to leave jail |
 | `/mail`, `/mail send <player> <message>`, `/mail read` | Your post, a quick letter, letters in chat |
 | `/tc`, `/nc`, `/ac <message>` | Town, nation and ally chat |
+| `/tc`, `/nc`, `/ac` | On their own: switch your chat there (again to switch back) |
 
 ## For operators
 

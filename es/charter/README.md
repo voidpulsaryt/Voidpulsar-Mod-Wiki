@@ -10,7 +10,7 @@ No todo el mundo quiere vivir en un pueblo, así que cada jugador tiene también
 
 ## Qué necesitas
 
-Instala Charter en el servidor y en cada cliente. Todo lo demás es opcional: Lightman's Currency (sin él, los jugadores pagan con esmeraldas), Xaero's World Map y Minimap, JourneyMap, Shopfront y Townhall.
+Instala Charter en el servidor y en cada cliente. Todo lo demás es opcional: Lightman's Currency (sin él, los jugadores pagan con esmeraldas), Xaero's World Map y Minimap, JourneyMap, BlueMap, squaremap, Dynmap, Shopfront y Townhall.
 
 ## Por dónde empezar
 

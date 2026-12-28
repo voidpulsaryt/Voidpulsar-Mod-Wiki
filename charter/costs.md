@@ -11,11 +11,13 @@ The calculator starts from Charter's default prices. If you've changed settings 
 Each Charter day, in this order:
 
 1. Every resident except the mayor and ranked residents pays the town tax. A percent tax takes that share of their money, up to `taxPercentCap`.
-2. Residents who own plots pay the plot, shop or embassy tax. The mayor's own plots are free.
+2. Residents who own plots pay the plot, shop or embassy tax. The mayor's own plots are free. With a sales tax, residents pay that share of what their shops sold since the last day.
 3. Member towns pay their nation's tax, if they can afford it.
-4. The town pays its upkeep: `townUpkeep`, plus `chunkUpkeep` for every chunk, plus `peacefulUpkeepPercent` more if it's peaceful.
+4. The town pays its upkeep: `townUpkeep`, plus `chunkUpkeep` for every chunk, plus `peacefulUpkeepPercent` more if it's peaceful, less its level's discount (and `capitalUpkeepDiscount` for a nation's capital).
 5. A town that can't pay goes into debt, and falls once it owes more than `maxDebtDays` days of upkeep. With `allowDebt` off, it falls after `missedUpkeepDays` missed days in a row instead.
-6. Each nation pays its upkeep, plus `neutralUpkeepPercent` more if it's neutral.
+6. Each nation pays its upkeep: `nationUpkeep`, plus `upkeepPerTown` for every member town after the capital, plus `neutralUpkeepPercent` more if it's neutral.
+
+The town's level comes from its points: `pointsPerResident` for each resident, `pointsPerChunk` for each chunk, and `pointsPerDay` for each day since it was founded, up to `maxAgePoints`.
 
 The calculator assumes every resident can pay their tax. If some can't, the town earns less.
 

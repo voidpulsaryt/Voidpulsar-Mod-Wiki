@@ -8,7 +8,7 @@ Antes de nada, decide cómo van a pagar los jugadores. Con Lightman's Currency i
 
 Ponte donde quieras el pueblo y usa `/town new <nombre>`. Cuesta 10 de oro por defecto, reclama el chunk en el que estás y convierte tu posición en el spawn del pueblo.
 
-`/town` abre la pantalla del pueblo. Todo lo que hay en ella también es un comando, y están todos en [Commands](/charter/commands). Mete algo de dinero en el banco del pueblo con `/town deposit 5g`, y después ve a la pestaña **Land** y haz clic en el terreno libre junto a tu pueblo para reclamar más.
+`/town` abre la pantalla del pueblo. Todo lo que hay en ella también es un comando, y están todos en [Commands](/charter/commands). Mete algo de dinero en el banco del pueblo con `/town deposit 5g`, y después ve a la pestaña **Land** y haz clic en el terreno libre junto a tu pueblo para reclamar más. Para verlo en grande, `/town map` abre un mapa que puedes arrastrar, acercar y usar para reclamar, incluso un recuadro de chunks a la vez.
 
 Para que entre gente, invítala con `/town invite <jugador>`, o abre el pueblo a cualquiera con `/town toggle open`.
 
