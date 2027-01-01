@@ -22,7 +22,7 @@ Every command can be set to `EVERYONE`, `OP` or `DISABLED` in `config/townhall-c
 
 - `/heal`, `/feed`, `/fly`, `/god`, `/gm <0-3>`, `/gmc`, `/gms`, `/gma`, `/gmsp`, `/speed <1-10> [walk|fly]`, `/repair [all]`
 - `/invsee`, `/ec [player]`, `/workbench`, `/trash`, `/clearinventory`, `/inventory` (a personal backpack)
-- `/kit [name]`, `/kit create <name> [cooldown]` (saves your hotbar), `/kit delete`, `/kits`
+- `/kit [name]`, `/kit create <name> [cooldown]` (saves your hotbar), `/kit restrict <name> true|false` (rank-only kits, see [Permissions](permissions.md)), `/kit delete`, `/kits`
 
 ## Items (the item in your hand)
 

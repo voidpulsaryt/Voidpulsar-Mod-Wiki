@@ -12,6 +12,10 @@ Outside towns, every player can protect their own land: a house, a farm, a mine.
 
 **How much land:** everyone starts with 4 chunks and earns one more for every 2 hours played, up to 64 more. `/claim buy <chunks>` buys extra chunks of allowance, 1 gold each and up to 64. Operators can give or take chunks with `/charter allowance <player> <chunks>`, which works well as a vote reward in Townhall.
 
+**Chunks by rank (2.1.0+):** the number permission `charter.claims.bonus` adds chunks on top of all that. With LuckPerms, set it as meta: `/lp group rank5 meta set charter.claims.bonus 8`. With FTB Ranks, add `charter.claims.bonus: 8` to the rank in `ranks.snbt`. When several ranks set it, the highest number counts. The chunks follow the rank: take the rank away and they go too.
+
+**Over the limit:** if someone's allowance drops below what they've claimed, for example after losing a rank, they keep their claims but can't claim more until they're back under it.
+
 Claims must keep 2 chunks away from towns you don't live in, unless the server allows claims right next to towns.
 
 ## Trust

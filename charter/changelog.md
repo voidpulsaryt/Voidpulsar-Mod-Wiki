@@ -1,5 +1,16 @@
 # Changelog
 
+## Charter 2.1.0: Ranks
+
+Only the server needs updating. LuckPerms and FTB Ranks stay optional.
+
+- **Claim chunks per rank:** `charter.claims.bonus`, a number permission, adds chunks on top of the starting, earned and bought ones. The chunks follow the rank, so a store only has to give the rank, and a refund takes them away with it. `/charter allowance` still works for one-off gifts.
+  - LuckPerms: `/lp group rank5 meta set charter.claims.bonus 8`.
+  - FTB Ranks: `charter.claims.bonus: 8` in the rank in `ranks.snbt`. Charter reads FTB Ranks directly, because FTB Ranks doesn't answer NeoForge's permission system.
+  - When several ranks set it, the highest number counts.
+- **Over the limit:** if a player's allowance drops below what they've claimed (a rank removed, a refund), their claims are kept, but they can't claim more until they're back under it. `/claim` and the claim message say how many to give up.
+- New tests: no rank means no bonus; claims are kept over the limit and new ones refused; and, with FTB Ranks installed, the highest of two ranks counts and the chunks go when the player leaves the rank. 37 tests in all.
+
 ## Charter 2.0.0: Government and maps
 
 Released 28 December 2026.

@@ -2,6 +2,21 @@
 
 What changed in each version of Townhall, newest first. Downloads are on [CurseForge](https://www.curseforge.com/minecraft/mc-mods/townhall/files).
 
+## Townhall 1.6.0: Ranks
+
+For Minecraft 1.21.1, NeoForge 21.1.197+. Lightman's Currency, Shopfront, Flan, LuckPerms and FTB Ranks stay optional. Only the server needs updating.
+
+### Ranks
+- **FTB Ranks works for every node.** FTB Ranks doesn't answer NeoForge's permission system, so before this it could only grant commands, and nodes like `townhall.nick.color` were ignored. Townhall now asks FTB Ranks directly, and its answer comes first. LuckPerms works as before.
+- **Homes per rank:** `townhall.homes.max`, a number permission. Unset, `maxHomes` (or `maxHomesOp` for operators) applies.
+- **Warm-up and cooldown per rank:** `townhall.teleport.warmup` and `townhall.teleport.cooldown`, in seconds. Unset, the config values apply.
+- **Warm-up and cooldown bypass are separate now.** The new `townhall.bypass.warmup` skips the teleport warm-up. `townhall.bypass.cooldown` now skips only cooldowns (teleports, `/rtp` and kits). **If a rank used `bypass.cooldown` to skip warm-ups too, give it `townhall.bypass.warmup` as well.**
+- **Kits per rank.** `/kit restrict <kit> true` makes a kit need `townhall.kit.<kit>` (or `townhall.kit.all`); `/kit restrict <kit> false` opens it to everyone again. Without a permission mod, restricted kits are for operators. `/kits` lists only the kits a player may take.
+- **When several ranks set a number, the highest counts**, whatever the ranks' order. On LuckPerms the numbers are meta: `/lp group vip meta set townhall.homes.max 6`. In FTB Ranks' `ranks.snbt` they're plain values: `townhall.homes.max: 6`.
+
+### Tests
+- New tests: without ranks the config decides; restricting a kit keeps its items and blocks players without the node; and, with FTB Ranks installed, two ranks where the highest homes number wins, nick colours, the warm-up bypass without the cooldown bypass, a rank's own cooldown and a rank-only kit. 42 tests in all. The FTB Ranks test was run with FTB Ranks 2101.1.5 installed.
+
 ## Townhall 1.5.0: The lobby
 
 Released 25 December 2026.
